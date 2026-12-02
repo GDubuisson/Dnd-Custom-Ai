@@ -371,6 +371,24 @@ Implémenté dans `cypress/e2e/level-cap.cy.js`.
 
 ---
 
+## 21. Phase du retour et rencontres aléatoires (`random-encounters.js`, macro MJ)
+
+Réglage de monde « Phase du retour » borné par les pierres cochées ([0, 1, 1, 2, 3, 4, 5]) ;
+macro « Rencontre aléatoire » qui pioche dans le compendium adversaires et chuchote le résultat au
+MJ. Le calcul (pioche, budget d'XP du DMG) est couvert en unitaire (`encounter-builder.test.js`).
+La spec rend aux réglages leur valeur initiale et supprime ses messages.
+
+| ID | Titre | Priorité | Couche | Étapes clés | Résultat attendu |
+|---|---|---|---|---|---|
+| T-ENC-001 | Phase bornée par les pierres | P0 | E2E | Phase 4 choisie, puis 2, 4 pierres, puis plafond désactivé | Phase effective 0, 1, 3, puis 4 |
+| T-ENC-002 | Exclusions dans le compendium | P1 | E2E | Lire l'index du compendium adversaires | `randomEncounter: false` sur Kraken, Ceniza, Troll, Cerf ; absent sur Loup |
+| T-ENC-003 | Macro et dialogue | P0 | E2E | Une pierre, phase 1 ; macro, Azhar, niv. 3 × 4, difficile | 2 phases proposées (1 présélectionnée) ; message chuchoté aux seuls MJ, titre localisé, liens vers le compendium |
+| T-ENC-004 | Créatures conformes | P0 | E2E | Logne + Sümpfenmark, 12 tirages en Altenmark, phase 1 | Rencontres dans la fourchette ; chaque créature d'Altenmark, du dossier commun ou de la bande d'Ulrich, phase ≤ 1, jamais exclue |
+
+Implémenté dans `cypress/e2e/random-encounters.cy.js`.
+
+---
+
 ## Hors scope (rappel, cf. `tests/README.md` et mémoire projet)
 
 - Pas de Hit Dice côté joueur : ne pas écrire de test qui en suppose l'existence.

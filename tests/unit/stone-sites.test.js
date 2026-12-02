@@ -119,8 +119,8 @@ describe("scripts/data/stone-sites.json — pages des sites de pierre", () => {
   test("Ceniza : citée dans la page, une fiche incarnée (phase 4) et une à pleine puissance (phase 5), à Valdera", () => {
     const npcs = JSON.parse(readFileSync(new URL("../../world-items/npcs.json", import.meta.url), "utf8"));
     const flagsOf = new Map(npcs.map((npc) => [npc.name, npc.flags["dnd-custom-ai"]]));
-    assert.deepEqual(flagsOf.get("Ceniza (incarnée)"), { phase: 4, habitat: "valdera" });
-    assert.deepEqual(flagsOf.get("Ceniza (pleine puissance)"), { phase: 5, habitat: "valdera" });
+    assert.deepEqual(flagsOf.get("Ceniza (incarnée)"), { phase: 4, habitat: "valdera", randomEncounter: false });
+    assert.deepEqual(flagsOf.get("Ceniza (pleine puissance)"), { phase: 5, habitat: "valdera", randomEncounter: false });
     const text = JSON.stringify(SITES.find((site) => site.name === "Les humains face au retour"));
     assert.ok(text.includes("Ceniza et le culte d'Inés"));
   });

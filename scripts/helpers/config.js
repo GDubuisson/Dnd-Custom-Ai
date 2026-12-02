@@ -540,6 +540,57 @@ DND_CUSTOM.xpThresholds = [
  */
 DND_CUSTOM.levelCapByBrokenStones = [4, 4, 8, 12, 16, 20, 20];
 
+/**
+ * Phase du retour la plus haute permise par le nombre de pierres brisées (index = pierres, 0 à 6) :
+ * les pierres fixent le plafond, le temps (réglage « Phase du retour » du MJ) fait monter jusqu'à lui.
+ */
+DND_CUSTOM.maxPhaseByBrokenStones = [0, 1, 1, 2, 3, 4, 5];
+
+/**
+ * Lieux du générateur de rencontres : milieux du bestiaire où piocher. Une nation ajoute le dossier
+ * commun ; les sites de pierre ont leurs propres tables (journal des sites) et n'y entrent jamais.
+ */
+DND_CUSTOM.encounterPlaces = {
+  fleuraine: { label: "DND_CUSTOM.Regions.fleuraine", habitats: ["fleuraine", "common"] },
+  altenmark: { label: "DND_CUSTOM.Regions.altenmark", habitats: ["altenmark", "common"] },
+  lucentia: { label: "DND_CUSTOM.Regions.lucentia", habitats: ["lucentia", "common"] },
+  ravenmoor: { label: "DND_CUSTOM.Regions.ravenmoor", habitats: ["ravenmoor", "common"] },
+  valdera: { label: "DND_CUSTOM.Regions.valdera", habitats: ["valdera", "common"] },
+  azhar: { label: "DND_CUSTOM.Regions.azhar", habitats: ["azhar", "common"] },
+  coast: { label: "DND_CUSTOM.Bestiary.Habitats.coast", habitats: ["coast"] },
+  openSea: { label: "DND_CUSTOM.Bestiary.Habitats.abyss", habitats: ["coast", "abyss"] }
+};
+
+/** La bande d'Ulrich rôde dans son pays une fois la pierre de la Sümpfenmark brisée. */
+DND_CUSTOM.ulrichBandTerritory = { place: "altenmark", site: "siteSumpfenmark" };
+
+/** Difficultés de rencontre du DMG. */
+DND_CUSTOM.encounterDifficulties = {
+  easy: "DND_CUSTOM.Encounter.Difficulties.easy",
+  medium: "DND_CUSTOM.Encounter.Difficulties.medium",
+  hard: "DND_CUSTOM.Encounter.Difficulties.hard",
+  deadly: "DND_CUSTOM.Encounter.Difficulties.deadly"
+};
+
+/** Seuils d'XP par personnage selon son niveau (index 0 = niveau 1) : facile, moyenne, difficile, mortelle (DMG). */
+DND_CUSTOM.encounterXpThresholds = [
+  [25, 50, 75, 100], [50, 100, 150, 200], [75, 150, 225, 400], [125, 250, 375, 500],
+  [250, 500, 750, 1100], [300, 600, 900, 1400], [350, 750, 1100, 1700], [450, 900, 1400, 2100],
+  [550, 1100, 1600, 2400], [600, 1200, 1900, 2800], [800, 1600, 2400, 3600], [1000, 2000, 3000, 4500],
+  [1100, 2200, 3400, 5100], [1250, 2500, 3800, 5700], [1400, 2800, 4300, 6400], [1600, 3200, 4800, 7200],
+  [2000, 3900, 5900, 8800], [2100, 4200, 6300, 9500], [2400, 4900, 7300, 10900], [2800, 5700, 8500, 12700]
+];
+
+/**
+ * Multiplicateurs d'XP selon le nombre de créatures (DMG) : `[à partir de N créatures, multiplicateur]`.
+ * Les crans extrêmes (×0,5 et ×5) ne servent qu'au décalage selon la taille du groupe de PJ.
+ */
+DND_CUSTOM.encounterMultipliers = [[1, 1], [2, 1.5], [3, 2], [7, 2.5], [11, 3], [15, 4]];
+DND_CUSTOM.encounterMultiplierSteps = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
+
+/** Nombre maximal de créatures d'une rencontre tirée (lisible à table). */
+DND_CUSTOM.encounterMaxCreatures = 8;
+
 /** Niveaux offrant une Amélioration de caractéristiques. */
 DND_CUSTOM.abilityScoreImprovementLevels = [4, 8, 12, 16, 19];
 

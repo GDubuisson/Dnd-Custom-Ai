@@ -241,7 +241,30 @@
       "ImportContentDone": "Import terminé : armes/armures/objets/outils dans les Items du monde ; Classes/Origines/Sorts/Capacités/Langues dans leurs compendiums (voir la console pour le détail).",
       "ImportContentDoneWithUpdates": "Import terminé : {updated} entrée(s) existante(s) resynchronisée(s) depuis le contenu de référence du système (voir la console pour le détail).",
       "ResyncToken": "Resynchroniser un token",
-      "ConfigureCalendar": "Configurer le calendrier"
+      "ConfigureCalendar": "Configurer le calendrier",
+      "RandomEncounter": "Rencontre aléatoire"
+    },
+    "Encounter": {
+      "GmOnly": "Réservé au MJ.",
+      "Place": "Lieu",
+      "Phase": "Phase du retour",
+      "PartyLevel": "Niveau des PJ",
+      "PartySize": "Nombre de PJ",
+      "Difficulty": "Difficulté",
+      "Roll": "Tirer",
+      "PhaseHint": "Phases proposées selon les pierres brisées ({stones}) ; la phase en cours est présélectionnée.",
+      "Heading": "Rencontre aléatoire : {place}, {phase}",
+      "Party": "{size} PJ de niveau {level}, rencontre {difficulty}.",
+      "Cr": "FP {cr}",
+      "Xp": "XP : {xp} (ajusté : {adjusted} ; fourchette visée : {min} à {max}).",
+      "Approximate": "Aucune composition n'entre dans la fourchette avec les créatures de ce lieu à cette phase : voici la plus proche.",
+      "Empty": "Aucune créature à piocher pour ce lieu à cette phase.",
+      "Difficulties": {
+        "easy": "Facile",
+        "medium": "Moyenne",
+        "hard": "Difficile",
+        "deadly": "Mortelle"
+      }
     },
     "Calendar": {
       "GmOnly": "Réservé au MJ.",
@@ -419,6 +442,10 @@
       "LevelCapDisabled": {
         "Name": "Désactiver le plafond de niveau",
         "Hint": "Hors campagne uniquement : les personnages montent jusqu'au niveau 20 quel que soit le nombre de pierres brisées."
+      },
+      "ReturnPhase": {
+        "Name": "Phase du retour",
+        "Hint": "À avancer à la main au fil du temps, après chaque pierre brisée. Elle reste bornée par les pierres cochées : phase 1 avec une ou deux pierres, puis 2, 3, 4 et 5 à six pierres (sans borne si le plafond de niveau est désactivé). Le générateur de rencontres pioche dans le bestiaire jusqu'à cette phase."
       }
     },
     "Tabs": {

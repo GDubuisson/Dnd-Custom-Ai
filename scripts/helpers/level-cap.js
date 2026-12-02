@@ -38,14 +38,24 @@ export function registerLevelCapSettings() {
   });
 }
 
+/** Vrai si la pierre du site (ex. `siteSumpfenmark`) est cochée brisée par le MJ. */
+export function isStoneBroken(site) {
+  return game.settings.get(SYSTEM_ID, brokenStoneSetting(site));
+}
+
 /** Nombre de pierres brisées, cochées par le MJ dans les réglages du système. */
 export function brokenStoneCount() {
-  return DND_CUSTOM.bestiarySiteHabitats.filter((site) => game.settings.get(SYSTEM_ID, brokenStoneSetting(site))).length;
+  return DND_CUSTOM.bestiarySiteHabitats.filter(isStoneBroken).length;
+}
+
+/** Vrai si le MJ a désactivé le plafond (hors campagne). */
+export function isLevelCapDisabled() {
+  return game.settings.get(SYSTEM_ID, DISABLED_SETTING);
 }
 
 /** Niveau maximal actuel des personnages (20 si le plafond est désactivé). */
 export function currentLevelCap() {
-  if (game.settings.get(SYSTEM_ID, DISABLED_SETTING)) return 20;
+  if (isLevelCapDisabled()) return 20;
   return levelCapForBrokenStones(brokenStoneCount());
 }
 

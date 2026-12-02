@@ -195,6 +195,12 @@ async function buildProgressionPage() {
     .map((cap, stones) => `${stones} pierre${stones > 1 ? "s" : ""} : niv. ${cap}`)
     .slice(1)
     .join(", ");
+  // « 1 pierre : phase 1, 3 pierres : phase 2… », un cran par phase atteinte.
+  const phaseRows = DND_CUSTOM.maxPhaseByBrokenStones
+    .map((phase, stones) => ({ phase, stones }))
+    .filter(({ phase, stones }) => phase > 0 && DND_CUSTOM.maxPhaseByBrokenStones.indexOf(phase) === stones)
+    .map(({ phase, stones }) => `${stones} pierre${stones > 1 ? "s" : ""} : phase ${phase}`)
+    .join(", ");
   return `
     <h2>Distribuer de l'XP</h2>
     <p>Via la macro monde "Attribuer de l'XP", ou le bouton "Distribuer l'XP" d'une fiche PNJ
@@ -217,6 +223,18 @@ async function buildProgressionPage() {
     bouton de montée de niveau, avec une infobulle qui ne parle pas des pierres ; toi seul vois le
     plafond à côté de l'XP. Dès la pierre suivante, le personnage peut monter d'un niveau.
     Hors campagne, « Désactiver le plafond de niveau » lève la limite.</p>
+    <h2>Phase du retour et rencontres aléatoires</h2>
+    <p>Le réglage « Phase du retour » (même écran) suit le retour de la magie : tu l'avances à la main
+    au fil du temps, mais il reste borné par les pierres cochées (${phaseRows}).</p>
+    <p>La macro monde « Rencontre aléatoire » tire un combat : choisis le lieu (une nation, les côtes
+    ou le large), la phase (la phase en cours est présélectionnée), le niveau et le nombre de PJ
+    (préremplis d'après les personnages des joueurs) et la difficulté. Elle pioche dans le compendium
+    « adversaires » jusqu'à cette phase (les créatures de la phase en cours plus souvent), compose un
+    groupe d'au plus ${DND_CUSTOM.encounterMaxCreatures} créatures dans le budget d'XP du DMG et te le
+    chuchote, avec des liens à glisser sur la scène. Restent hors du tirage : les sites de pierre (leurs
+    rencontres sont dans le journal des sites), les créatures uniques, les peuples non hostiles et les
+    bêtes inoffensives. La bande d'Ulrich s'ajoute en Altenmark une fois la pierre de la Sümpfenmark
+    brisée.</p>
     <h2>Montée de niveau</h2>
     <p>Le bouton "Monter de niveau" n'apparaît sur la fiche que si l'XP accumulé atteint le seuil
     du niveau suivant. À l'usage, il octroie automatiquement les nouvelles Capacités/nouveaux

@@ -241,7 +241,30 @@
       "ImportContentDone": "Import complete: weapons/armor/gear/tools into world Items; Classes/Origins/Spells/Features/Languages into their compendiums (see console for details).",
       "ImportContentDoneWithUpdates": "Import complete: {updated} existing entry/entries resynced from the system's reference content (see console for details).",
       "ResyncToken": "Resync a token",
-      "ConfigureCalendar": "Configure the calendar"
+      "ConfigureCalendar": "Configure the calendar",
+      "RandomEncounter": "Random encounter"
+    },
+    "Encounter": {
+      "GmOnly": "GM only.",
+      "Place": "Place",
+      "Phase": "Phase of the return",
+      "PartyLevel": "PC level",
+      "PartySize": "Number of PCs",
+      "Difficulty": "Difficulty",
+      "Roll": "Roll",
+      "PhaseHint": "Phases offered according to the broken stones ({stones}); the current phase is preselected.",
+      "Heading": "Random encounter: {place}, {phase}",
+      "Party": "{size} level {level} PCs, {difficulty} encounter.",
+      "Cr": "CR {cr}",
+      "Xp": "XP: {xp} (adjusted: {adjusted}; target range: {min} to {max}).",
+      "Approximate": "No composition fits the range with the creatures of this place at this phase: here is the closest one.",
+      "Empty": "No creature to draw for this place at this phase.",
+      "Difficulties": {
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard",
+        "deadly": "Deadly"
+      }
     },
     "Calendar": {
       "GmOnly": "GM only.",
@@ -419,6 +442,10 @@
       "LevelCapDisabled": {
         "Name": "Disable the level cap",
         "Hint": "Outside the campaign only: characters rise to level 20 whatever the number of broken stones."
+      },
+      "ReturnPhase": {
+        "Name": "Phase of the return",
+        "Hint": "Advance it by hand as time passes, after each broken stone. It stays bounded by the ticked stones: phase 1 with one or two stones, then 2, 3, 4 and 5 at six stones (no bound if the level cap is disabled). The encounter generator draws from the bestiary up to this phase."
       }
     },
     "Tabs": {

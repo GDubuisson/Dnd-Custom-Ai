@@ -304,8 +304,10 @@ prévu : la forêt de Logne brisée par les PJ, puis Ulrich à la Sümpfenmark) 
 Toutes reprennent exactement un bloc SRD 5.1 (seuls le Kraken affaibli, le Jeune arbre éveillé, les paliers d'Ulrich, le
 Champion d'Ulrich et le Capitaine pirate sont dérivés, FP recalculé).
 
-Chaque entrée porte `flags["dnd-custom-ai"].phase` (0 à 3, `DND_CUSTOM.bestiaryPhases`) et
-`.habitat` (`DND_CUSTOM.bestiaryHabitats`) ; un test de cohérence refuse toute créature surnaturelle
+Chaque entrée porte `flags["dnd-custom-ai"].phase` (0 à 5, `DND_CUSTOM.bestiaryPhases`) et
+`.habitat` (`DND_CUSTOM.bestiaryHabitats`), plus `.randomEncounter: false` pour les fiches que la
+macro « Rencontre aléatoire » ne tire jamais (créatures uniques, peuples non hostiles, bêtes
+inoffensives) ; un test de cohérence refuse toute créature surnaturelle
 en phase 0 hors du large (`fitsSealedWorld`), sauf Kisaeth renaissante, confinée au site de Kis, les plantes de Tirwen et le sage du Zahir avec ses
 invocations, que la pierre fait exister dès le monde scellé (`DND_CUSTOM.bestiaryLeakTypes`). Bloc SRD recopié au schéma simplifié : jet d'attaque =
 modificateur + `bonus`, dégâts = dés + modificateur + `damage.bonus` ; ce que le schéma ne modélise

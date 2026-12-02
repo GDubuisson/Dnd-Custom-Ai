@@ -747,7 +747,7 @@
       }
     ],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "coast" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "coast", "randomEncounter": false }
     }
   },
   {
@@ -1410,7 +1410,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "common" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "common", "randomEncounter": false }
     }
   },
   {
@@ -1677,7 +1677,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "fleuraine" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "fleuraine", "randomEncounter": false }
     }
   },
   {
@@ -1711,7 +1711,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "fleuraine" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "fleuraine", "randomEncounter": false }
     }
   },
   {
@@ -1774,7 +1774,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "fleuraine" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "fleuraine", "randomEncounter": false }
     }
   },
   {
@@ -1837,7 +1837,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "altenmark" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "altenmark", "randomEncounter": false }
     }
   },
   {
@@ -1866,7 +1866,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "altenmark" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "altenmark", "randomEncounter": false }
     }
   },
   {
@@ -2014,7 +2014,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "lucentia" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "lucentia", "randomEncounter": false }
     }
   },
   {
@@ -2407,7 +2407,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "abyss" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "abyss", "randomEncounter": false }
     }
   },
   {
@@ -2442,7 +2442,7 @@
     },
     "items": [],
     "flags": {
-      "dnd-custom-ai": { "phase": 1, "habitat": "coast" }
+      "dnd-custom-ai": { "phase": 1, "habitat": "coast", "randomEncounter": false }
     }
   },
   {
@@ -2554,7 +2554,7 @@
       }
     ],
     "flags": {
-      "dnd-custom-ai": { "phase": 0, "habitat": "common" }
+      "dnd-custom-ai": { "phase": 0, "habitat": "common", "randomEncounter": false }
     }
   },
   {
@@ -6848,7 +6848,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 1,
-        "habitat": "altenmark"
+        "habitat": "altenmark",
+        "randomEncounter": false
       }
     }
   },
@@ -7013,7 +7014,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 4,
-        "habitat": "altenmark"
+        "habitat": "altenmark",
+        "randomEncounter": false
       }
     }
   },
@@ -7090,7 +7092,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 2,
-        "habitat": "lucentia"
+        "habitat": "lucentia",
+        "randomEncounter": false
       }
     }
   },
@@ -7322,7 +7325,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 2,
-        "habitat": "ravenmoor"
+        "habitat": "ravenmoor",
+        "randomEncounter": false
       }
     }
   },
@@ -7467,7 +7471,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 2,
-        "habitat": "azhar"
+        "habitat": "azhar",
+        "randomEncounter": false
       }
     }
   },
@@ -7544,7 +7549,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 4,
-        "habitat": "azhar"
+        "habitat": "azhar",
+        "randomEncounter": false
       }
     }
   },
@@ -8208,7 +8214,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 3,
-        "habitat": "common"
+        "habitat": "common",
+        "randomEncounter": false
       }
     }
   },
@@ -8625,7 +8632,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 3,
-        "habitat": "common"
+        "habitat": "common",
+        "randomEncounter": false
       }
     }
   },
@@ -8751,7 +8759,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 3,
-        "habitat": "common"
+        "habitat": "common",
+        "randomEncounter": false
       }
     }
   },
@@ -9463,7 +9472,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 4,
-        "habitat": "common"
+        "habitat": "common",
+        "randomEncounter": false
       }
     }
   },
@@ -22773,7 +22783,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 3,
-        "habitat": "altenmark"
+        "habitat": "altenmark",
+        "randomEncounter": false
       }
     }
   },
@@ -22867,7 +22878,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 4,
-        "habitat": "valdera"
+        "habitat": "valdera",
+        "randomEncounter": false
       }
     }
   },
@@ -22961,7 +22973,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 5,
-        "habitat": "valdera"
+        "habitat": "valdera",
+        "randomEncounter": false
       }
     }
   },
@@ -26088,7 +26101,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 3,
-        "habitat": "coast"
+        "habitat": "coast",
+        "randomEncounter": false
       }
     }
   },
@@ -26556,7 +26570,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 3,
-        "habitat": "abyss"
+        "habitat": "abyss",
+        "randomEncounter": false
       }
     }
   },
@@ -29715,7 +29730,7 @@
       }
     ],
     "flags": {
-      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand" }
+      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand", "randomEncounter": false }
     }
   },
   {
@@ -29800,7 +29815,7 @@
       }
     ],
     "flags": {
-      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand" }
+      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand", "randomEncounter": false }
     }
   },
   {
@@ -29885,7 +29900,7 @@
       }
     ],
     "flags": {
-      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand" }
+      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand", "randomEncounter": false }
     }
   },
   {
@@ -29970,7 +29985,7 @@
       }
     ],
     "flags": {
-      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand" }
+      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand", "randomEncounter": false }
     }
   },
   {
@@ -30056,7 +30071,7 @@
       }
     ],
     "flags": {
-      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand" }
+      "dnd-custom-ai": { "phase": 1, "habitat": "ulrichBand", "randomEncounter": false }
     }
   },
   {

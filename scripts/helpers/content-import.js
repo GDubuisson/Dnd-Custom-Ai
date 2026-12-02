@@ -155,6 +155,13 @@ function diffPatch(entry, existing) {
     const mergedSystem = foundry.utils.mergeObject(currentSystem, entry.system, { inplace: false });
     if (!foundry.utils.equals(mergedSystem, currentSystem)) patch.system = entry.system;
   }
+  // Flags du système (phase, milieu, exclusion des rencontres…) : un ajout au JSON atteint aussi l'existant.
+  const entryFlags = entry.flags?.[SYSTEM_ID];
+  if (entryFlags) {
+    const currentFlags = existing.toObject().flags?.[SYSTEM_ID] ?? {};
+    const mergedFlags = foundry.utils.mergeObject(currentFlags, entryFlags, { inplace: false });
+    if (!foundry.utils.equals(mergedFlags, currentFlags)) patch.flags = { [SYSTEM_ID]: entryFlags };
+  }
   if (!Object.keys(patch).length) return null;
   return { _id: existing.id ?? existing._id, ...patch };
 }

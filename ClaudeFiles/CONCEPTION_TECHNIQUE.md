@@ -102,6 +102,10 @@ scripts/
     level-cap.js                # plafond de niveau des pierres brisées : réglages de monde (un booléen
                                  # par site, `brokenSite<Site>`, + `levelCapDisabled`), currentLevelCap(),
                                  # preUpdateActor qui bloque `system.xp` au seuil suivant le plafond
+    encounter-builder.js        # rencontres aléatoires, fonctions PURES (testées) : phase permise par les
+                                 # pierres, pioche du bestiaire (lieu/phase/exclusions), budget d'XP du DMG
+    random-encounters.js        # réglage de monde `returnPhase`, macro MJ « Rencontre aléatoire »
+                                 # (DialogV2 → index du compendium adversaires → chuchotement au MJ)
     calendar.js                 # macro MJ « Configurer le calendrier » (créée seulement si le module
                                  # Simple Calendar Reborn est actif) : buildCalendarConfig/buildFeastNotes
                                  # (purs, testés) depuis scripts/data/calendar.json → api.configureCalendar
@@ -748,9 +752,34 @@ chargement). Premier usage : les fiches « Ulrich (N pierres) » devenues « Ulr
   baisser un total existant (`max(limite, xp actuel)`). `#onLevelUp` refuse aussi la montée au
   plafond. La fiche distingue `levelUpAvailable` (bouton) et `levelCapReached` (cadenas inerte avec
   infobulle neutre, plafond affiché au seul MJ). `awardXp` signale au MJ les personnages bloqués.
-- Pas de lien avec les phases du bestiaire pour l'instant (à fixer avec les rencontres aléatoires).
+- Lien avec les phases du bestiaire : cf. section suivante (rencontres aléatoires).
 - Tests : `rules.test.js`, `templates.test.js`, E2E `level-cap.cy.js` ; `level-up.cy.js` désactive
   le plafond le temps de ses tests et rend le réglage ensuite.
+
+## Phase du retour et rencontres aléatoires — `encounter-builder.js` / `random-encounters.js` (2026-12-02)
+
+- Décisions du MJ : générateur (pas de tables figées), lieu = nation (+ côtes, large), combats seuls,
+  phase GLOBALE. Réglage de monde `returnPhase` (0-5, avancé à la main) borné par
+  `DND_CUSTOM.maxPhaseByBrokenStones` = `[0, 1, 1, 2, 3, 4, 5]` (index = pierres brisées), sans borne
+  si `levelCapDisabled`. `game.dndCustomAi.currentReturnPhase()` donne la phase effective.
+- Pioche (`encounterPool`) : `DND_CUSTOM.encounterPlaces[lieu].habitats` (nation + `common` ; côtes =
+  `coast` ; large = `coast` + `abyss`), `phase <= phase choisie`, jamais les sites de pierre, jamais
+  une fiche au flag `randomEncounter: false` (31 fiches : créatures uniques — Kraken, Ceniza,
+  Ulrich, Kaspar, Waldvater, esprits du Silver Lake et des Sceaux, Écho des collines, Ancien des
+  profondeurs —, peuples non hostiles — troll, xorn, homme-poisson, homme-lézard, elfes sauvages,
+  Hausgeist —, bêtes inoffensives). `ulrichBand` s'ajoute en Altenmark si `brokenSiteSumpfenmark`
+  (`DND_CUSTOM.ulrichBandTerritory`). Poids ×2 pour les créatures de la phase en cours.
+- Composition (`buildEncounter`) : DMG 2014. Seuils par PJ `encounterXpThresholds`, multiplicateur
+  selon le nombre de créatures (décalé d'un cran sous 3 PJ / à partir de 6), fourchette visée = seuil
+  de la difficulté → seuil suivant (mortelle : ×1,5). Tirages aléatoires (300 essais) d'une espèce en
+  nombre ou d'un meneur + escorte plus faible, `encounterMaxCreatures` = 8 ; à défaut, la plus
+  proche, marquée `exact: false` (message « approximative »). XP tiré du FP (`challengeRatingXp`),
+  pas de `xpReward`.
+- `diffPatch` (`content-import.js`) resynchronise désormais aussi `flags["dnd-custom-ai"]` : un flag
+  ajouté au JSON atteint les documents déjà importés (avant, seuls `img`/`system` l'étaient).
+- Sortie : `ChatMessage` chuchoté aux MJ, créatures en `@UUID[...]` (liens à glisser sur la scène).
+- Tests : `encounter-builder.test.js` (dont un balayage du vrai bestiaire : chaque lieu × phase ×
+  niveau trouve une rencontre), E2E `random-encounters.cy.js`.
 
 ## Test opposé (Agripper/Bousculer) — `opposedCheckType`
 

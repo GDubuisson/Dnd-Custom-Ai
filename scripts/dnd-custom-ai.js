@@ -41,6 +41,13 @@ import { registerEquipmentHooks } from "./helpers/equipment-hooks.js";
 import { registerHitPointHooks } from "./helpers/hit-point-hooks.js";
 import { registerCombatEffectHooks } from "./helpers/combat-effect-hooks.js";
 import { registerLevelCapSettings, registerLevelCapHooks, currentLevelCap } from "./helpers/level-cap.js";
+import {
+  registerReturnPhaseSetting,
+  ensureRandomEncounterMacro,
+  openRandomEncounterDialog,
+  rollRandomEncounter,
+  currentReturnPhase
+} from "./helpers/random-encounters.js";
 import { loadSystemJson } from "./helpers/system-json.js";
 
 const SYSTEM_ID = "dnd-custom-ai";
@@ -119,8 +126,9 @@ Hooks.once("init", async () => {
   DocumentSheetConfig.registerSheet(Item, SYSTEM_ID, LanguageItemSheet, { types: ["language"], makeDefault: true });
 
   registerHandlebarsHelpers();
-  // Réglages de monde : pierres brisées et plafond de niveau.
+  // Réglages de monde : pierres brisées et plafond de niveau, puis phase du retour (bornée par les pierres).
   registerLevelCapSettings();
+  registerReturnPhaseSetting();
 
   // Préchargement des partials hors PARTS : en-têtes de classe et parties communes des fiches d'Item.
   await foundry.applications.handlebars.loadTemplates([
@@ -142,7 +150,10 @@ Hooks.once("init", async () => {
     importSystemContent,
     resyncControlledToken,
     configureCalendar,
-    currentLevelCap
+    currentLevelCap,
+    currentReturnPhase,
+    openRandomEncounterDialog,
+    rollRandomEncounter
   };
 });
 
@@ -157,6 +168,7 @@ Hooks.once("ready", async () => {
   await ensureContentImportMacro();
   await ensureTokenResyncMacro();
   await ensureCalendarMacro();
+  await ensureRandomEncounterMacro();
   await importSystemContent({ notifyIfEmpty: false });
   // Fin de l'import automatique (création ET resynchronisation), attendue par les tests E2E.
   game.dndCustomAi.contentImported = true;

@@ -229,6 +229,15 @@ strict : au plafond, l'XP reste bloqué au seuil du niveau suivant, sans réserv
 un cadenas à la place du bouton, avec une infobulle qui ne parle pas des pierres. Seul le MJ voit
 le plafond chiffré. Dès la pierre suivante, le personnage peut monter d'un niveau.
 
+**Phase du retour et rencontres aléatoires (2026-12-02).** Un réglage « Phase du retour » suit le
+retour de la magie : le MJ l'avance à la main au fil du temps, borné par les pierres cochées (phase 1
+avec une ou deux pierres, puis 2, 3, 4 et 5 à six pierres). La macro MJ « Rencontre aléatoire » tire
+un combat selon le lieu (une nation, les côtes ou le large), la phase, le niveau et le nombre de PJ
+et la difficulté, dans le budget d'XP du DMG, et le chuchote au MJ. Elle ne tire ni les sites de
+pierre (leurs tables sont dans le journal des sites), ni les créatures uniques, ni les peuples non
+hostiles, ni les bêtes inoffensives ; la bande d'Ulrich rôde en Altenmark une fois la Sümpfenmark
+brisée.
+
 ### Points d'inspiration (règle maison, 2026-08-25)
 Distincts de l'Inspiration bardique du SRD (Capacité de Barde). Compteur libre, sans maximum,
 accordé manuellement par le MJ (champ éditable côté MJ uniquement, visible mais verrouillé côté

@@ -5,6 +5,24 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.37.0] - 2026-12-02
+
+**Les rencontres aléatoires.**
+- Nouveau réglage « Phase du retour » : le MJ l'avance à la main au fil du temps, borné par les
+  pierres cochées (phase 1 avec une ou deux pierres, puis 2, 3, 4 et 5 à six pierres).
+- Nouvelle macro MJ « Rencontre aléatoire » : lieu (une nation, les côtes ou le large), phase (la
+  phase en cours présélectionnée), niveau et nombre de PJ (préremplis), difficulté. Elle pioche dans
+  le bestiaire jusqu'à cette phase, les créatures de la phase en cours plus souvent, compose un
+  groupe d'au plus 8 créatures dans le budget d'XP du DMG et le chuchote au MJ, avec des liens à
+  glisser sur la scène.
+- Hors du tirage : les sites de pierre (leurs rencontres sont dans le journal des sites), les
+  créatures uniques (Kraken, Ceniza, Ulrich, Kaspar, Waldvater, esprits…), les peuples non hostiles
+  (troll, xorn, homme-poisson, homme-lézard, elfes sauvages, Hausgeist) et les bêtes inoffensives. La
+  bande d'Ulrich rôde en Altenmark une fois la pierre de la Sümpfenmark brisée.
+- L'import du contenu resynchronise aussi les marqueurs du système (phase, milieu…) des fiches déjà
+  présentes dans les compendiums.
+- Le Guide MJ explique la phase du retour et la macro.
+
 ## [1.36.0] - 2026-11-24
 
 **Le plafond des pierres brisées.**
