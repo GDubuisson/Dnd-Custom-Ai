@@ -8,6 +8,7 @@ import {
   WORLD_SPELLS,
   WORLD_FEATURES,
   WORLD_FEATS,
+  WORLD_SHARDS,
   WORLD_WEAPONS,
   WORLD_ARMORS,
   WORLD_GEAR,
@@ -426,7 +427,7 @@ describe("world-items/npcs.json — cohérence (NpcData) + butin embarqué", () 
 
   // Un nom retiré encore présent dans le JSON serait supprimé puis recréé à chaque chargement.
   test("entrées retirées (retired-content.json) : absentes du JSON courant, fichiers connus", () => {
-    const current = { "npcs.json": WORLD_NPCS, "languages.json": WORLD_LANGUAGES };
+    const current = { "npcs.json": WORLD_NPCS, "languages.json": WORLD_LANGUAGES, "feats.json": WORLD_FEATS };
     for (const [file, names] of Object.entries(RETIRED_CONTENT)) {
       assert.ok(current[file], `fichier inconnu dans retired-content.json : ${file}`);
       const present = new Set(current[file].map((entry) => entry.name));
@@ -720,14 +721,22 @@ describe("world-items/languages.json — cohérence avec scripts/data/origins.js
   });
 });
 
-// Éclats (récompenses des pierres) : dons rangés dans « Éclats », sorts octroyés présents dans le compendium.
-describe("world-items/feats.json — dons d'éclat", () => {
-  const SHARDS = WORLD_FEATS.filter((feat) => feat.flags?.["dnd-custom-ai"]?.shard);
+// Éclats (récompenses des pierres) : Items du monde réservés au MJ (shards.json), jamais dans le
+// compendium « Dons » visible des joueurs ; sorts octroyés présents dans le compendium des sorts.
+describe("world-items/shards.json — dons d'éclat", () => {
+  const SHARDS = WORLD_SHARDS;
   const SPELL_NAMES = new Set(WORLD_SPELLS.map((spell) => spell.name));
 
   test("les 9 dons d'éclat sont présents et marqués", () => {
     assert.equal(SHARDS.length, 9);
     assert.ok(SHARDS.some((feat) => feat.name === "Marque d'éclat"));
+    for (const feat of SHARDS) assert.equal(feat.flags?.["dnd-custom-ai"]?.shard, true, feat.name);
+  });
+
+  test("aucun don d'éclat dans feats.json (compendium visible des joueurs, proposé à la montée de niveau)", () => {
+    const featNames = new Set(WORLD_FEATS.map((feat) => feat.name));
+    assert.ok(!WORLD_FEATS.some((feat) => feat.flags?.["dnd-custom-ai"]?.shard));
+    for (const feat of SHARDS) assert.ok(!featNames.has(feat.name), feat.name);
   });
 
   for (const feat of SHARDS) {
@@ -753,7 +762,7 @@ describe("world-items — descriptions lues par les joueurs, sans notes d'implé
   // Les écarts au SRD et les limites du système relèvent du Guide du MJ, pas de la fiche du joueur.
   const META = [/SRD/, /D&D/, /ce système/i, /simplifi/i, /non modélis/i, /automatis/i, /hors scope/i, /\btoken\b/i];
   const playerFacing = [
-    ...WORLD_FEATURES, ...WORLD_FEATS, ...WORLD_SPELLS, ...WORLD_SUBCLASSES, ...WORLD_CLASSES, ...WORLD_ORIGIN_ITEMS,
+    ...WORLD_FEATURES, ...WORLD_FEATS, ...WORLD_SHARDS, ...WORLD_SPELLS, ...WORLD_SUBCLASSES, ...WORLD_CLASSES, ...WORLD_ORIGIN_ITEMS,
     ...WORLD_WEAPONS, ...WORLD_ARMORS, ...WORLD_GEAR, ...WORLD_TOOLS, ...WORLD_LANGUAGES, ...WORLD_REGIONAL, ...WORLD_HISTORICAL
   ];
   for (const entry of playerFacing) {

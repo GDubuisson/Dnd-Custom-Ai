@@ -12,5 +12,16 @@
     "Orc",
     "Saurien",
     "Elfique ancien"
+  ],
+  "feats.json": [
+    "Marque d'éclat",
+    "Résonance (3 pierres)",
+    "Résonance (5 pierres)",
+    "Éclat absorbé (+2)",
+    "Éclat de Kis",
+    "Éclat de Zahir",
+    "Éclat de Tirwen",
+    "Éclat de Velencia",
+    "Éclat de la Sümpfenmark"
   ]
 }

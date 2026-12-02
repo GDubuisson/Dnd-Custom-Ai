@@ -130,13 +130,16 @@ scripts/
                                  # resynchronisé à chaque chargement (syncGmAuthoredJournal, journal.js :
                                  # pages flag systemPage, source comparée via le flag source ; pages du MJ intactes)
     origins-journal.js, player-guide-journal.js, gm-guide-journal.js  # génération du contenu
-                                 # de référence dans le Journal du monde ; Guide du Joueur et
-                                 # Comparatif des Origines créés une fois via ensureGmAuthoredJournal
-                                 # (journal.js, garde MJ + anti-écrasement), ownership.default =
-                                 # OBSERVER (visibles des joueurs) ; Guide du MJ (NONE) resynchronisé
-                                 # via syncGmAuthoredJournal. adoptUnflagged : les pages sans flag d'un
-                                 # Journal créé avant la resynchronisation sont reprises par leur nom. Un Journal
-                                 # créé « Aucun » avant ce param est remonté à OBSERVER au chargement.
+                                 # de référence dans le Journal du monde ; Comparatif des Origines créé
+                                 # une fois via ensureGmAuthoredJournal (journal.js, garde MJ +
+                                 # anti-écrasement) ; Guide du Joueur (OBSERVER) et Guide du MJ (NONE)
+                                 # resynchronisés via syncGmAuthoredJournal. adoptUnflagged : les pages
+                                 # sans flag d'un Journal créé avant la resynchronisation sont reprises
+                                 # par leur nom ; retiredPageNames : anciens titres supprimés ; les pages
+                                 # du système suivent l'ordre de buildPages (sort). Un Journal créé
+                                 # « Aucun » est remonté au niveau demandé (raiseDefaultOwnership). Le
+                                 # Guide du MJ est synchronisé après les autres Journaux : sa page « Liens
+                                 # utiles » contient des @UUID vers eux.
     handlebars-helpers.js       # helpers Handlebars custom
     tactical-distance.js        # MELEE_REACH_METERS, tokenCenter, distanceBetweenPoints —
                                  # mesure de distance via canvas.grid.measurePath, base commune du
@@ -377,10 +380,8 @@ du nouveau jet toujours conservé (jamais le meilleur des deux).
 - **i18n** : le glossaire est FR uniquement (comme les Journaux Guide Joueur/MJ). Le helper
   reçoit un slug littéral, jamais une clé `DND_CUSTOM.*` — donc invisible au test
   `i18n-coverage.test.js`, et aucune entrée `lang/*.json` requise.
-- **Régénération** : la page « Glossaire » du Guide du Joueur n'est créée qu'une fois (si
-  absente) ; ajouter une entrée au glossaire ne met pas à jour un monde existant tant que le
-  Journal n'est pas supprimé/recréé. Les infobulles de la fiche, elles, sont toujours à jour
-  (lues au rendu).
+- **Régénération** : la page « Glossaire » du Guide du Joueur est resynchronisée à chaque
+  chargement (depuis la 1.39.0), comme les infobulles de la fiche (lues au rendu).
 - Les `*Tooltip` de `lang/*.json` qui recopiaient une définition ont été supprimées (10 clés) —
   les infobulles concernées passent par le glossaire. `HPTemp`, `XpBarTooltip`,
   `OpenDescriptionTooltip`, `Roll.Tooltip`/`Roll.DamageTooltip` (indices d'action, pas des
@@ -816,7 +817,9 @@ natif Foundry) : aucune notion de durée ni de **propriétaire** n'est tracée n
 Rage : le bonus/la résistance dépend de `actor.statuses.has("raging")`, pas de la possession de la
 Capacité "Rage").
 
-- **Dons d'éclat (v1.12.0)** : `FeatureData#abilityChoiceBonus` (1 ou 2) s'additionne dans
+- **Dons d'éclat (v1.12.0, Items du monde MJ depuis v1.39.0 : `shards.json`, `WORLD_ITEM_FILES`,
+  dossier `Folders.ShardsGm` ; noms déclarés dans `retired-content.json` > `feats.json` pour les
+  retirer du compendium « Dons » des mondes existants, l'ancien dossier « Éclats » vide est élagué)** : `FeatureData#abilityChoiceBonus` (1 ou 2) s'additionne dans
   `deriveAbilities` pour chaque don à `offersAbilityChoice` réglé, sans plafond codé (22 est une règle
   écrite) ; `FeatureData#repeatable` laisse `_onDropItem` créer un exemplaire de plus au lieu de garder
   l'existant. Un don sans classe qui a `grantsSpells` octroie ses sorts au dépôt (`grantFeatSpells`,

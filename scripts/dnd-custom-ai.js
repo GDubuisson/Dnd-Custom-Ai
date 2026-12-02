@@ -19,7 +19,7 @@ import {
   LanguageItemSheet
 } from "./sheets/item-sheets.js";
 import { ensureOriginsJournal } from "./helpers/origins-journal.js";
-import { ensurePlayerGuideJournal } from "./helpers/player-guide-journal.js";
+import { syncPlayerGuideJournal } from "./helpers/player-guide-journal.js";
 import { syncGmGuideJournal } from "./helpers/gm-guide-journal.js";
 import { syncItemLoreJournal } from "./helpers/item-lore-journal.js";
 import { syncStoneSitesJournal } from "./helpers/stone-sites-journal.js";
@@ -168,10 +168,11 @@ Hooks.once("init", async () => {
 // Au chargement : Journaux, macros, import du contenu de référence et migrations.
 Hooks.once("ready", async () => {
   await ensureOriginsJournal();
-  await ensurePlayerGuideJournal();
-  await syncGmGuideJournal();
+  await syncPlayerGuideJournal();
   await syncItemLoreJournal();
   await syncStoneSitesJournal();
+  // Après les autres Journaux : ses liens pointent vers eux.
+  await syncGmGuideJournal();
   await ensureAwardXpMacro();
   await ensureContentImportMacro();
   await ensureTokenResyncMacro();

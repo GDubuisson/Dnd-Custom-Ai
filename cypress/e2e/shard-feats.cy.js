@@ -1,4 +1,4 @@
-// Dons d'éclat (récompenses des pierres) : rangement du compendium, sorts octroyés au glisser,
+// Dons d'éclat (récompenses des pierres) : Items du monde réservés au MJ, sorts octroyés au glisser,
 // lancer gratuit une fois par repos long, Éclat absorbé (+2) cumulable, PV de l'Éclat de Tirwen.
 
 const createdActorIds = [];
@@ -8,13 +8,11 @@ function sheetRoot() {
   return cy.get(".application.character");
 }
 
-// Glisse le don `name` du compendium « Dons » sur la fiche, par le vrai gestionnaire de dépôt.
-function dropFeatFromCompendium(name) {
+// Glisse le don d'éclat `name` des Items du monde sur la fiche, par le vrai gestionnaire de dépôt.
+function dropShardFeat(name) {
   return cy.window().then(async (win) => {
-    const pack = win.game.packs.get("dnd-custom-ai.dons");
-    const docs = await pack.getDocuments();
-    const feat = docs.find((doc) => doc.name === name);
-    expect(feat, `"${name}" présent dans le compendium Dons`).to.exist;
+    const feat = win.game.items.getName(name);
+    expect(feat, `"${name}" présent dans les Items du monde`).to.exist;
     const actor = win.game.actors.get(actorId);
     return actor.sheet._onDropItem(new win.DragEvent("drop"), feat);
   });
@@ -42,21 +40,26 @@ after(() => {
 describe("Dons d'éclat", () => {
   beforeEach(() => cy.loginAsGM());
 
-  it("le compendium Dons range les 9 dons d'éclat dans le dossier « Éclats » (T-SHARD-001)", () => {
+  it("les 9 dons d'éclat sont des Items du monde réservés au MJ, absents du compendium Dons (T-SHARD-001)", () => {
     cy.window().then(async (win) => {
+      const shards = win.game.items.filter((item) => item.flags?.["dnd-custom-ai"]?.shard);
+      expect(shards.length, "9 dons d'éclat").to.equal(9);
+      const folderName = win.game.i18n.localize("DND_CUSTOM.Folders.ShardsGm");
+      const player = win.game.users.find((user) => !user.isGM);
+      for (const item of shards) {
+        expect(item.folder?.name, `dossier de "${item.name}"`).to.equal(folderName);
+        expect(item.testUserPermission(player, "OBSERVER"), `"${item.name}" invisible du joueur`).to.be.false;
+      }
       const pack = win.game.packs.get("dnd-custom-ai.dons");
       const docs = await pack.getDocuments();
-      const shards = docs.filter((doc) => doc.flags?.["dnd-custom-ai"]?.shard);
-      expect(shards.length, "9 dons d'éclat").to.equal(9);
-      const folderName = win.game.i18n.localize("DND_CUSTOM.Folders.Shards");
-      for (const doc of shards) expect(doc.folder?.name, `dossier de "${doc.name}"`).to.equal(folderName);
-      const plain = docs.filter((doc) => !doc.flags?.["dnd-custom-ai"]?.shard);
-      for (const doc of plain) expect(doc.folder, `"${doc.name}" reste hors dossier`).to.not.exist;
+      expect(docs.filter((doc) => doc.flags?.["dnd-custom-ai"]?.shard), "aucun don d'éclat au compendium").to.be.empty;
+      for (const doc of docs) expect(doc.folder, `"${doc.name}" hors dossier`).to.not.exist;
+      expect(pack.folders.size, "ancien dossier « Éclats » supprimé").to.equal(0);
     });
   });
 
   it("Éclat de Zahir : Pas brumeux octroyé au glisser, gratuit une fois puis refusé (Guerrier) (T-SHARD-002)", () => {
-    dropFeatFromCompendium("Éclat de Zahir");
+    dropShardFeat("Éclat de Zahir");
     cy.window().should((win) => {
       const actor = win.game.actors.get(actorId);
       expect(actor.items.find((item) => item.type === "feature" && item.name === "Éclat de Zahir"), "don posé").to.exist;
@@ -98,9 +101,9 @@ describe("Dons d'éclat", () => {
   it("Éclat absorbé (+2) se prend deux fois et s'ajoute à la Marque d'éclat (T-SHARD-003)", () => {
     let strBefore;
     cy.window().then((win) => (strBefore = win.game.actors.get(actorId).system.abilities.str.total));
-    dropFeatFromCompendium("Marque d'éclat");
-    dropFeatFromCompendium("Éclat absorbé (+2)");
-    dropFeatFromCompendium("Éclat absorbé (+2)");
+    dropShardFeat("Marque d'éclat");
+    dropShardFeat("Éclat absorbé (+2)");
+    dropShardFeat("Éclat absorbé (+2)");
     cy.window().then(async (win) => {
       const actor = win.game.actors.get(actorId);
       const picks = actor.items.filter((item) => ["Marque d'éclat", "Éclat absorbé (+2)"].includes(item.name));
@@ -124,7 +127,7 @@ describe("Dons d'éclat", () => {
       hpBefore = actor.system.attributes.hp.max;
       level = actor.system.attributes.level;
     });
-    dropFeatFromCompendium("Éclat de Tirwen");
+    dropShardFeat("Éclat de Tirwen");
     cy.window().should((win) => {
       expect(win.game.actors.get(actorId).system.attributes.hp.max).to.equal(hpBefore + level);
     });

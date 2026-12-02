@@ -170,12 +170,18 @@ Guide du Joueur (`scripts/data/glossary.json`). Le texte libre (descriptions d'o
 biographie) n'est volontairement pas concerné.
 
 ### Journaux générés dans le monde
-Deux Journaux créés une fois au premier chargement (jamais réécrits ensuite, le MJ les édite
-librement), visibles de tous les joueurs (`ownership` par défaut = Observateur) : **Guide du
-Joueur** (glossaire, règles de base, sorts, classes, origines, langues, équipement) et
-**Comparatif des Origines**. Deux Journaux réservés au MJ, qui en partage ce qu'il veut, se
-resynchronisent à chaque chargement, pour que leurs mises à jour atteignent aussi les mondes
-existants : le **Guide du MJ** et les **Chroniques des objets** (histoire des objets régionaux et
+Deux Journaux visibles de tous les joueurs, en lecture seule (`ownership` par défaut =
+Observateur) : le **Guide du Joueur**, resynchronisé à chaque chargement depuis la 1.39.0, et le
+**Comparatif des Origines**, créé une seule fois. Le Guide du Joueur n'explique que ce qu'un joueur
+peut faire lui-même : Bien démarrer (fiche attribuée, assistant de création, infobulles), La fiche
+onglet par onglet, Jouer dans Foundry (cibler, Maj/Ctrl-clic, boutons du chat, combat, monture,
+compendiums, calendrier), puis Règles de base, Sorts, Classes, Origines, Langues, Équipement et
+Glossaire ; jamais un outil du MJ ni un secret de campagne. Deux Journaux réservés au MJ, qui en
+partage ce qu'il veut, se resynchronisent aussi à chaque chargement : le **Guide du MJ** (Liens
+utiles vers les autres Journaux, compendiums et Items du monde avec leur visibilité, dons d'éclat ;
+Réglages et macros ; Fonctionnement technique : contenu réécrit à chaque chargement, relais MJ,
+tokens, documents créés par le système ; Ce que le système automatise ; Capacités à arbitrer ;
+Simplifications assumées ; Expérience et montée de niveau) et les **Chroniques des objets** (histoire des objets régionaux et
 historiques, une page par région, plus une page « Secrets (MJ) » pour les objets liés à l'histoire
 cachée, à ne jamais partager). Une page du système y est réécrite si sa source a changé, une page
 ajoutée par le MJ n'est jamais touchée ; les pages d'un Journal créé avant cette resynchronisation
@@ -450,8 +456,10 @@ Agripper et Bousculer (test opposé, cf. "Combat — règles fonctionnelles" ci-
 caractéristiques (niveaux 4, 8, 12, 16, 19), jamais octroyés automatiquement — Athlète, Doué,
 Sentinelle, Alerte, Tenace, Chanceux, Magie d'initié, Résilient, Guérisseur, Combat monté.
 
-**Dons d'éclat** (dossier « Éclats » du compendium, flag `shard`) : récompenses de l'arc des
-pierres, données par le MJ. **Marque d'éclat** pour tout porteur (+1 à une caractéristique, Sens des
+**Dons d'éclat** (`world-items/shards.json`, flag `shard`) : Items du monde réservés au MJ, dossier
+« Éclats (MJ) », hors du compendium « Dons » visible des joueurs (depuis la 1.39.0 : leurs noms
+trahissaient les sites, et la montée de niveau les proposait). Récompenses de l'arc des
+pierres, données par le MJ en glissant le don sur la fiche. **Marque d'éclat** pour tout porteur (+1 à une caractéristique, Sens des
 éclats dont la portée suit la Résonance), **Résonance (3 pierres)** et **(5 pierres)** (+1 chacune),
 puis pour chaque pierre brisée par les PJ, au choix, le don d'éclat du site (**Kis**, **Zahir**,
 **Tirwen**, **Velencia**, **Sümpfenmark**) ou **Éclat absorbé (+2)**, seul don prenable plusieurs fois.

@@ -9,11 +9,6 @@ function regionSubfolder(entry) {
   return DND_CUSTOM.regions[entry.flags?.[SYSTEM_ID]?.region];
 }
 
-/** Dons d'éclat (flag `shard`) rangés dans le dossier « Éclats » du compendium des dons. */
-function featFolderKeys(entry) {
-  return entry.flags?.[SYSTEM_ID]?.shard ? ["DND_CUSTOM.Folders.Shards"] : [];
-}
-
 // Fichiers importés dans les Items du monde (rangés par dossier) ; les autres contenus
 // vont directement dans leur compendium (Item, ou Actor pour les adversaires).
 const WORLD_ITEM_FILES = [
@@ -36,7 +31,11 @@ const WORLD_ITEM_FILES = [
   { file: "historical.json", folderKey: "DND_CUSTOM.Folders.Historical", subfolder: regionSubfolder },
   // Langues des peuples revenus avec la magie : Items du monde (réservés au MJ), pas le compendium
   // « Langues », visible des joueurs, pour ne pas annoncer ces peuples avant qu'ils paraissent.
-  { file: "people-languages.json", folderKey: "DND_CUSTOM.Folders.PeopleLanguages" }
+  { file: "people-languages.json", folderKey: "DND_CUSTOM.Folders.PeopleLanguages" },
+  // Dons d'éclat (récompenses de l'arc des pierres) : Items du monde réservés au MJ, qui les donne au
+  // moment voulu. Hors du compendium « Dons », visible des joueurs : leurs noms trahissent les sites de
+  // pierre, et la montée de niveau les proposerait comme dons ordinaires.
+  { file: "shards.json", folderKey: "DND_CUSTOM.Folders.ShardsGm" }
 ];
 const COMPENDIUM_FILES = [
   { file: "classes.json", pack: `${SYSTEM_ID}.classes` },
@@ -44,10 +43,11 @@ const COMPENDIUM_FILES = [
   { file: "origins.json", pack: `${SYSTEM_ID}.origines` },
   { file: "spells.json", pack: `${SYSTEM_ID}.sorts` },
   { file: "features.json", pack: `${SYSTEM_ID}.capacites` },
+  // Plus aucun dossier : l'ancien dossier « Éclats » (dons d'éclat sortis en 1.39.0) est supprimé une fois vide.
   {
     file: "feats.json",
     pack: `${SYSTEM_ID}.dons`,
-    folderPath: featFolderKeys,
+    folderPath: () => [],
     folderLabels: () => ["DND_CUSTOM.Folders.Shards"]
   },
   { file: "languages.json", pack: `${SYSTEM_ID}.langues` },

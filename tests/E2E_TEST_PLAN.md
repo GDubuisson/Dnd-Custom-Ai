@@ -317,12 +317,13 @@ gérées séparément) — étendue ici aux sauvegardes normales, sur demande ex
 
 | ID | Titre | Priorité | Couche | Étapes clés | Résultat attendu |
 |---|---|---|---|---|---|
-| T-SHARD-001 | Rangement du compendium Dons | P2 | E2E | Ouvrir le compendium « Dons » après l'import | Les 9 dons d'éclat dans « Éclats », les dons du manuel hors dossier |
+| T-SHARD-001 | Dons d'éclat réservés au MJ | P2 | E2E | Après l'import, lister les Items du monde et le compendium « Dons » | Les 9 dons d'éclat dans les Items du monde, dossier « Éclats (MJ) », invisibles du joueur ; aucun dans le compendium, plus aucun dossier |
 | T-SHARD-002 | Sort d'éclat gratuit une fois | P1 | E2E | Glisser Éclat de Zahir sur un Guerrier, lancer Pas brumeux deux fois | Sort octroyé au dépôt ; 1er lancer gratuit (utilisation consommée), 2e refusé faute d'emplacement |
 | T-SHARD-003 | Éclat absorbé cumulable | P1 | E2E | Glisser Marque d'éclat puis deux fois Éclat absorbé (+2), choisir Force | Trois dons sur la fiche, Force +5 |
 | T-SHARD-004 | PV de l'Éclat de Tirwen | P2 | E2E | Glisser Éclat de Tirwen | PV max + niveau |
 | T-JOURNAL-004 | Journal « Sites de pierre » | P2 | E2E | Abîmer la page de Kis, ajouter une page du MJ, recharger | Journal réservé au MJ ; page de Kis restaurée ; page du MJ conservée (`journal-visibility.cy.js`) |
 | T-JOURNAL-005 | Chroniques et Guide du MJ resynchronisés | P2 | E2E | Recréer chaque Journal comme un ancien monde (pages sans flag, contenu périmé) plus une page du MJ, recharger | Pages reprises par leur nom, sans doublon, contenu courant (mauvaise fin de l'œuf de Varhun) ; page du MJ conservée (`journal-visibility.cy.js`) |
+| T-JOURNAL-006 | Guide du Joueur resynchronisé, liens du Guide du MJ | P2 | E2E | Recréer le Guide du Joueur comme un ancien monde (pages sans flag dans le désordre, page « Sorts (système simplifié) », page du MJ, visibilité Aucun), recharger | Observateur rattrapé ; page retirée supprimée ; pages reprises dans l'ordre du système et réécrites ; page du MJ conservée ; « Liens utiles » du Guide du MJ pointe vers les Journaux (`journal-visibility.cy.js`) |
 
 Implémenté dans `cypress/e2e/shard-feats.cy.js`.
 

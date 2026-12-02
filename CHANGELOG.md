@@ -5,6 +5,25 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.39.0] - 2026-12-02
+
+**Les guides en jeu refondus, les Éclats réservés au MJ.**
+- Les 9 dons d'éclat quittent le compendium « Dons », visible des joueurs : ce sont désormais des
+  Items du monde réservés au MJ, dossier « Éclats (MJ) », qu'il glisse sur la fiche au moment voulu.
+  Ils ne sont plus proposés au choix de don d'une montée de niveau. Dans les mondes existants, ils
+  sont retirés du compendium et l'ancien dossier « Éclats » disparaît.
+- Guide du Joueur réécrit et désormais resynchronisé à chaque chargement : Bien démarrer, La fiche
+  onglet par onglet, Jouer dans Foundry (cibler, jets, boutons du chat, combat, monture,
+  compendiums, calendrier), puis les règles, sorts, classes, origines, langues, équipement et le
+  glossaire. Il ne parle que de ce que le joueur peut faire lui-même ; les pages ajoutées par le MJ
+  sont conservées.
+- Guide du MJ réécrit : Liens utiles (liens vers les autres Journaux, compendiums et Items du
+  monde avec leur visibilité, dons d'éclat), Réglages et macros, Fonctionnement technique, Ce que le
+  système automatise, puis les pages existantes corrigées (bestiaire, sous-classes, Ki, Forme
+  sauvage, dés de vie).
+- Corrections : l'infobulle de montée de niveau dit que le joueur monte lui-même ; glossaire à
+  jour (emplacements de sorts dans l'onglet Capacités, repos long, repos court et Épuisement).
+
 ## [1.38.0] - 2026-12-02
 
 **Les rencontres particulières : lieutenants d'Ulrich et kobolds.**

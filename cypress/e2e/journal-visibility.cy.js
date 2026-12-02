@@ -135,8 +135,9 @@ describe("Visibilité des Journaux générés par le système", () => {
     const NOTES = "Notes du MJ (test)";
     const systemPageNames = {};
     cy.loginAsGM();
-    // Attendre la resynchronisation du chargement (pages du système marquées).
+    // Attendre la fin du hook ready (tous les Journaux resynchronisés, puis l'import du contenu).
     cy.window({ timeout: 25000 }).should((win) => {
+      expect(win.game.dndCustomAi?.contentImported, "chargement terminé").to.be.true;
       for (const key of KEYS) {
         const pages = journalByKey(win, key)?.pages.filter((page) => page.flags?.["dnd-custom-ai"]?.systemPage);
         expect(pages, `« ${key} » : pages du système marquées`).to.not.be.empty;
@@ -180,6 +181,62 @@ describe("Visibilité des Journaux générés par le système", () => {
 
     cy.window().then(async (win) => {
       for (const key of KEYS) await journalByKey(win, key).pages.getName(NOTES)?.delete();
+    });
+  });
+
+  // Guide du Joueur d'un ancien monde : créé une seule fois, pages sans flag, dont une page retirée.
+  // Au rechargement : pages reprises et réordonnées, page retirée supprimée, page du MJ conservée,
+  // visibilité Observateur rattrapée. Le Guide du MJ pointe vers les autres Journaux.
+  it("le Guide du Joueur se resynchronise et le Guide du MJ lie les Journaux (T-JOURNAL-006)", () => {
+    const KEY = "DND_CUSTOM.Journal.PlayerGuideTitle";
+    const RETIRED = "Sorts (système simplifié)";
+    const NOTES = "Notes du MJ (test)";
+    let systemPageNames = [];
+    cy.loginAsGM();
+    cy.window({ timeout: 25000 }).should((win) => {
+      expect(win.game.dndCustomAi?.contentImported, "chargement terminé").to.be.true;
+      const pages = journalByKey(win, KEY)?.pages.filter((page) => page.flags?.["dnd-custom-ai"]?.systemPage);
+      expect(pages, "pages du système marquées").to.not.be.empty;
+    });
+    cy.window().then(async (win) => {
+      const journal = journalByKey(win, KEY);
+      systemPageNames = journal.pages.contents
+        .filter((page) => page.flags?.["dnd-custom-ai"]?.systemPage)
+        .sort((a, b) => a.sort - b.sort)
+        .map((page) => page.name);
+      const name = journal.name;
+      await journal.delete();
+      // Ordre inversé, contenu périmé, une page retirée et une page du MJ.
+      const pages = [...systemPageNames].reverse().concat(RETIRED, NOTES).map((pageName, index) => ({
+        name: pageName,
+        type: "text",
+        sort: (index + 1) * 100,
+        text: { format: 1, content: pageName === NOTES ? "<p>mes notes</p>" : "<p>ancienne version</p>" }
+      }));
+      await win.JournalEntry.create(win.JSON.parse(JSON.stringify({ name, ownership: { default: NONE }, pages })));
+    });
+
+    cy.loginAsGM();
+    cy.window({ timeout: 25000 }).should((win) => {
+      const journal = journalByKey(win, KEY);
+      expect(journal.ownership.default, "remonté à Observateur").to.equal(OBSERVER);
+      expect(journal.pages.getName(RETIRED), "page retirée supprimée").to.not.exist;
+      const ordered = journal.pages.contents
+        .filter((page) => page.flags?.["dnd-custom-ai"]?.systemPage)
+        .sort((a, b) => a.sort - b.sort);
+      expect(ordered.map((page) => page.name), "pages reprises dans l'ordre du système").to.deep.equal(systemPageNames);
+      for (const page of ordered) expect(page.text.content, `${page.name} réécrite`).to.not.include("ancienne version");
+      expect(journal.pages.getName(NOTES).text.content, "page du MJ conservée").to.include("mes notes");
+
+      const links = journalByKey(win, GM_JOURNAL_KEY).pages.getName(win.game.i18n.localize("DND_CUSTOM.Journal.GmGuidePageLinks"));
+      const source = links.flags["dnd-custom-ai"].source;
+      for (const key of [KEY, "DND_CUSTOM.Journal.StoneSitesTitle", "DND_CUSTOM.Journal.ItemLoreTitle"]) {
+        expect(source, `lien vers « ${key} »`).to.include(`@UUID[${journalByKey(win, key).uuid}]`);
+      }
+    });
+
+    cy.window().then(async (win) => {
+      await journalByKey(win, KEY).pages.getName(NOTES)?.delete();
     });
   });
 });

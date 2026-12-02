@@ -30,7 +30,8 @@ demande (ex. juste après une mise à jour du système, sans attendre le prochai
 | `tools.json` | 24 outils SRD 5e (outils d'artisan, kits...) | `tool` | Items du monde |
 | `spells.json` | 45 sorts SRD 5e (12 tours de magie, niveaux 1 à 5) — sélection non exhaustive, à compléter selon vos besoins | `spell` | Compendium "Sorts" |
 | `features.json` | 103 capacités de classe (50 de classe de base niveaux 1 à 9, + 53 de sous-classe) — sélection non exhaustive | `feature` | Compendium "Capacités de classe" |
-| `feats.json` | 10 dons PHB (règle optionnelle, `class`/`subclass` vides — jamais auto-octroyés) et 9 dons d'éclat (récompenses de l'arc des pierres, dossier « Éclats ») | `feature` | Compendium "Dons" |
+| `feats.json` | 10 dons PHB (règle optionnelle, `class`/`subclass` vides — jamais auto-octroyés) | `feature` | Compendium "Dons" |
+| `shards.json` | 9 dons d'éclat (récompenses de l'arc des pierres, flag `shard`), donnés par le MJ | `feature` | Items du monde, dossier « Éclats (MJ) », réservé au MJ |
 | `classes.json` | Les 12 classes SRD 5e avec description (dé de vie, sauvegardes maîtrisées, compétences, lanceur de sorts) | `class` | Compendium "Classes" |
 | `subclasses.json` | 3 sous-classes par classe (36 — 1 SRD 5e d'origine + 2 inspirées de Baldur's Gate 3), avec description | `subclass` | Compendium "Sous-classes" |
 | `origins.json` | Les 6 Origines de ce système (mêmes données que `scripts/data/origins.json`) | `origin` | Compendium "Origines" |
@@ -342,8 +343,10 @@ octroie donc jamais automatiquement, ils se glissent toujours à la main depuis 
 vers l'onglet "Capacités" de la fiche — le MJ et le joueur décident ensemble s'il remplace une
 Amélioration de caractéristiques ou s'ajoute en plus, ce système ne l'impose pas.
 
-**Dons d'éclat** (dossier « Éclats » du compendium, flag `shard`) : récompenses de l'arc des
-pierres, données par le MJ. **Marque d'éclat** pour tout porteur (+1 à une caractéristique, Sens des
+**Dons d'éclat** (`world-items/shards.json`, flag `shard`) : Items du monde réservés au MJ, dossier
+« Éclats (MJ) », hors du compendium « Dons » visible des joueurs (depuis la 1.39.0 : leurs noms
+trahissaient les sites, et la montée de niveau les proposait). Récompenses de l'arc des
+pierres, données par le MJ en glissant le don sur la fiche. **Marque d'éclat** pour tout porteur (+1 à une caractéristique, Sens des
 éclats dont la portée suit la Résonance), **Résonance (3 pierres)** et **(5 pierres)** (+1 chacune),
 puis pour chaque pierre brisée par les PJ, au choix, le don d'éclat du site (**Kis**, **Zahir**,
 **Tirwen**, **Velencia**, **Sümpfenmark**) ou **Éclat absorbé (+2)**, seul don prenable plusieurs fois.

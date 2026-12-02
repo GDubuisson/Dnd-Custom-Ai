@@ -52,16 +52,16 @@
   {
     "key": "repos-court",
     "term": "Repos court",
-    "definition": "Pause d'environ une heure : récupère la moitié des PV maximum et restaure les charges des Capacités qui se rechargent 'au repos court'."
+    "definition": "Pause d'environ une heure : récupère la moitié des PV maximum et restaure les charges des Capacités qui se rechargent au repos court. Au-delà de trois repos courts sans repos long, chaque nouveau repos court ajoute un niveau d'Épuisement."
   },
   {
     "key": "repos-long",
     "term": "Repos long",
-    "definition": "Nuit de repos complète : restaure tous les PV, tout le pool de Sorts et toutes les charges de Capacités, et retire un niveau d'Épuisement."
+    "definition": "Nuit de repos complète : restaure tous les PV, tous les emplacements de sorts et toutes les charges de Capacités, et retire un niveau d'Épuisement."
   },
   {
     "key": "exhaustion",
-    "term": "Exhaustion",
+    "term": "Épuisement",
     "definition": "Niveau d'épuisement cumulatif, de 0 à 6. Dès le niveau 1, désavantage aux tests de caractéristique. Dès le niveau 2, vitesse divisée par deux. Dès le niveau 3, désavantage aux jets d'attaque et de sauvegarde. Dès le niveau 4, PV maximum divisés par deux. Niveau 5, vitesse nulle. Niveau 6, mort. Un repos long retire un niveau ; l'ajustement manuel (onglet Statistiques) est réservé au MJ."
   },
   {
@@ -92,7 +92,7 @@
   {
     "key": "emplacement-de-sort",
     "term": "Emplacement de sort",
-    "definition": "Charge de sort d'un niveau donné (1 à 9, comme le D&D classique), affichée par palier en haut de l'onglet Sorts. Un sort dépense un emplacement de son propre niveau ; l'Occultiste (Magie de Pacte) n'a qu'un seul palier actif à la fois, qui monte avec son niveau et se recharge aussi au repos court."
+    "definition": "Charge de sort d'un niveau donné (1 à 9, comme le D&D classique), affichée par palier dans l'onglet Capacités, au-dessus des sorts. Un sort dépense un emplacement de son propre niveau ; l'Occultiste (Magie de Pacte) n'a qu'un seul palier actif à la fois, qui monte avec son niveau et se recharge aussi au repos court."
   },
   {
     "key": "surclassement",

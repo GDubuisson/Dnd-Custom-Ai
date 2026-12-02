@@ -1,5 +1,14 @@
 const SYSTEM_ID = "dnd-custom-ai";
 
+/** Remonte un `ownership.default` resté à « Aucun » vers le niveau demandé (Journal destiné aux joueurs). */
+async function raiseDefaultOwnership(journal, ownership) {
+  const wantedDefault = ownership?.default;
+  const none = CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE;
+  if (wantedDefault !== undefined && wantedDefault > none && journal.ownership.default === none) {
+    await journal.update({ "ownership.default": wantedDefault });
+  }
+}
+
 /**
  * Crée une seule fois un JournalEntry `title` (MJ seulement), une page texte par entrée de `buildPages`.
  * Remonte au besoin un `ownership.default` resté à « Aucun » vers le niveau demandé.
@@ -9,11 +18,7 @@ export async function ensureGmAuthoredJournal(title, buildPages, { ownership } =
 
   const existing = game.journal.getName(title);
   if (existing) {
-    const wantedDefault = ownership?.default;
-    const none = CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE;
-    if (wantedDefault !== undefined && wantedDefault > none && existing.ownership.default === none) {
-      await existing.update({ "ownership.default": wantedDefault });
-    }
+    await raiseDefaultOwnership(existing, ownership);
     return;
   }
 
@@ -39,8 +44,14 @@ export async function ensureGmAuthoredJournal(title, buildPages, { ownership } =
  * car Foundry peut normaliser le HTML enregistré.
  * `adoptUnflagged` : pour un Journal autrefois créé une seule fois (`ensureGmAuthoredJournal`, pages
  * sans flag), une page sans flag qui porte le nom d'une page du système est reprise et réécrite.
+ * `retiredPageNames` : anciens titres de pages du système, supprimés (page renommée ou retirée).
+ * Les pages du système suivent l'ordre de `buildPages` ; celles du MJ gardent leur place.
  */
-export async function syncGmAuthoredJournal(title, buildPages, { ownership, adoptUnflagged = false } = {}) {
+export async function syncGmAuthoredJournal(
+  title,
+  buildPages,
+  { ownership, adoptUnflagged = false, retiredPageNames = [] } = {}
+) {
   if (!game.user.isGM) return;
   const pages = await buildPages();
   if (!pages?.length) return;
@@ -59,9 +70,15 @@ export async function syncGmAuthoredJournal(title, buildPages, { ownership, adop
     return;
   }
 
+  await raiseDefaultOwnership(existing, ownership);
+  const retired = new Set(retiredPageNames);
+  const retiredIds = existing.pages.filter((entry) => retired.has(entry.name)).map((entry) => entry.id);
+  if (retiredIds.length) await existing.deleteEmbeddedDocuments("JournalEntryPage", retiredIds);
+
   const creates = [];
   const updates = [];
   pages.forEach((page, index) => {
+    const sort = (index + 1) * 100;
     const current = existing.pages.find((entry) => entry.name === page.name && entry.flags?.[SYSTEM_ID]?.systemPage);
     const legacy =
       !current && adoptUnflagged
@@ -70,13 +87,14 @@ export async function syncGmAuthoredJournal(title, buildPages, { ownership, adop
     if (legacy) {
       updates.push({
         _id: legacy.id,
+        sort,
         "text.content": page.content,
         [`flags.${SYSTEM_ID}.systemPage`]: true,
         [`flags.${SYSTEM_ID}.source`]: page.content
       });
     } else if (!current) creates.push(pageData(page, index));
-    else if (current.flags[SYSTEM_ID].source !== page.content) {
-      updates.push({ _id: current.id, "text.content": page.content, [`flags.${SYSTEM_ID}.source`]: page.content });
+    else if (current.flags[SYSTEM_ID].source !== page.content || current.sort !== sort) {
+      updates.push({ _id: current.id, sort, "text.content": page.content, [`flags.${SYSTEM_ID}.source`]: page.content });
     }
   });
   if (creates.length) await existing.createEmbeddedDocuments("JournalEntryPage", creates);
