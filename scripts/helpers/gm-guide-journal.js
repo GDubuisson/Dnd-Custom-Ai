@@ -201,6 +201,9 @@ async function buildProgressionPage() {
     .filter(({ phase, stones }) => phase > 0 && DND_CUSTOM.maxPhaseByBrokenStones.indexOf(phase) === stones)
     .map(({ phase, stones }) => `${stones} pierre${stones > 1 ? "s" : ""} : phase ${phase}`)
     .join(", ");
+  const kobolds = DND_CUSTOM.specialEncounters.kobolds;
+  const koboldChances = `${kobolds.presenceChance.altenmark} % en Altenmark, ${kobolds.presenceChance.default} % ailleurs`;
+  const koboldCounts = `${kobolds.minCreatures} à ${kobolds.maxCreatures}`;
   return `
     <h2>Distribuer de l'XP</h2>
     <p>Via la macro monde "Attribuer de l'XP", ou le bouton "Distribuer l'XP" d'une fiche PNJ
@@ -235,6 +238,16 @@ async function buildProgressionPage() {
     rencontres sont dans le journal des sites), les créatures uniques, les peuples non hostiles et les
     bêtes inoffensives. La bande d'Ulrich s'ajoute en Altenmark une fois la pierre de la Sümpfenmark
     brisée.</p>
+    <p>Deux autres macros servent aux rencontres que tu décides toi-même :</p>
+    <ul>
+      <li><strong>« Lieutenant d'Ulrich »</strong> : un boss (le Champion d'Ulrich, puis le Maître
+      ritualiste à partir de la phase 4) et son escorte tirée dans la bande, dans le même budget
+      d'XP. Ils ne sortent jamais du tirage général.</li>
+      <li><strong>« Kobolds des mines et grottes »</strong> : quand les PJ s'enfoncent sous terre, à
+      partir de la phase 2. Un jet de présence au d100 (${koboldChances}) décide s'ils sont là, sauf si
+      tu coches « Présence assurée ». Ils viennent toujours en nombre (${koboldCounts}), et le message te
+      rappelle qu'ils sont craintifs : ils ne se battent qu'acculés.</li>
+    </ul>
     <h2>Montée de niveau</h2>
     <p>Le bouton "Monter de niveau" n'apparaît sur la fiche que si l'XP accumulé atteint le seuil
     du niveau suivant. À l'usage, il octroie automatiquement les nouvelles Capacités/nouveaux

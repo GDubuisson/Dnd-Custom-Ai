@@ -242,9 +242,20 @@
       "ImportContentDoneWithUpdates": "Import complete: {updated} existing entry/entries resynced from the system's reference content (see console for details).",
       "ResyncToken": "Resync a token",
       "ConfigureCalendar": "Configure the calendar",
-      "RandomEncounter": "Random encounter"
+      "RandomEncounter": "Random encounter",
+      "UlrichLieutenant": "Ulrich's lieutenant",
+      "Kobolds": "Kobolds of mines and caves"
     },
     "Encounter": {
+      "Lieutenant": "Lieutenant",
+      "LieutenantHeading": "Ulrich's lieutenant: {name}, {phase}",
+      "LieutenantTooEarly": "{name} is not there yet at this phase.",
+      "KoboldsHeading": "Kobolds of mines and caves: {place}, {phase}",
+      "KoboldsCertain": "Presence certain (no presence roll)",
+      "KoboldsPresent": "Presence roll: {roll} on d100 ({chance} or less): kobolds are here.",
+      "KoboldsAbsent": "Presence roll: {roll} on d100 ({chance} or less needed): no kobolds here.",
+      "KoboldsBehavior": "Fearful: they only fight when cornered, and in numbers; otherwise they flee into the tunnels.",
+      "KoboldsTooEarly": "No kobold at this phase: they have not come up from the depths yet.",
       "GmOnly": "GM only.",
       "Place": "Place",
       "Phase": "Phase of the return",

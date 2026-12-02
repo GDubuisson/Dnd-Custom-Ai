@@ -384,6 +384,8 @@ La spec rend aux réglages leur valeur initiale et supprime ses messages.
 | T-ENC-002 | Exclusions dans le compendium | P1 | E2E | Lire l'index du compendium adversaires | `randomEncounter: false` sur Kraken, Ceniza, Troll, Cerf ; absent sur Loup |
 | T-ENC-003 | Macro et dialogue | P0 | E2E | Une pierre, phase 1 ; macro, Azhar, niv. 3 × 4, difficile | 2 phases proposées (1 présélectionnée) ; message chuchoté aux seuls MJ, titre localisé, liens vers le compendium |
 | T-ENC-004 | Créatures conformes | P0 | E2E | Logne + Sümpfenmark, 12 tirages en Altenmark, phase 1 | Rencontres dans la fourchette ; chaque créature d'Altenmark, du dossier commun ou de la bande d'Ulrich, phase ≤ 1, jamais exclue |
+| T-ENC-005 | Lieutenant d'Ulrich | P0 | E2E | Trois pierres, phase 2 ; macro, niv. 14 × 4, mortelle ; puis appels directs | Seul le Champion proposé ; il mène la rencontre (×1), escorte tirée dans la bande sans Ulrich ni lieutenant ; Maître ritualiste refusé en phase 2 |
+| T-ENC-006 | Kobolds des mines et grottes | P0 | E2E | Phase 2 ; macro (Altenmark présélectionnée, 6 nations), présence assurée ; puis appels directs | Message avec le rappel « craintifs » ; 4 à 20 kobolds ; sans présence assurée, jet au d100 sur 50 % en Altenmark ; aucun kobold en phase 1 |
 
 Implémenté dans `cypress/e2e/random-encounters.cy.js`.
 

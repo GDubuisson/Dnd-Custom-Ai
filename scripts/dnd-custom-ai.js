@@ -43,9 +43,13 @@ import { registerCombatEffectHooks } from "./helpers/combat-effect-hooks.js";
 import { registerLevelCapSettings, registerLevelCapHooks, currentLevelCap } from "./helpers/level-cap.js";
 import {
   registerReturnPhaseSetting,
-  ensureRandomEncounterMacro,
+  ensureRandomEncounterMacros,
   openRandomEncounterDialog,
   rollRandomEncounter,
+  openUlrichLieutenantDialog,
+  rollUlrichLieutenantEncounter,
+  openKoboldDialog,
+  rollKoboldEncounter,
   currentReturnPhase
 } from "./helpers/random-encounters.js";
 import { loadSystemJson } from "./helpers/system-json.js";
@@ -153,7 +157,11 @@ Hooks.once("init", async () => {
     currentLevelCap,
     currentReturnPhase,
     openRandomEncounterDialog,
-    rollRandomEncounter
+    rollRandomEncounter,
+    openUlrichLieutenantDialog,
+    rollUlrichLieutenantEncounter,
+    openKoboldDialog,
+    rollKoboldEncounter
   };
 });
 
@@ -168,7 +176,7 @@ Hooks.once("ready", async () => {
   await ensureContentImportMacro();
   await ensureTokenResyncMacro();
   await ensureCalendarMacro();
-  await ensureRandomEncounterMacro();
+  await ensureRandomEncounterMacros();
   await importSystemContent({ notifyIfEmpty: false });
   // Fin de l'import automatique (création ET resynchronisation), attendue par les tests E2E.
   game.dndCustomAi.contentImported = true;

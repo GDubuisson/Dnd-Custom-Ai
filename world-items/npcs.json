@@ -7888,7 +7888,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 2,
-        "habitat": "common"
+        "habitat": "common",
+        "specialEncounter": "kobolds"
       }
     }
   },
@@ -29443,7 +29444,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 0,
-        "habitat": "ulrichBand"
+        "habitat": "ulrichBand",
+        "specialEncounter": "ulrichLieutenants"
       }
     }
   },
@@ -29644,7 +29646,8 @@
     "flags": {
       "dnd-custom-ai": {
         "phase": 4,
-        "habitat": "ulrichBand"
+        "habitat": "ulrichBand",
+        "specialEncounter": "ulrichLieutenants"
       }
     }
   },

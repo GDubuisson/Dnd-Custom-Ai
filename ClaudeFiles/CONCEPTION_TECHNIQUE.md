@@ -104,7 +104,8 @@ scripts/
                                  # preUpdateActor qui bloque `system.xp` au seuil suivant le plafond
     encounter-builder.js        # rencontres aléatoires, fonctions PURES (testées) : phase permise par les
                                  # pierres, pioche du bestiaire (lieu/phase/exclusions), budget d'XP du DMG
-    random-encounters.js        # réglage de monde `returnPhase`, macro MJ « Rencontre aléatoire »
+    random-encounters.js        # réglage de monde `returnPhase`, macros MJ « Rencontre aléatoire »,
+                                 # « Lieutenant d'Ulrich », « Kobolds des mines et grottes »
                                  # (DialogV2 → index du compendium adversaires → chuchotement au MJ)
     calendar.js                 # macro MJ « Configurer le calendrier » (créée seulement si le module
                                  # Simple Calendar Reborn est actif) : buildCalendarConfig/buildFeastNotes
@@ -778,6 +779,14 @@ chargement). Premier usage : les fiches « Ulrich (N pierres) » devenues « Ulr
 - `diffPatch` (`content-import.js`) resynchronise désormais aussi `flags["dnd-custom-ai"]` : un flag
   ajouté au JSON atteint les documents déjà importés (avant, seuls `img`/`system` l'étaient).
 - Sortie : `ChatMessage` chuchoté aux MJ, créatures en `@UUID[...]` (liens à glisser sur la scène).
+- Rencontres particulières (v1.38.0, choix du MJ) : flag `specialEncounter` (`ulrichLieutenants` sur
+  le Champion et le Maître ritualiste, `kobolds` sur le Kobold), jamais dans le tirage général, une
+  macro chacune (`DND_CUSTOM.specialEncounters`). Lieutenant = `leader` imposé de `buildEncounter`
+  (toujours présent, ×1, escorte plus faible tirée par `lieutenantEscortPool` : bande sans Ulrich ni
+  lieutenant) ; le dialogue ne propose que les lieutenants présents à la phase permise. Kobolds :
+  `minCreatures`/`maxCreatures` 4-20, présence `koboldPresence` au d100 (50 % Altenmark, 20 %
+  ailleurs, case « Présence assurée »), note de comportement dans le message ; au niveau 1 en
+  « facile », le minimum l'emporte (rencontre approximative).
 - Tests : `encounter-builder.test.js` (dont un balayage du vrai bestiaire : chaque lieu × phase ×
   niveau trouve une rencontre), E2E `random-encounters.cy.js`.
 

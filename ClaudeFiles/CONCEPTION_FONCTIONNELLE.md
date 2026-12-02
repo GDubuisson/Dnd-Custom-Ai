@@ -236,7 +236,10 @@ un combat selon le lieu (une nation, les côtes ou le large), la phase, le nivea
 et la difficulté, dans le budget d'XP du DMG, et le chuchote au MJ. Elle ne tire ni les sites de
 pierre (leurs tables sont dans le journal des sites), ni les créatures uniques, ni les peuples non
 hostiles, ni les bêtes inoffensives ; la bande d'Ulrich rôde en Altenmark une fois la Sümpfenmark
-brisée.
+brisée. Deux rencontres que le MJ décide ont leur propre macro (v1.38.0) : « Lieutenant d'Ulrich »
+(un boss, le Champion ou, à partir de la phase 4, le Maître ritualiste, escorté par la bande) et
+« Kobolds des mines et grottes » (à partir de la phase 2, présence au d100 plus fréquente en
+Altenmark, toujours en nombre, craintifs).
 
 ### Points d'inspiration (règle maison, 2026-08-25)
 Distincts de l'Inspiration bardique du SRD (Capacité de Barde). Compteur libre, sans maximum,

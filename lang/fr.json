@@ -242,9 +242,20 @@
       "ImportContentDoneWithUpdates": "Import terminé : {updated} entrée(s) existante(s) resynchronisée(s) depuis le contenu de référence du système (voir la console pour le détail).",
       "ResyncToken": "Resynchroniser un token",
       "ConfigureCalendar": "Configurer le calendrier",
-      "RandomEncounter": "Rencontre aléatoire"
+      "RandomEncounter": "Rencontre aléatoire",
+      "UlrichLieutenant": "Lieutenant d'Ulrich",
+      "Kobolds": "Kobolds des mines et grottes"
     },
     "Encounter": {
+      "Lieutenant": "Lieutenant",
+      "LieutenantHeading": "Lieutenant d'Ulrich : {name}, {phase}",
+      "LieutenantTooEarly": "{name} n'est pas encore là à cette phase.",
+      "KoboldsHeading": "Kobolds des mines et grottes : {place}, {phase}",
+      "KoboldsCertain": "Présence assurée (pas de jet de présence)",
+      "KoboldsPresent": "Jet de présence : {roll} au d100 ({chance} ou moins) : des kobolds sont là.",
+      "KoboldsAbsent": "Jet de présence : {roll} au d100 (il fallait {chance} ou moins) : pas de kobolds ici.",
+      "KoboldsBehavior": "Craintifs : ils ne se battent qu'acculés, et en nombre ; sinon ils fuient dans les galeries.",
+      "KoboldsTooEarly": "Aucun kobold à cette phase : ils ne sont pas encore remontés des profondeurs.",
       "GmOnly": "Réservé au MJ.",
       "Place": "Lieu",
       "Phase": "Phase du retour",

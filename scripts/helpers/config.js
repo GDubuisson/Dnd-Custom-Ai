@@ -591,6 +591,22 @@ DND_CUSTOM.encounterMultiplierSteps = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
 /** Nombre maximal de créatures d'une rencontre tirée (lisible à table). */
 DND_CUSTOM.encounterMaxCreatures = 8;
 
+/**
+ * Rencontres particulières (flag `specialEncounter` des fiches) : jamais dans le tirage général,
+ * chacune a sa macro MJ. Lieutenants d'Ulrich : boss posés quand le MJ le décide, escortés par la
+ * bande. Kobolds : mines et grottes, craintifs, toujours en nombre ; présence tirée au d100, plus
+ * fréquente en Altenmark (les galeries d'Eisengrund).
+ */
+DND_CUSTOM.specialEncounters = {
+  ulrichLieutenants: { escortHabitat: "ulrichBand" },
+  kobolds: {
+    minCreatures: 4,
+    maxCreatures: 20,
+    presenceChance: { altenmark: 50, default: 20 },
+    places: ["fleuraine", "altenmark", "lucentia", "ravenmoor", "valdera", "azhar"]
+  }
+};
+
 /** Niveaux offrant une Amélioration de caractéristiques. */
 DND_CUSTOM.abilityScoreImprovementLevels = [4, 8, 12, 16, 19];
 

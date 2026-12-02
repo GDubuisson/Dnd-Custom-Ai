@@ -10,7 +10,10 @@ import {
   encounterMultiplier,
   encounterXp,
   encounterXpRange,
-  buildEncounter
+  buildEncounter,
+  specialEncounterPool,
+  lieutenantEscortPool,
+  koboldPresence
 } from "../../scripts/helpers/encounter-builder.js";
 
 const NPCS = JSON.parse(readFileSync(new URL("../../world-items/npcs.json", import.meta.url), "utf-8")).map((npc) => ({
@@ -156,5 +159,77 @@ describe("buildEncounter — composition dans la fourchette", () => {
     for (const place of Object.keys(DND_CUSTOM.encounterPlaces)) {
       for (const creature of encounterPool(NPCS, { place, phase: 5, ulrichBand: true })) assert.ok(!excluded.has(creature.name), creature.name);
     }
+  });
+});
+
+describe("rencontres particulières — lieutenants d'Ulrich et kobolds", () => {
+  const names = (pool) => pool.map((creature) => creature.name).sort();
+
+  test("hors du tirage général : Champion, Maître ritualiste et kobolds, à toute phase et partout", () => {
+    for (const place of Object.keys(DND_CUSTOM.encounterPlaces)) {
+      const pool = names(encounterPool(NPCS, { place, phase: 5, ulrichBand: true }));
+      for (const name of ["Kobold", "Champion d'Ulrich", "Maître ritualiste d'Ulrich"]) assert.ok(!pool.includes(name), `${place} : ${name}`);
+    }
+  });
+
+  test("lieutenants : le Champion dès la phase 0, le Maître ritualiste à partir de la phase 4", () => {
+    assert.deepEqual(names(specialEncounterPool(NPCS, "ulrichLieutenants", 3)), ["Champion d'Ulrich"]);
+    assert.deepEqual(names(specialEncounterPool(NPCS, "ulrichLieutenants", 4)), ["Champion d'Ulrich", "Maître ritualiste d'Ulrich"]);
+  });
+
+  test("escorte : la bande à la phase donnée, sans Ulrich ni les lieutenants", () => {
+    const escort = names(lieutenantEscortPool(NPCS, 5));
+    assert.ok(escort.includes("Lame d'Ulrich") && escort.includes("Homme de main d'Ulrich"));
+    assert.ok(!escort.some((name) => name.startsWith("Ulrich (")));
+    assert.ok(!escort.includes("Champion d'Ulrich") && !escort.includes("Maître ritualiste d'Ulrich"));
+    assert.ok(!names(lieutenantEscortPool(NPCS, 0)).includes("Ritualiste d'Ulrich"), "ritualiste : phase 2");
+  });
+
+  test("le lieutenant est toujours là, seul de son espèce, avec une escorte plus faible", () => {
+    const random = seeded(3);
+    for (const [name, phase] of [["Champion d'Ulrich", 0], ["Maître ritualiste d'Ulrich", 4]]) {
+      const leader = specialEncounterPool(NPCS, "ulrichLieutenants", phase).find((creature) => creature.name === name);
+      const escort = lieutenantEscortPool(NPCS, phase);
+      for (const level of [13, 14, 15, 16]) {
+        for (const difficulty of ["hard", "deadly"]) {
+          const encounter = buildEncounter(escort, { levels: [level, level, level, level], difficulty, leader, random });
+          assert.equal(encounter.groups[0].creature.name, name);
+          assert.equal(encounter.groups[0].count, 1);
+          for (const group of encounter.groups.slice(1)) assert.ok(group.creature.xp < leader.xp, group.creature.name);
+          assert.equal(encounter.exact, true, `${name} niv. ${level} ${difficulty}`);
+        }
+      }
+    }
+  });
+
+  test("lieutenant trop fort pour le groupe : seul, rencontre approximative", () => {
+    const leader = specialEncounterPool(NPCS, "ulrichLieutenants", 0)[0];
+    const encounter = buildEncounter(lieutenantEscortPool(NPCS, 0), { levels: [1, 1, 1, 1], difficulty: "easy", leader, random: seeded(5) });
+    assert.deepEqual(encounter.groups.map((group) => [group.creature.name, group.count]), [["Champion d'Ulrich", 1]]);
+    assert.equal(encounter.exact, false);
+  });
+
+  test("kobolds : à partir de la phase 2, toujours au moins 4, au plus 20", () => {
+    assert.equal(specialEncounterPool(NPCS, "kobolds", 1).length, 0);
+    const pool = specialEncounterPool(NPCS, "kobolds", 2);
+    assert.deepEqual(names(pool), ["Kobold"]);
+    const { minCreatures, maxCreatures } = DND_CUSTOM.specialEncounters.kobolds;
+    const random = seeded(11);
+    for (const level of [1, 2, 3, 4]) {
+      for (const difficulty of Object.keys(DND_CUSTOM.encounterDifficulties)) {
+        const encounter = buildEncounter(pool, { levels: [level, level, level, level], difficulty, minCreatures, maxCreatures, random });
+        const count = encounter.groups[0].count;
+        assert.ok(count >= 4 && count <= 20, `niv. ${level} ${difficulty} : ${count}`);
+        // Niveau 1, facile : 4 kobolds dépassent déjà la fourchette, le minimum l'emporte (approximative).
+        if (level > 1 || difficulty !== "easy") assert.equal(encounter.exact, true, `niv. ${level} ${difficulty}`);
+      }
+    }
+  });
+
+  test("présence des kobolds : 50 % en Altenmark, 20 % ailleurs, réussie si le d100 est inférieur ou égal", () => {
+    assert.deepEqual(koboldPresence("altenmark", 50), { chance: 50, roll: 50, present: true });
+    assert.equal(koboldPresence("altenmark", 51).present, false);
+    assert.deepEqual(koboldPresence("azhar", 20), { chance: 20, roll: 20, present: true });
+    assert.equal(koboldPresence("fleuraine", 21).present, false);
   });
 });

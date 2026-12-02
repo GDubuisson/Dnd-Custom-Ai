@@ -5,6 +5,18 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.38.0] - 2026-12-02
+
+**Les rencontres particulières : lieutenants d'Ulrich et kobolds.**
+- Nouvelle macro MJ « Lieutenant d'Ulrich » : un boss que le MJ place quand il le décide, le
+  Champion d'Ulrich ou, à partir de la phase 4, le Maître ritualiste. Son escorte est tirée dans la
+  bande (jamais Ulrich ni l'autre lieutenant), dans le budget d'XP du DMG.
+- Nouvelle macro MJ « Kobolds des mines et grottes », à partir de la phase 2 : un jet de présence
+  au d100 (50 % en Altenmark, 20 % ailleurs), sauf « Présence assurée » ; toujours de 4 à 20 kobolds ;
+  le message rappelle qu'ils sont craintifs et ne se battent qu'acculés.
+- Le Champion, le Maître ritualiste et les kobolds ne sortent plus du tirage général.
+- Le Guide MJ présente les deux macros.
+
 ## [1.37.0] - 2026-12-02
 
 **Les rencontres aléatoires.**

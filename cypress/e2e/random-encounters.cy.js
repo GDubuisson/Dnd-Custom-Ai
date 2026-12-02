@@ -83,6 +83,11 @@ describe("Phase du retour et rencontres aléatoires", () => {
         expect(index.getName(name)?.flags?.[SYSTEM_ID]?.randomEncounter, name).to.equal(false);
       }
       expect(index.getName("Loup")?.flags?.[SYSTEM_ID]?.randomEncounter, "Loup").to.equal(undefined);
+      // Rencontres particulières : chacune sa macro.
+      expect(index.getName("Kobold")?.flags?.[SYSTEM_ID]?.specialEncounter).to.equal("kobolds");
+      for (const name of ["Champion d'Ulrich", "Maître ritualiste d'Ulrich"]) {
+        expect(index.getName(name)?.flags?.[SYSTEM_ID]?.specialEncounter, name).to.equal("ulrichLieutenants");
+      }
     });
   });
 
@@ -146,6 +151,93 @@ describe("Phase du retour et rencontres aléatoires", () => {
         }
       }
       expect(habitats.size, "milieux variés sur 12 tirages").to.be.greaterThan(1);
+    });
+  });
+
+  it("macro du lieutenant : seuls les lieutenants déjà là, boss + escorte de la bande, chuchoté au MJ (T-ENC-005)", () => {
+    // Trois pierres : phase 2 au plus, le Maître ritualiste (phase 4) n'est pas proposé.
+    setSettings({ brokenSiteLogne: true, brokenSiteSumpfenmark: true, brokenSiteKis: true, [PHASE_SETTING]: 2 });
+    cy.window().then((win) => {
+      const macro = win.game.macros.getName(win.game.i18n.localize("DND_CUSTOM.Macros.UlrichLieutenant"));
+      expect(macro, "macro « Lieutenant d'Ulrich »").to.exist;
+      macro.execute();
+    });
+    dialog().find('select[name="lieutenant"] option').should("have.length", 1).and("have.value", "Champion d'Ulrich");
+    dialog().find('input[name="level"]').clear().type("14");
+    dialog().find('input[name="size"]').clear().type("4");
+    dialog().find('select[name="difficulty"]').select("deadly");
+    dialog().find('button[data-action="ok"]').click();
+
+    cy.get("#chat .chat-message", { timeout: 10000 }).last().as("card");
+    cy.get("@card").find("a.content-link").first().should("contain.text", "Champion d'Ulrich");
+    cy.window().then(async (win) => {
+      const message = win.game.messages.contents.at(-1);
+      expect(message.whisper.every((id) => win.game.users.get(id).isGM), "aux seuls MJ").to.equal(true);
+
+      // Appel direct : escorte toujours tirée dans la bande, jamais Ulrich ni un autre lieutenant.
+      const encounter = await win.game.dndCustomAi.rollUlrichLieutenantEncounter({
+        lieutenant: "Champion d'Ulrich",
+        phase: 2,
+        level: 14,
+        size: 4,
+        difficulty: "hard"
+      });
+      expect(encounter.groups[0].creature.name).to.equal("Champion d'Ulrich");
+      expect(encounter.groups[0].count).to.equal(1);
+      for (const { creature } of encounter.groups.slice(1)) {
+        const flags = (await win.fromUuid(creature.uuid)).flags[SYSTEM_ID]; // NOSONAR : séquentiel voulu
+        expect(flags.habitat, creature.name).to.equal("ulrichBand");
+        expect(flags.phase, creature.name).to.be.at.most(2);
+        expect(flags.specialEncounter, creature.name).to.equal(undefined);
+        expect(flags.randomEncounter, creature.name).to.not.equal(false);
+      }
+
+      // Le Maître ritualiste n'existe pas encore en phase 2.
+      expect(
+        await win.game.dndCustomAi.rollUlrichLieutenantEncounter({
+          lieutenant: "Maître ritualiste d'Ulrich",
+          phase: 2,
+          level: 14,
+          size: 4,
+          difficulty: "hard"
+        })
+      ).to.equal(null);
+    });
+  });
+
+  it("macro des kobolds : Altenmark présélectionnée, en nombre, rappel de leur comportement (T-ENC-006)", () => {
+    setSettings({ brokenSiteLogne: true, brokenSiteSumpfenmark: true, brokenSiteKis: true, [PHASE_SETTING]: 2 });
+    cy.window().then((win) => {
+      const macro = win.game.macros.getName(win.game.i18n.localize("DND_CUSTOM.Macros.Kobolds"));
+      expect(macro, "macro « Kobolds des mines et grottes »").to.exist;
+      macro.execute();
+    });
+    dialog().find('select[name="place"]').should("have.value", "altenmark");
+    dialog().find('select[name="place"] option').should("have.length", 6);
+    dialog().find('input[name="certain"]').check();
+    dialog().find('input[name="level"]').clear().type("2");
+    dialog().find('input[name="size"]').clear().type("4");
+    dialog().find('button[data-action="ok"]').click();
+
+    cy.window().then((win) => {
+      const behavior = win.game.i18n.localize("DND_CUSTOM.Encounter.KoboldsBehavior");
+      cy.get("#chat .chat-message", { timeout: 10000 }).last().should("contain.text", behavior);
+    });
+    cy.window().then(async (win) => {
+      const api = win.game.dndCustomAi;
+      const certain = await api.rollKoboldEncounter({ place: "ravenmoor", phase: 2, level: 3, size: 4, difficulty: "medium", certain: true });
+      expect(certain.present).to.equal(true);
+      expect(certain.encounter.groups[0].creature.name).to.equal("Kobold");
+      expect(certain.encounter.groups[0].count).to.be.within(4, 20);
+
+      // Sans présence assurée : jet au d100, 50 % en Altenmark, 20 % ailleurs.
+      const rolled = await api.rollKoboldEncounter({ place: "altenmark", phase: 2, level: 3, size: 4, difficulty: "medium" });
+      expect(rolled.presence.chance).to.equal(50);
+      expect(rolled.present).to.equal(rolled.presence.roll <= 50);
+      expect(rolled.encounter === null).to.equal(!rolled.present);
+
+      // Phase 1 : aucun kobold n'est encore remonté.
+      expect(await api.rollKoboldEncounter({ place: "altenmark", phase: 1, level: 3, size: 4, difficulty: "medium" })).to.equal(null);
     });
   });
 });

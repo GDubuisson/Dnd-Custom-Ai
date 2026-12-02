@@ -307,7 +307,8 @@ Champion d'Ulrich et le Capitaine pirate sont dérivés, FP recalculé).
 Chaque entrée porte `flags["dnd-custom-ai"].phase` (0 à 5, `DND_CUSTOM.bestiaryPhases`) et
 `.habitat` (`DND_CUSTOM.bestiaryHabitats`), plus `.randomEncounter: false` pour les fiches que la
 macro « Rencontre aléatoire » ne tire jamais (créatures uniques, peuples non hostiles, bêtes
-inoffensives) ; un test de cohérence refuse toute créature surnaturelle
+inoffensives), ou `.specialEncounter` pour celles qui ont leur propre macro (`ulrichLieutenants` :
+Champion et Maître ritualiste d'Ulrich ; `kobolds`) ; un test de cohérence refuse toute créature surnaturelle
 en phase 0 hors du large (`fitsSealedWorld`), sauf Kisaeth renaissante, confinée au site de Kis, les plantes de Tirwen et le sage du Zahir avec ses
 invocations, que la pierre fait exister dès le monde scellé (`DND_CUSTOM.bestiaryLeakTypes`). Bloc SRD recopié au schéma simplifié : jet d'attaque =
 modificateur + `bonus`, dégâts = dés + modificateur + `damage.bonus` ; ce que le schéma ne modélise
