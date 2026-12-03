@@ -81,15 +81,17 @@ dédiée dans cette couche.
 
 ```bash
 npm run e2e:fetch-quench    # (une fois, puis pour mettre à jour) récupère le module Quench dans .quench-module/
-npm run docker:up           # démarre l'instance de test
+npm run docker:up           # crée et démarre l'instance de test (première fois)
+npm run docker:start        # redémarre l'instance existante (sessions suivantes)
 npm run test:e2e:open       # Cypress interactif
 npm run test:e2e:run        # Cypress en terminal (--browser chrome)
 npx cypress run --browser chrome --spec "cypress/e2e/<fichier>.cy.js"   # une spec ciblée
+npm run docker:stop         # arrête l'instance en fin de session
 ```
 
-**Cycle de fin de session :** préférer `docker compose stop` à `npm run docker:down`. Recréer le
+**Cycle de fin de session :** `npm run docker:stop`, jamais `docker compose down`. Recréer le
 conteneur (`down` puis `up`) **invalide la signature de licence Foundry** et impose de réaccepter
-le CLUF manuellement. Si le monde de test se désactive entre deux sessions, le relancer via
+le CLUF manuellement ; c'est pourquoi aucun script npm ne lance `down`. Si le monde de test se désactive entre deux sessions, le relancer via
 l'API (`POST /auth` puis `POST /setup {"action":"launchWorld","world":"test-world"}`) plutôt que
 de recréer le conteneur. `docker-compose.yml` ne monte que les chemins réellement livrés par la
 release.

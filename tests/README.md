@@ -93,18 +93,20 @@ dans Docker et teste le vrai client (E2E via Cypress) et le vrai pipeline Docume
 ### Installation et lancement
 
 ```
-npm install                # installe aussi cypress, @testing-library/cypress, husky, wait-on
+npm install                # installe aussi cypress, @testing-library/cypress, husky
 npm run e2e:fetch-quench   # télécharge le vrai module Quench (le paquet npm @ethaks/fvtt-quench
                             # ne fournit que des types TS, pas le module exécutable) dans
                             # .quench-module/ (gitignored) — à relancer pour mettre à jour Quench
-npm run docker:up          # lance l'instance Foundry de test (docker-compose.yml)
+npm run docker:up          # crée et lance l'instance Foundry de test (docker-compose.yml), la première fois
+npm run docker:start       # relance l'instance existante, les fois suivantes
 npm run test:e2e:open      # Cypress en mode interactif, une fois le monde de test créé (étape 4)
 npm run test:e2e:run       # Cypress en mode terminal
-npm run docker:down        # arrête l'instance
+npm run docker:stop        # arrête l'instance sans la détruire
 ```
 
-`npm run test:e2e:full` enchaîne `docker:up` + attente du port 30001 + `test:e2e:run` +
-`docker:down` — utile une fois le monde de test déjà créé (n'automatise pas sa création).
+Aucun script ne lance `docker compose down` : recréer le conteneur invalide la signature de
+licence Foundry et impose de réaccepter le CLUF à la main. Arrêter avec `docker:stop`, relancer
+avec `docker:start`.
 
 ### Organisation
 

@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.39.3] - 2026-12-03
+
+**Outillage de test : plus aucun script npm ne détruit le conteneur Foundry.**
+- `docker:down` et `test:e2e:full` supprimés : ils lançaient `docker compose down`, qui recrée le
+  conteneur et invalide la signature de licence Foundry. À la place, `docker:stop` et
+  `docker:start` arrêtent et relancent l'instance sans la détruire.
+- Dépendance de développement `wait-on` retirée (elle ne servait qu'à `test:e2e:full`).
+- README et `tests/README.md` à jour. Aucun changement dans le système livré.
+
 ## [1.39.2] - 2026-12-03
 
 **Alignement sur le doc MJ 99 révisé : le retour touche le monde entier à la fois.**
