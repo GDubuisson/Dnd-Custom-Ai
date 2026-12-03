@@ -1,8 +1,12 @@
 import { DND_CUSTOM } from "./config.js";
-import { loadSystemJson } from "./system-json.js";
+import { loadSystemText } from "./system-json.js";
 import { bestiaryFolderKeys, bestiaryFolderLabelKeys } from "./bestiary.js";
+import { contentFingerprint } from "./content-fingerprint.js";
 
 const SYSTEM_ID = "dnd-custom-ai";
+// Réglage de monde caché : empreinte du contenu lors de la dernière resynchronisation complète.
+const FINGERPRINT_SETTING = "contentFingerprint";
+const RETIRED_CONTENT_PATH = "scripts/data/retired-content.json";
 
 /** Clé de libellé de la région d'un objet (flag `region`), pour son sous-dossier. */
 function regionSubfolder(entry) {
@@ -82,10 +86,10 @@ async function resolvePackFolderId(pack, entry, folderPathFn) {
 /**
  * Range les documents du compendium dans le dossier que leur entrée JSON leur attribue : ceux encore
  * sans dossier, et ceux d'un ancien rangement (ex. sites de pierre sortis des phases en 1.7.0).
+ * @returns {Promise<Map<string, string>>} nouveau dossier de chaque document déplacé
  */
-async function filePackDocuments(pack, data, folderPathFn) {
+async function filePackDocuments(pack, data, folderPathFn, documents) {
   const dataByName = new Map(data.map((entry) => [entry.name, entry]));
-  const documents = await pack.getDocuments();
   const updates = [];
   for (const doc of documents) {
     const entry = dataByName.get(doc.name);
@@ -93,9 +97,11 @@ async function filePackDocuments(pack, data, folderPathFn) {
     const folder = await resolvePackFolderId(pack, entry, folderPathFn); // NOSONAR : séquentiel voulu
     if (folder && doc._source.folder !== folder) updates.push({ _id: doc.id, folder });
   }
-  if (!updates.length) return;
+  const moved = new Map(updates.map(({ _id, folder }) => [_id, folder]));
+  if (!updates.length) return moved;
   await pack.documentClass.updateDocuments(updates, { pack: pack.collection });
   console.log(`${SYSTEM_ID} | ${pack.collection} : ${updates.length} document(s) existant(s) rangé(s) dans un dossier`);
+  return moved;
 }
 
 /**
@@ -103,10 +109,9 @@ async function filePackDocuments(pack, data, folderPathFn) {
  * gérés par le système, restes d'un ancien rangement. Un dossier créé à la main par le MJ sous un
  * autre nom n'est jamais touché.
  */
-async function prunePackFolders(pack, labelKeys) {
+async function prunePackFolders(pack, labelKeys, documents, moved) {
   const managedNames = new Set(labelKeys.map((key) => game.i18n.localize(key)));
-  const documents = await pack.getDocuments();
-  const used = new Set(documents.map((doc) => doc._source.folder).filter(Boolean));
+  const used = new Set(documents.map((doc) => moved.get(doc.id) ?? doc._source.folder).filter(Boolean));
   const removed = new Set();
   let changed = true;
   while (changed) {
@@ -189,13 +194,15 @@ async function fileUnfiledItems({ file, type, subfolder }, data, topFolder, subf
   console.log(`${SYSTEM_ID} | ${file} : ${updates.length} objet(s) existant(s) rangé(s) dans un dossier`);
 }
 
-/** Synchronise un fichier `world-items/*.json` avec les Items du monde. */
-async function syncWorldItemFile(spec) {
+/**
+ * Synchronise un fichier `world-items/*.json` avec les Items du monde : crée les entrées absentes et,
+ * si `resync`, écrase celles qui diffèrent du JSON.
+ */
+async function syncWorldItemFile(spec, data, { resync }) {
   const { file, folderKey, subfolder } = spec;
   const topFolder = await ensureFolder(game.i18n.localize(folderKey));
   const subfolderCache = new Map();
 
-  const data = await loadSystemJson(`world-items/${file}`);
   const existingByName = new Map(game.items.map((item) => [item.name, item]));
   const missing = data.filter((entry) => !existingByName.has(entry.name));
   for (const entry of missing) {
@@ -205,7 +212,7 @@ async function syncWorldItemFile(spec) {
   console.log(`${SYSTEM_ID} | ${file} : ${missing.length} objet(s) importé(s) dans les Items du monde`);
 
   // Écrase les entrées existantes qui diffèrent du JSON source.
-  const staleUpdates = staleUpdatesFor(data, existingByName);
+  const staleUpdates = resync ? staleUpdatesFor(data, existingByName) : [];
   if (staleUpdates.length) {
     await Item.updateDocuments(staleUpdates);
     console.log(`${SYSTEM_ID} | ${file} : ${staleUpdates.length} objet(s) existant(s) resynchronisé(s) depuis le JSON`);
@@ -227,8 +234,12 @@ async function deleteRetiredEntries(compendium, file, index, retiredByFile) {
   console.log(`${SYSTEM_ID} | ${compendium.collection} : ${ids.length} entrée(s) retirée(s) supprimée(s)`);
 }
 
-/** Synchronise un fichier `world-items/*.json` avec son compendium du système. */
-async function syncCompendiumFile({ file, pack: packId, folderPath, folderLabels }, retiredByFile = {}) {
+/**
+ * Synchronise un fichier `world-items/*.json` avec son compendium du système : supprime les entrées
+ * retirées, crée les absentes et, si `resync`, range les documents et écrase ceux qui diffèrent du
+ * JSON. Sans `resync`, seul l'index est lu : aucun document complet n'est chargé.
+ */
+async function syncCompendiumFile({ file, pack: packId, folderPath, folderLabels }, data, retiredByFile, { resync }) {
   const compendium = game.packs.get(packId);
   if (!compendium) {
     console.warn(`${SYSTEM_ID} | Compendium ${packId} introuvable, ${file} ignoré`);
@@ -239,16 +250,20 @@ async function syncCompendiumFile({ file, pack: packId, folderPath, folderLabels
     await compendium.configure({ locked: false });
     console.log(`${SYSTEM_ID} | Compendium ${packId} déverrouillé automatiquement avant import`);
   }
-  const data = await loadSystemJson(`world-items/${file}`);
   // `getIndex()` garantit un index chargé (le getter `index` peut être encore vide).
   const index = await compendium.getIndex();
   await deleteRetiredEntries(compendium, file, index, retiredByFile);
   const existingNames = new Set(index.map((entry) => entry.name));
   const missing = data.filter((entry) => !existingNames.has(entry.name));
+  // Documents complets, chargés une seule fois (rangement et comparaison de `system`) : c'est
+  // l'étape coûteuse, environ 0,4 s pour les 271 fiches du bestiaire.
+  const documents = resync ? await compendium.getDocuments() : [];
   if (folderPath) {
     // Rangement avant création : le compte final des documents signale ainsi la fin de l'import.
-    await filePackDocuments(compendium, data, folderPath);
-    if (folderLabels) await prunePackFolders(compendium, folderLabels());
+    if (resync) {
+      const moved = await filePackDocuments(compendium, data, folderPath, documents);
+      if (folderLabels) await prunePackFolders(compendium, folderLabels(), documents, moved);
+    }
     for (const entry of missing) {
       const folder = await resolvePackFolderId(compendium, entry, folderPath); // NOSONAR : séquentiel voulu
       if (folder) entry.folder = folder;
@@ -258,9 +273,7 @@ async function syncCompendiumFile({ file, pack: packId, folderPath, folderLabels
   if (missing.length) await compendium.documentClass.createDocuments(missing, { pack: packId });
   console.log(`${SYSTEM_ID} | ${file} : ${missing.length} objet(s) importé(s) dans ${packId}`);
 
-  // Documents complets nécessaires pour comparer `system`.
-  const documents = await compendium.getDocuments();
-  const staleUpdates = staleUpdatesFor(data, new Map(documents.map((doc) => [doc.name, doc])));
+  const staleUpdates = resync ? staleUpdatesFor(data, new Map(documents.map((doc) => [doc.name, doc]))) : [];
   if (staleUpdates.length) {
     await compendium.documentClass.updateDocuments(staleUpdates, { pack: packId });
     console.log(`${SYSTEM_ID} | ${file} : ${staleUpdates.length} objet(s) existant(s) resynchronisé(s) dans ${packId} depuis le JSON`);
@@ -268,12 +281,33 @@ async function syncCompendiumFile({ file, pack: packId, folderPath, folderLabels
   return { imported: missing.length, updated: staleUpdates.length };
 }
 
+/** Enregistre le réglage de monde caché qui retient l'empreinte du contenu déjà resynchronisé. */
+export function registerContentImportSettings() {
+  game.settings.register(SYSTEM_ID, FINGERPRINT_SETTING, { scope: "world", config: false, type: String, default: "" });
+}
+
+/** Charge en parallèle le texte brut de tous les fichiers du contenu (chemin → texte). */
+async function loadContentFiles() {
+  const paths = [...WORLD_ITEM_FILES, ...COMPENDIUM_FILES].map(({ file }) => `world-items/${file}`);
+  paths.push(RETIRED_CONTENT_PATH);
+  const texts = await Promise.all(paths.map((path) => loadSystemText(path)));
+  return new Map(paths.map((path, index) => [path, texts[index]]));
+}
+
 /**
  * Importe et resynchronise le contenu de référence depuis `world-items/*.json` (source de vérité) :
  * crée les entrées absentes et écrase celles qui diffèrent, rapprochées par nom.
+ * `onlyIfChanged` (chargement du monde) : si l'empreinte du contenu n'a pas changé depuis la dernière
+ * resynchronisation complète, seules les entrées absentes sont créées, sans charger les documents
+ * complets ni réécrire ceux que le MJ aurait modifiés. La macro d'import fait toujours tout.
  */
-export async function importSystemContent({ notifyIfEmpty = true } = {}) {
+export async function importSystemContent({ notifyIfEmpty = true, onlyIfChanged = false } = {}) {
   if (!game.user.isGM) return;
+
+  const files = await loadContentFiles();
+  const fingerprint = contentFingerprint({ version: game.system.version, lang: game.i18n.lang, files });
+  const resync = !onlyIfChanged || game.settings.get(SYSTEM_ID, FINGERPRINT_SETTING) !== fingerprint;
+  const dataOf = (file) => JSON.parse(files.get(`world-items/${file}`));
 
   let totalImported = 0;
   let totalUpdated = 0;
@@ -281,9 +315,13 @@ export async function importSystemContent({ notifyIfEmpty = true } = {}) {
     totalImported += imported;
     totalUpdated += updated;
   };
-  for (const spec of WORLD_ITEM_FILES) tally(await syncWorldItemFile(spec)); // NOSONAR : séquentiel voulu
-  const retiredByFile = await loadSystemJson("scripts/data/retired-content.json");
-  for (const spec of COMPENDIUM_FILES) tally(await syncCompendiumFile(spec, retiredByFile)); // NOSONAR : séquentiel voulu
+  for (const spec of WORLD_ITEM_FILES) tally(await syncWorldItemFile(spec, dataOf(spec.file), { resync })); // NOSONAR : séquentiel voulu
+  const retiredByFile = JSON.parse(files.get(RETIRED_CONTENT_PATH));
+  for (const spec of COMPENDIUM_FILES) {
+    tally(await syncCompendiumFile(spec, dataOf(spec.file), retiredByFile, { resync })); // NOSONAR : séquentiel voulu
+  }
+  if (resync) await game.settings.set(SYSTEM_ID, FINGERPRINT_SETTING, fingerprint);
+  console.log(`${SYSTEM_ID} | Contenu de référence : ${resync ? "resynchronisation complète" : "inchangé, seules les entrées absentes sont créées"}`);
 
   if (totalImported > 0 || totalUpdated > 0 || notifyIfEmpty) {
     ui.notifications.info(

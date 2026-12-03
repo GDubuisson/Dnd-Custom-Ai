@@ -123,3 +123,74 @@ describe("Resynchronisation du contenu de référence — importSystemContent()"
     });
   });
 });
+
+describe("Import du chargement — resynchronisation complète seulement si le contenu a changé", () => {
+  const SETTING = ["dnd-custom-ai", "contentFingerprint"];
+  const lightImport = (win) => win.game.dndCustomAi.importSystemContent({ notifyIfEmpty: false, onlyIfChanged: true });
+  const setDagueWeight = (win, weight) =>
+    win.game.items.getName("Dague").update(win.JSON.parse(win.JSON.stringify({ "system.weight": weight })));
+
+  beforeEach(() => {
+    cy.loginAsGM();
+    waitForAutoImport();
+  });
+
+  it("contenu inchangé : une modification du MJ n'est pas écrasée, l'empreinte est retenue (T-SYNC-005)", () => {
+    cy.window()
+      .then(async (win) => {
+        expect(win.game.settings.get(...SETTING), "empreinte retenue après l'import du chargement").to.match(/^[0-9a-z]+$/);
+        await setDagueWeight(win, 999);
+        await lightImport(win);
+      })
+      .then(() => cy.window())
+      .then((win) => {
+        expect(win.game.items.getName("Dague").system.weight, "modification du MJ conservée").to.equal(999);
+      });
+  });
+
+  it("contenu inchangé : une entrée supprimée est quand même recréée (T-SYNC-006)", () => {
+    cy.window()
+      .then(async (win) => {
+        const pack = win.game.packs.get("dnd-custom-ai.origines");
+        const fleuraine = (await pack.getIndex()).find((entry) => entry.name === "Fleuraine");
+        expect(fleuraine, "prérequis : Origine 'Fleuraine' au compendium").to.exist;
+        await win.Item.deleteDocuments([fleuraine._id], { pack: "dnd-custom-ai.origines" });
+        await win.game.items.getName("Dague").delete();
+        await lightImport(win);
+      })
+      .then(() => cy.window())
+      .then(async (win) => {
+        const index = await win.game.packs.get("dnd-custom-ai.origines").getIndex();
+        expect(index.find((entry) => entry.name === "Fleuraine"), "Origine recréée au compendium").to.exist;
+        const dague = win.game.items.getName("Dague");
+        expect(dague, "Item du monde recréé").to.exist;
+        expect(dague.folder, "Item recréé rangé dans son dossier").to.exist;
+      });
+  });
+
+  it("empreinte différente : resynchronisation complète, puis nouvelle empreinte retenue (T-SYNC-007)", () => {
+    let originalWeight;
+    cy.window()
+      .then(async (win) => {
+        const data = await win.fetch("systems/dnd-custom-ai/world-items/weapons.json").then((r) => r.json());
+        originalWeight = data.find((entry) => entry.name === "Dague").system.weight;
+        await win.game.settings.set(...SETTING, "obsolete");
+        await setDagueWeight(win, 999);
+        await lightImport(win);
+      })
+      .then(() => cy.window())
+      .then((win) => {
+        expect(win.game.items.getName("Dague").system.weight, "poids resynchronisé depuis le JSON").to.equal(originalWeight);
+        expect(win.game.settings.get(...SETTING), "nouvelle empreinte retenue").to.match(/^[0-9a-z]+$/);
+      });
+  });
+
+  it("au rechargement du monde, un contenu inchangé n'écrase pas une modification du MJ (T-SYNC-008)", () => {
+    cy.window().then((win) => setDagueWeight(win, 999));
+    cy.loginAsGM();
+    waitForAutoImport();
+    cy.window().then((win) => {
+      expect(win.game.items.getName("Dague").system.weight, "modification conservée après rechargement").to.equal(999);
+    });
+  });
+});

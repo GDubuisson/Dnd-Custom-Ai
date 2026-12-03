@@ -24,7 +24,7 @@ import { syncGmGuideJournal } from "./helpers/gm-guide-journal.js";
 import { syncItemLoreJournal } from "./helpers/item-lore-journal.js";
 import { syncStoneSitesJournal } from "./helpers/stone-sites-journal.js";
 import { openAwardXpDialog, ensureAwardXpMacro } from "./helpers/xp.js";
-import { importSystemContent, ensureContentImportMacro } from "./helpers/content-import.js";
+import { importSystemContent, ensureContentImportMacro, registerContentImportSettings } from "./helpers/content-import.js";
 import { resyncControlledToken, ensureTokenResyncMacro } from "./helpers/token-sync.js";
 import { configureCalendar, ensureCalendarMacro } from "./helpers/calendar.js";
 import { ensureWildSurgeTable } from "./helpers/wild-magic-tables.js";
@@ -132,6 +132,7 @@ Hooks.once("init", async () => {
   registerHandlebarsHelpers();
   // Réglages de monde : pierres brisées et plafond de niveau, puis phase du retour (bornée par les pierres).
   registerLevelCapSettings();
+  registerContentImportSettings();
   registerReturnPhaseSetting();
 
   // Préchargement des partials hors PARTS : en-têtes de classe et parties communes des fiches d'Item.
@@ -178,7 +179,8 @@ Hooks.once("ready", async () => {
   await ensureTokenResyncMacro();
   await ensureCalendarMacro();
   await ensureRandomEncounterMacros();
-  await importSystemContent({ notifyIfEmpty: false });
+  // Resynchronisation complète seulement si le contenu a changé ; sinon, entrées absentes seulement.
+  await importSystemContent({ notifyIfEmpty: false, onlyIfChanged: true });
   // Fin de l'import automatique (création ET resynchronisation), attendue par les tests E2E.
   game.dndCustomAi.contentImported = true;
   await ensureWildSurgeTable("barbarian");

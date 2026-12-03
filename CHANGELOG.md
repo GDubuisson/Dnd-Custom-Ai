@@ -5,6 +5,21 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.40.0] - 2026-12-03
+
+**Chargement du monde plus rapide côté MJ.**
+- Le contenu de référence (compendiums et Items du monde importés) n'est plus entièrement
+  resynchronisé à chaque chargement, mais seulement quand il a changé : au premier chargement qui
+  suit une mise à jour du système, ou par la macro « Importer le contenu du système », qui fait
+  toujours tout. Entre deux mises à jour, le chargement ne fait que recréer une entrée supprimée.
+  Mesuré sur le monde de test : l'import du chargement passe d'environ 2,1 s à 0,12 s.
+- Conséquence : entre deux mises à jour, une modification faite à la main sur un objet, un sort ou
+  un adversaire de référence n'est plus écrasée à chaque chargement. Elle l'est toujours à la
+  mise à jour suivante ou par la macro ; dupliquer et renommer reste le moyen de personnaliser.
+- La resynchronisation complète elle-même passe d'environ 2,1 s à 0,77 s : les 271 fiches du
+  bestiaire ne sont plus chargées qu'une fois au lieu de trois.
+- Guide du MJ, page « Fonctionnement technique », mis à jour en conséquence.
+
 ## [1.39.4] - 2026-12-03
 
 **Outillage : analyse statique du code avec ESLint (développement uniquement).**

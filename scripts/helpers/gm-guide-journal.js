@@ -114,14 +114,16 @@ function buildSettingsPage() {
 
 function buildTechnicalPage() {
   return `
-    <h2>Le contenu de référence est réécrit à chaque chargement</h2>
+    <h2>Le contenu de référence est réécrit à chaque mise à jour</h2>
     <p>Les compendiums du système et les Items du monde qu'il importe sont resynchronisés depuis
-    les fichiers du système à chaque chargement : une modification faite à la main sur l'un d'eux
-    est écrasée, et une entrée retirée par une mise à jour disparaît. Pour personnaliser un objet,
-    un sort ou un adversaire, duplique-le et renomme la copie : une copie n'est jamais touchée.</p>
+    les fichiers du système au premier chargement qui suit une mise à jour, et chaque fois que tu
+    lances la macro « Importer le contenu du système » : une modification faite à la main sur l'un
+    d'eux est alors écrasée, et une entrée retirée par la mise à jour disparaît. Entre deux mises à
+    jour, le chargement ne fait que recréer une entrée supprimée. Pour personnaliser un objet, un
+    sort ou un adversaire, duplique-le et renomme la copie : une copie n'est jamais touchée.</p>
     <h2>Les journaux du système</h2>
     <p>Ce guide, le Guide du Joueur, les Sites de pierre et les Chroniques des objets sont réécrits
-    de la même façon : ne modifie pas leurs pages. Une page que tu ajoutes toi-même à l'un de ces
+    à chaque chargement : ne modifie pas leurs pages. Une page que tu ajoutes toi-même à l'un de ces
     journaux est conservée. Le Comparatif des Origines n'est créé qu'une fois.</p>
     <h2>Les actions qui passent par toi</h2>
     <p>Quand un joueur agit sur un document qui ne lui appartient pas (appliquer des dégâts ou un

@@ -179,7 +179,7 @@ compendiums, calendrier), puis Règles de base, Sorts, Classes, Origines, Langue
 Glossaire ; jamais un outil du MJ ni un secret de campagne. Deux Journaux réservés au MJ, qui en
 partage ce qu'il veut, se resynchronisent aussi à chaque chargement : le **Guide du MJ** (Liens
 utiles vers les autres Journaux, compendiums et Items du monde avec leur visibilité, dons d'éclat ;
-Réglages et macros ; Fonctionnement technique : contenu réécrit à chaque chargement, relais MJ,
+Réglages et macros ; Fonctionnement technique : contenu réécrit à chaque mise à jour (v1.40.0), relais MJ,
 tokens, documents créés par le système ; Ce que le système automatise ; Capacités à arbitrer ;
 Simplifications assumées ; Expérience et montée de niveau) et les **Chroniques des objets** (histoire des objets régionaux et
 historiques, une page par région, plus une page « Secrets (MJ) » pour les objets liés à l'histoire

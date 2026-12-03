@@ -563,6 +563,46 @@ retourne immédiatement pour un non-MJ) :
   `win.JSON.parse(win.JSON.stringify(...))` avant d'être passé à `.update()`/`.create()`,
   convention déjà en usage ailleurs dans ce dépôt (`npc-sheet.cy.js`, `combat-tracker.cy.js`...).
 
+### Import du chargement : empreinte du contenu (v1.40.0)
+
+**Mesure de départ** (monde de test, contenu inchangé) : le hook `ready` coûtait environ 2,4 s côté
+MJ, dont 2,1 s d'`importSystemContent()`. L'essentiel venait du bestiaire : ses 271 fiches étaient
+chargées en entier trois fois (`filePackDocuments`, `prunePackFolders`, comparaison), à environ
+0,4 s chacune ; la comparaison elle-même ne coûte que 13 ms. Les cinq Journaux resynchronisés ne
+pèsent qu'environ 0,3 s au total.
+
+**Mécanisme** :
+- Les fichiers du contenu (`world-items/*.json` + `retired-content.json`) sont lus une seule fois,
+  en parallèle et en texte brut (`loadSystemText`, `system-json.js`).
+- `contentFingerprint()` (`helpers/content-fingerprint.js`, pure, testée sous Node) en tire une
+  empreinte : version du système (le code d'import peut changer), langue (dossiers localisés) et
+  texte de chaque fichier. Hachage non cryptographique cyrb53 : `crypto.subtle` n'existe pas quand
+  Foundry est servi en HTTP sur une adresse de réseau local.
+- Réglage de monde caché `contentFingerprint` : empreinte de la dernière resynchronisation complète,
+  écrite à la fin de chacune.
+- `importSystemContent({ onlyIfChanged: true })`, appelé par le hook `ready` : si l'empreinte n'a
+  pas changé, seules les entrées absentes sont créées (Items du monde et compendiums, lus par leur
+  index, sans aucun document complet) ; ni rangement, ni comparaison, ni écrasement. Sinon,
+  resynchronisation complète. Sans l'option (macro, specs), c'est toujours complet.
+- En mode complet, les documents d'un compendium ne sont plus chargés qu'une fois, partagés entre
+  rangement, élagage des dossiers (qui tient compte des déplacements tout juste faits) et
+  comparaison.
+
+**Résultat mesuré** : import du chargement 2 137 → ~120 ms ; import complet 2 137 → ~770 ms.
+
+**Conséquence voulue** : la décision du 2026-09-05 (une modification manuelle est perdue « au
+prochain chargement si le JSON source a changé ») est désormais appliquée à la lettre : entre deux
+mises à jour du contenu, une modification du MJ survit aux chargements ; la macro d'import la remet
+toujours au JSON. Une entrée supprimée, elle, est recréée à chaque chargement.
+
+**Piège pour le développement** : modifier le code d'import sans changer `system.json` ni aucun JSON
+ne déclenche pas de resynchronisation au chargement ; lancer la macro, ou vider le réglage.
+
+**Couverture E2E** (`content-resync.cy.js`) : T-SYNC-005 (contenu inchangé : modification du MJ
+conservée, empreinte retenue), T-SYNC-006 (entrée supprimée recréée quand même, Item rangé),
+T-SYNC-007 (empreinte différente : resynchronisation complète et nouvelle empreinte), T-SYNC-008
+(vrai rechargement de page : la modification du MJ survit).
+
 ## Combat automatisé — positionnement et économie d'action
 
 Toujours **pas de grille tactique/pathfinding reconstruit** ni d'interruption synchrone du jet
