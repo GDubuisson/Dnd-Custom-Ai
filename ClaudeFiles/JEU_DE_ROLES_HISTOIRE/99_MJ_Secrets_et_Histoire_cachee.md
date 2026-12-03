@@ -9,7 +9,7 @@
 
 Il y a environ mille ans, ce monde était un monde de haute fantasy.
 
-La magie y était libre, puissante, accessible. Des divinités bienveillantes et malveillantes y intervenaient directement. Des démons y avaient prise. Les prouesses individuelles étaient légendaires. Il existait d'autres royaumes, d'autres peuples, d'autres langues, dont il ne reste **rien**.
+La magie y était libre, puissante, accessible. Des divinités bienveillantes et malveillantes y intervenaient directement. Des démons y avaient prise. Les prouesses individuelles étaient légendaires. Il existait d'autres royaumes, d'autres peuples, d'autres langues, dont il ne reste **rien** en 887 (leur retour est au §17).
 
 Les conflits n'ont cessé de croître, et leurs armes avec eux, jusqu'à un point de non-retour. **Douze sages** ont alors accompli ce qui demeure le plus grand acte magique de l'histoire du monde : ils ont **jugulé les puissances** — magie, divin, démoniaque — et les ont scellées dans des **pierres** dispersées en six lieux du monde.
 
@@ -28,9 +28,10 @@ Les documents joueurs présentent cette histoire comme parfaitement ordinaire (d
 - **Chaque pierre a une portée.** Le Scellement a vidé de ses puissances tout ce qui se trouvait dans la portée d'une des six pierres, c'est-à-dire tout le monde habité. Ce qui était hors de portée y a échappé (voir « Le Kraken » ci-dessous).
 - Dans la portée des pierres, la magie résiduelle est ce qui **fuit** d'elles. C'est pourquoi les rituels sont possibles, longs et faibles.
 - Plus on est près d'une pierre, plus les rituels réussissent. C'est l'explication de la « superstition de métier » des ritualistes, des registres réservés de la Maison des Cent Portes, et des champs que les guildes lucentiennes achètent à prix d'or.
-- Les grâces cléricales sont réelles mais infimes. Elles ne viennent pas de l'Unique, qui n'existe pas au sens où la Foi l'entend.
+- Les grâces cléricales sont réelles mais infimes. Elles ne viennent pas de l'Unique, qui n'existe pas au sens où la Foi l'entend : les prières tirent sur le peu de magie qui fuit de la pierre de Velencia, et cette magie passe par Estevan, qui bride la puissance (§16).
 - Un site de pierre présente des anomalies locales : faune absente ou aberrante, désorientation, perte de repères, sons, comportement animal anormal.
 - **Chaque pierre brisée** libère un peu de ce qu'elle contenait : un peu de magie, un peu de divin, un peu de démoniaque. Le retour se répand depuis le site brisé, et s'ajoute à chaque nouvelle rupture.
+- **À mesure que la magie revient, tout le monde recouvre peu à peu des pouvoirs** : en jeu, les PNJ gagnent des classes et des capacités. Les **porteurs d'éclats**, ceux qui ont des éclats d'une pierre sous la peau, restent les plus puissants (§13).
 
 ### Le Kraken
 
@@ -45,8 +46,8 @@ Les **profondeurs du centre de la Mer intérieure** sont hors de portée des six
 | 1 | **Nord-ouest de la Forêt de Logne** (Fleuraine), au-delà de Sylvecourt et Logneval | Des communautés de bûcherons sous chartes royales, hors seigneurie, présentées comme un problème fiscal. La Dame de Logne, parmi d'autres légendes. | Pierre. Les communautés locales sont des gardiens dégénérés qui ne savent plus ce qu'ils gardent — les chartes sont le vestige juridique de leur charge. La zone (environ 40 lieues²) n'a jamais été relevée : sur la carte d'Éloi, elle est figurée en forêt comme le reste, sans un nom ni un chemin, et seuls ses carnets de relevé la marquent « non relevé ». Aucun document joueur ne la signale. |
 | 2 | **Nord-est du Désert gelé de Kis** | Plaine vide, gibier presque absent, guides qui ne dépassent pas les bordures. Les Passwachten sont présentés comme gardes des mines et des cols, maintenus par fierté et par marchandage politique. | Pierre. Le Désert gelé est *le résultat* du Scellement, non son décor : Varhun, l'oiseau de feu, s'est sacrifié dans la pierre ; Kisaeth, l'oiseau de glace, s'est dispersée dans la plaine et l'a gelée (§12). Les guides d'Eisengrund savent que les chiens refusent d'avancer dans le quart nord-est ; ce n'est écrit nulle part. |
 | 3 | **Marais de Sümpfenmark** (Altenmark), au-delà du Schilfbach | Coutumes sümpfer parmi d'autres folklores, *stille Stellen* tenues pour des fondrières, disparitions présentées comme des accidents de tourbière ordinaires. | Pierre. Les coutumes sümpfer (ne pas donner son nom, ne pas désigner les lumières) sont des protections réelles devenues folklore. Le rituel y est interdit par une ordonnance du Moorvogt, absente des documents joueurs, à découvrir sur place. Hartmut le Sourd a annexé la marche en 341 parce qu'il *savait* quelque chose ; la tourbe était un prétexte. |
-| 4 | **Souterrain de la Grande Cathédrale de Velencia** | Le tombeau muré du prophète, jamais rouvert. La nuit de veille du Hiérarque à son avènement. | Pierre. Estevan a prêché *là* parce qu'il en subissait l'influence. La cathédrale a été bâtie **autour** d'une structure préexistante. La veille nocturne est le moment où le Hiérarque renouvelle le sceau. |
-| 5 | **Désert de Zahir** (au-delà de Bir Azraq et Ramlah) | Désert sans intérêt, trois expéditions dont les relevés dorment aux archives. Les caravaniers y annoncent leur nom, comme devant tout lieu vide. | Pierre. Distorsion spatiale résiduelle. Les relevés contradictoires des expéditions de 671, 744 et 858 sont **tous les trois exacts**. Les guides de Bir Azraq disent, autour du feu, que les distances ne correspondent pas au temps de marche et que les étoiles ne sont pas à leur place ; ce n'est écrit nulle part. |
+| 4 | **Souterrain de la Grande Cathédrale de Velencia** | Le tombeau muré du prophète, jamais rouvert. La nuit de veille du Hiérarque à son avènement. | Pierre, dans une pièce souterraine aux murs d'avant le Scellement. Estevan était l'un des deux sages de cette pierre : il est resté en vie sciemment, a fondé la Foi, puis s'est enfermé avec elle ; il y est encore, végétatif (§16). La cathédrale a été bâtie **autour** de la pièce. Pendant sa nuit de veille, le Hiérarque « s'harmonise avec l'Unique » : il communie en réalité avec Estevan. |
+| 5 | **Désert de Zahir** (au-delà de Bir Azraq et Ramlah) | Désert sans intérêt, trois expéditions dont les relevés dorment aux archives. Les caravaniers y annoncent leur nom, comme devant tout lieu vide. | Pierre, au cœur d'un palais invisible depuis le désert, et fondue avec ses deux sages devenus un seul être mort-vivant (§15). Distorsion spatiale résiduelle. Les relevés contradictoires des expéditions de 671, 744 et 858 sont **tous les trois exacts**. Les guides de Bir Azraq disent, autour du feu, que les distances ne correspondent pas au temps de marche et que les étoiles ne sont pas à leur place ; ce n'est écrit nulle part. |
 | 6 | **Île de Tirwen** | Faune hardie, plantes toxiques, trois colonisations abandonnées. Présentée parmi d'autres îles sans intérêt. | Pierre. Fuite magique diffuse et continue affectant le vivant depuis mille ans. |
 
 ### État des pierres
@@ -64,7 +65,7 @@ Les **profondeurs du centre de la Mer intérieure** sont hors de portée des six
 
 ### Sur les douze sages
 
-Douze sages, six pierres : **deux sages par pierre**. Ce détail n'apparaît nulle part dans les documents joueurs. Le **Collège des Douze** du Saint-siège en est le vestige institutionnel : les premiers membres, en l'an 34, étaient — ou croyaient être — les héritiers d'une charge dont ils ne connaissaient déjà plus l'objet. Le nombre a survécu à sa raison d'être.
+Douze sages, six pierres : **deux sages par pierre**. Ce détail n'apparaît nulle part dans les documents joueurs. Le **Collège des Douze** du Saint-siège en est le vestige institutionnel : les premiers membres, en l'an 34, étaient — ou croyaient être — les héritiers d'une charge dont ils ne connaissaient déjà plus l'objet. Le nombre leur venait d'Estevan, l'un des deux sages de Velencia (§16). Il a survécu à sa raison d'être.
 
 L'indice n'est visible que par recoupement : le doc 00 mentionne les **neuf** disciples qui rédigent le *Premier Codex* en l'an 17 ; le doc 07 présente le **Collège des Douze** institué en l'an 34. Aucun document ne rapproche les deux chiffres.
 
@@ -89,14 +90,14 @@ Aucun document joueur ne mentionne le Scellement, les sages, les pierres, ou l'e
 |---|---|---|---|
 | **Layla bint Amir** (Qasirah, née en 843) | Les tables de Zaynab ne concordent pas avec les traditions orales. Elle en déduit qu'il manque du temps. | Ses collègues considèrent que ce sont les traditions orales qui sont fausses. Elle n'est plus publiée depuis 881. On la traite comme une excentrique douée. Elle écrit au Cercle une lettre par saison ; on lui a répondu deux fois en six ans. **C'est la « folle » du corpus.** | **Aucune.** À introduire en jeu. |
 | **Maître Éloi de Montclair** (Saint-Lys) | Deux zones « non relevées » dans ses carnets, qu'il a figurées sur la carte sans y porter ni nom ni chemin. Il a constaté que le nord-ouest de Logne est infranchissable, et pas seulement non relevé. Il a lu les rapports de Tirwen 704. | Il ne conclut rien publiquement. Il refuse d'inventer, ce qui passe pour de la maniaquerie. Il répond à Layla par prudence. | Figure du doc 01, présentée comme un cartographe rigoureux. Les zones non relevées ne sont pas mentionnées. |
-| **Sœur Amadea de Monteluz** (Velencia) | Archiviste en chef. Elle a trouvé, dans les plans de fondation de 288, que le chantier a **contourné** une structure existante. Elle a vu la description originale de l'appareil du mur du tombeau : personne ne sait tailler ainsi. | Elle a fait fermer trois salles d'archives en janvier « pour travaux » qui n'ont pas commencé. Elle n'a rien publié en vingt-trois ans. Elle protège l'institution, non la vérité. | Une ligne dans le doc 07 (sa charge). La fermeture des salles est à révéler en jeu. |
-| **Hiérarque Anselmo IX** | Amadea lui a parlé une fois, en 885. Il a écouté et n'a rien dit. | Il a soixante-treize ans, il est malade, et il ne voit aucun bénéfice à ouvrir ce dossier. | Doc 07. La vacance du siège est publiquement attribuée aux calculs autour de la canonisation d'Inés ; le vrai motif reste à la discrétion du MJ. |
+| **Sœur Amadea de Monteluz** (Velencia) | Archiviste en chef. Elle a trouvé, dans les plans de fondation de 288, que le chantier a **contourné** une structure existante. Elle a vu la description originale de l'appareil du mur du tombeau : personne ne sait tailler ainsi. | Elle a fait fermer trois salles d'archives en Bergerie « pour travaux » qui n'ont pas commencé. Elle n'a rien publié en vingt-trois ans. Elle protège l'institution, non la vérité. | Une ligne dans le doc 07 (sa charge). La fermeture des salles est à révéler en jeu. |
+| **Hiérarque Anselmo IX** | Amadea lui a parlé une fois, en 885. Il a écouté et n'a rien dit. La nuit de son avènement, en 869, il a reçu devant le mur des visions qu'il n'a jamais su lire (§16). | Il a soixante-treize ans, il est malade, et il ne voit aucun bénéfice à ouvrir ce dossier. | Doc 07. La vacance du siège est publiquement attribuée aux calculs autour de la canonisation d'Inés ; le vrai motif reste à la discrétion du MJ. |
 | **La Maison des Cent Portes** | Les registres de rituels : la liste des sites où les rituels réussissent mieux. | Traitée comme un secret **commercial**, non comme une énigme. Personne n'a fait le lien avec autre chose. Les guildes lucentiennes offrent des fortunes pour l'obtenir. | Doc 06, noyée parmi d'autres fonds réservés (relevés hydrauliques, cartes de la Passe). |
 | **Les guides d'Eisengrund et de Bir Azraq** | Le refus des chiens dans le quart nord-est de Kis ; les distances et les étoiles fausses au Zahir. | Ils n'écrivent pas et n'en parlent qu'entre eux, ou à qui paie le voyage. | **Aucune.** À recueillir en jeu. |
 | **Les anciens de Sümpfenmark** | Rien de conscient. Des interdits transmis, efficaces, dont ils ignorent l'objet. | Ils répondent « ce sont de vieilles bêtises » à toute question et respectent scrupuleusement les règles. | Doc 02, parmi le folklore des autres marches. |
 | **Les bûcherons de Logne** | De même : des droits, des usages, une frontière que l'on ne franchit pas. | Ils ne relèvent de personne et ne parlent à personne. | Doc 01, sous l'angle fiscal. |
 | **Ulrich** (Altenburg, né en 845) | Les papiers personnels d'Hartmut le Sourd : il sait qu'il y a quelque chose de puissant au-delà du Schilfbach, et il le cherche. Il ignore ce que c'est. | Il ne veut pas comprendre, il veut le pouvoir, et il ne partage rien. Voir §11. | **Aucune.** À introduire en jeu. |
-| **Le capitaine des pirates** | Rien sur les pierres. Il sait ce que vaut l'accord avec Ulrich, et ce qu'Ulrich vaut. | Il ne parle pas de ses associés, et Ulrich ne parle pas de lui. Voir §6. | Doc 03, par les flottes, sans nom ni visage. |
+| **Le capitaine des pirates** (Kaspar, dit « le Noyé ») | Rien sur les pierres, mais il sait où est le site de Tirwen, sans savoir ce que c'est, et n'y entre pas. Il sait ce que vaut l'accord avec Ulrich, et ce qu'Ulrich vaut. | Il ne parle pas de ses associés, et Ulrich ne parle pas de lui. Voir §6. | Doc 03, par les flottes, sans nom ni visage. |
 | **Le Moorvogt de Moorburg** | Rien de ce que contenaient les papiers : il a remis le coffre sans l'ouvrir. | Il doit trop d'argent à la pègre d'Ulrich, et il a peur. | Doc 02, par son rapport non rendu. |
 
 **Règle de table :** si un joueur formule la bonne hypothèse à voix haute devant un PNJ, la réaction par défaut n'est pas la panique, c'est l'incrédulité polie. Un savant lui expliquera pourquoi c'est impossible, et il aura de bons arguments.
@@ -179,41 +180,41 @@ Guerre purement politique, **sans aucun lien avec l'histoire cachée**.
 
 Le seul fil rouge du présent. Les faits : premières flottes en 874, recrudescence depuis 884, flottes organisées, connaissance des calendriers de départ, base inconnue, trois campagnes de répression infructueuses armées à Castelmare, accusation ravenmooroise contre trois Maisons lucentiennes sans preuve.
 
-Les pirates n'ont **aucune capacité extraordinaire**. Ils cabotent comme tout le monde, mais ils sont plus téméraires que les autres : ils naviguent plus loin du rivage, de nuit et par plus mauvais temps. Ils y perdent des navires, et ils l'acceptent.
+Les pirates n'ont **aucun pouvoir conscient** ; seule leur vigueur doit quelque chose à l'île où ils hivernent (voir « La base de Tirwen »). Ils cabotent comme tout le monde, mais ils sont plus téméraires que les autres : ils naviguent plus loin du rivage, de nuit et par plus mauvais temps. Ils y perdent des navires, et ils l'acceptent.
 
 ### Le capitaine et Ulrich
 
-Les flottes ont un chef, dont le nom est au choix du MJ. C'est un **Altenmarkois**, qui a grandi dans la pègre d'Altenmark **aux côtés d'Ulrich** (§11). Vers 877, quand Ulrich en prend la tête par la force, il refuse de plier et descend la Grande Route du Nord jusqu'à Porto Vero. Il prend la mer, rallie les flottes qui écument la Mer intérieure depuis 874 et les organise : c'est lui qui explique le redoublement de 884 et les flottes devenues organisées.
+Les flottes ont un chef. Les gens de mer l'appellent **« le Noyé »** : selon la rumeur, il est passé par-dessus bord dans une tempête et il est revenu. Ses hommes ne l'appellent que « Capitaine ». Son vrai nom est **Kaspar** ; seuls Ulrich et les anciens de la pègre le connaissent, et rien dans son surnom ne dit d'où il vient. C'est un **Altenmarkois**, qui a grandi dans la pègre d'Altenmark **aux côtés d'Ulrich** (§11). Vers 877, quand Ulrich en prend la tête par la force, il refuse de plier et descend la Grande Route du Nord jusqu'à Porto Vero. Il prend la mer, rallie les flottes qui écument la Mer intérieure depuis 874 et les organise : c'est lui qui explique le redoublement de 884 et les flottes devenues organisées.
 
 Les deux hommes ne s'aiment pas, mais **un accord d'argent les lie**. Ulrich recèle le butin, par l'intermédiaire de Maisons lucentiennes. En retour, chaque navire pris renchérit la mer et pousse le commerce vers la Grande Route du Nord, que la pègre d'Ulrich rançonne. L'Altenmark n'a pas de côte sur la Mer intérieure : personne ne pense à y chercher un lien. Aucun ne commande l'autre. L'accord tient tant qu'il arrange les deux, et chacun vendrait l'autre s'il y gagnait davantage.
 
 Ce que cela donne en jeu : remonter la filière du recel mène des pirates à Ulrich, ou d'Ulrich aux pirates ; la rancune entre les deux hommes est une prise pour les PJ, qui peuvent s'allier un temps à l'un contre l'autre ; et l'accord peut se rompre si l'un devient trop puissant.
 
-Le capitaine n'a **aucune capacité extraordinaire** : il est simplement le plus téméraire de tous. Il ignore tout des pierres. Fiche de jeu : « Capitaine pirate », compendium « Adversaires », côtes de la Mer intérieure, phase 0.
+Le capitaine n'a **aucun pouvoir conscient** : il est simplement le plus téméraire de tous. Il ignore tout des pierres. Fiche de jeu : « Capitaine pirate », compendium « Adversaires », côtes de la Mer intérieure, phase 0.
 
-Deux pistes possibles pour sa base et ses appuis, à trancher selon la campagne. Le lien avec Ulrich vaut dans les deux cas.
+### La base de Tirwen
 
-**A — Mercantile (la plus simple).** Des Maisons lucentiennes en profitent, et certaines sont corrompues par les pirates ou par Ulrich. Chaque attaque renchérit la route terrestre. Aucun lien avec l'histoire cachée. Bonne intrigue politique, pas de surnaturel.
+Les flottes hivernent à **Tirwen**, le seul lieu que plus personne ne visite : c'est le capitaine qui y a établi la base, dans une anse du nord. La piraterie est le financement, non le but. Sur le continent, des **Maisons lucentiennes** profitent de la piraterie, et certaines sont corrompues par les pirates ou par Ulrich : chaque attaque renchérit la route terrestre.
 
-**B — Tirwen (recommandée).** Les flottes hivernent à Tirwen, le seul lieu que plus personne ne visite. Quelqu'un y a établi une base, et y a découvert quelque chose. La piraterie est le financement, non le but. Permet de relier le présent au site n° 6 sans rien révéler avant longtemps. Avec le capitaine : c'est lui qui a établi la base. Ce qu'il y a trouvé, ce qu'il en fera, et si Ulrich l'apprend, reste au choix du MJ.
+Ce que le capitaine y a trouvé, c'est le site de la pierre. Il sait où il est, sans savoir ce que c'est, et il n'y entre pas : il ne veut pas prendre ce risque. Mais vivre près de la fuite (§2, « affectant le vivant ») lui a donné une **jeunesse sans fin** : il a l'âge d'Ulrich et en paraît vingt-cinq. Son **équipage**, qui hiverne sur l'île, a gagné une vitalité accrue. Personne n'a de pouvoir conscient. Tous croient que ce don vient du capitaine, ou de l'île, et l'équipage le défend avec ferveur. Les fins du site sont au §14.
 
 *Attention : le passage des îlots vers Tirwen n'est praticable que quelques semaines par an et exige un pilote qui l'a déjà fait. Une flotte qui l'emprunte régulièrement, en toute saison, fait donc déjà quelque chose que personne d'autre n'ose faire, et le paie en navires. C'est un indice majeur, et c'est le premier que les enquêteurs de Vespera devraient relever s'ils cherchaient au bon endroit.*
 
-Dans les deux cas : **Serafina Aldobrandi vient d'une maison d'assurance maritime de Castelmare**, ce qui la rend suspecte à tout le monde et probablement innocente. Elle a confié l'enquête à un membre du Conseil, ce qui est soit de la naïveté, soit un piège tendu à ce membre.
+Quoi qu'il en soit : **Serafina Aldobrandi vient d'une maison d'assurance maritime de Castelmare**, ce qui la rend suspecte à tout le monde et probablement innocente. Elle a confié l'enquête à un membre du Conseil, ce qui est soit de la naïveté, soit un piège tendu à ce membre.
 
 ---
 
 ## 7. Amorces de campagne
 
-**Bas niveau — la Sümpfenmark.** Trois morts cet été, un rapport en retard, une garnison d'Ostbruchwacht qui a raccourci ses patrouilles au-delà du Schilfbach sans autorisation. Enquête locale, folklore, terrain. Les PJ apprennent les règles sümpfer et découvrent qu'elles fonctionnent. Aucune révélation, beaucoup d'inquiétude. Derrière les noyades, les patrouilles et le rapport : les équipes d'Ulrich, qui cherchent la pierre (§11).
+**Bas niveau — la Sümpfenmark.** Trois morts cet été, un rapport en retard, une garnison d'Ostbruchwacht qui a raccourci ses patrouilles au-delà du Schilfbach sans autorisation. Enquête locale, folklore, terrain. Les PJ apprennent les règles sümpfer et découvrent qu'elles fonctionnent. Aucune révélation, beaucoup d'inquiétude. Derrière les noyades, les patrouilles et le rapport : les équipes d'Ulrich, qui cherchent la pierre (§11). C'est Olivier qui y conduit les PJ, une ou deux sessions après Logne ; l'enquête les mène jusqu'au site, où se joue la rupture du §11.
 
-**Première session — la zone non relevée.** Olivier, copiste fleurainais au service du Cercle de l'Étoile Polaire, mène les PJ à un temple en ruine du nord-ouest de Logne. Sur un piédestal, une pierre pulse ; touchée, elle se brise, et ses éclats se logent dans tous les présents. C'est la première pierre brisée de la campagne, et le moment de la création des personnages. Les bûcherons de Logne, eux, ne voulaient pas qu'on y aille.
+**Première session — la zone non relevée.** Olivier de Vauclerc, copiste fleurainais issu d'une petite famille noble, au service du Cercle de l'Étoile Polaire, mène les PJ à un temple en ruine du nord-ouest de Logne. Les joueurs n'ont **pas encore de fiche** : ils jouent la forêt, l'approche et la découverte du site. Dans la salle, sur un piédestal, une pierre pulse ; quand un PJ, ou Olivier, la prend, elle se brise en éclats microscopiques qui se logent dans la peau de tous les présents. C'est la première pierre brisée de la campagne, et le moment de la création des personnages. Le premier combat vient en ressortant : les arbres de Logne s'éveillent (fiches « après la rupture », dont un jeune arbre calibré pour des PJ de niveau 1). Les bûcherons de Logne, eux, ne voulaient pas qu'on y aille.
 
 **Niveau moyen — les registres.** Une guilde de ritualistes de Vespera engage les PJ pour obtenir les registres de rituels de la Maison des Cent Portes, à Qasirah. Vol, corruption ou négociation. Ce qu'ils y trouveront, ce sont six régions.
 
 **Niveau moyen — la lettre de Layla.** Layla bint Amir cherche quelqu'un pour porter un dossier à Saint-Lys, en main propre, sans passer par les canaux de la Maison. Le dossier est incompréhensible pour les PJ. Plusieurs personnes voudraient qu'il n'arrive pas.
 
-**Haut niveau — la Crypte.** Anselmo IX se meurt. Le Collège n'est pas au complet. Sœur Amadea cherche à faire ouvrir le tombeau avant qu'un nouveau Hiérarque ne renouvelle le sceau lors de sa nuit de veille. Valdera veut sa canonisation. L'Ordre de la Flamme est à un jour et demi de marche, à Cortelba.
+**Haut niveau — la Crypte.** Anselmo IX se meurt. Le Collège n'est pas au complet. Sœur Amadea cherche à faire ouvrir le tombeau avant qu'un nouveau Hiérarque ne passe sa nuit de veille devant le mur. Valdera veut sa canonisation. L'Ordre de la Flamme est à un jour et demi de marche, à Cortelba.
 
 **Politique, sans surnaturel.** Le renouvellement de la Trêve de la Passe, la marche orientale de Fleuraine autour de Bellerive, l'accusation ravenmooroise contre Vespera. Trois crises qui peuvent occuper une campagne entière sans jamais approcher l'histoire cachée.
 
@@ -231,14 +232,14 @@ Dans les deux cas : **Serafina Aldobrandi vient d'une maison d'assurance maritim
 
 - **887 est l'année en cours.** Toutes les dates des documents joueurs sont vérifiées entre elles.
 - **Avant la première rupture** (état des documents joueurs) : la magie ne se lance pas en combat, jamais ; un rituel prend des jours et coûte cher. Aucune divinité n'intervient ; les grâces cléricales sont infimes et non reproductibles.
-- **Après chaque rupture**, ces deux règles s'assouplissent un peu, en partant du site brisé (§1, §2).
+- **Après chaque rupture**, ces deux règles s'assouplissent un peu, en partant du site brisé (§1, §2). À terme, tout le monde peut recouvrer des pouvoirs ; les porteurs d'éclats restent devant (§13).
 - Aucune arme à poudre.
 - **Le Saint-siège a une côte** (au sud et à l'est) et comprend Almendra. Cortelba est valdérienne, à un jour et demi de Velencia.
 - **Wickhollow est un cul-de-sac** : le fort tient la crête des Greyspine jusqu'à la Passe. La seule route entre Ravenmoor et Azhar passe par Ashbourne et Hisn al-Hajar.
 - **Lucentia et l'Altenmark** ne sont reliés que par la Grande Route du Nord (Vespera, Porto Vero, Bellerive, Grenzfestung) ; Valdoro est au bout de sa route.
 - **Valdera et Azhar n'ont pas de frontière terrestre.** Ils ne se touchent qu'à la Passe, le bras de mer de Poerto del Robis (« la Passe » est un nom commun, pas un toponyme). Les Montagnes de Greyspine séparent Ravenmoor d'Azhar. Azhar n'a jamais été l'agresseur.
 - **La Mer intérieure ne se traverse pas.** Le cabotage en vue de côte est ordinaire ; couper au large est mortel, à cause des courants que crée le Kraken endormi (§1). Aucune liaison maritime entre le nord et le sud du monde connu. Tirwen n'est accessible que par le chapelet d'îlots du sud-ouest fleurainais, quelques semaines par an.
-- Il n'existe aucun écrit antérieur à l'an 0. Le *Premier Codex* est le plus ancien texte du monde, et sa première phrase est du scribe, non du prophète.
+- Il n'existe aucun écrit antérieur à l'an 0. Le *Premier Codex* est le plus ancien texte du monde, et sa première phrase est du scribe, non du prophète. Estevan savait écrire l'écriture d'avant le Scellement ; il a feint d'être illettré pour que ses disciples en inventent une autre (§16).
 - Les ruines trouvées dans les campagnes sont attribuées aux Années Muettes par tout le monde. Elles sont bien plus anciennes.
 
 ---
@@ -312,17 +313,29 @@ Reinmar sait-il qu'il a un fils ? Au choix du MJ. Si l'affaire sort, c'est un sc
 
 Ulrich brise la **pierre de la Sümpfenmark**, pour le pouvoir, sans savoir ce qu'il libère, et il **absorbe** ce qu'elle contenait.
 
-Cela se produit **au moment où les PJ arrivent sur le site**. La bande tient les abords, nombreuse, sans son chef. Pendant que les PJ s'y heurtent, Ulrich, dans la salle de la pierre, prend le pouvoir ; il en sort transformé. Il n'est pas surpuissant, mais ses hommes sont trop nombreux pour quatre PJ, qui doivent fuir.
+Cela se produit **au moment où les PJ arrivent sur le site**, après avoir exploré la marche et parlé à ses habitants. La bande tient les abords, nombreuse, et attend sans son chef. Ulrich est **seul** dans la salle de la pierre : lui seul reçoit les éclats, sa bande n'en a aucun. Les PJ le voient en sortir transformé, les mêmes éclats que les leurs sous la peau. Ils sont découverts, le combat s'engage. Ulrich n'est pas surpuissant, mais il est trop fort pour eux et ses hommes sont trop nombreux : les PJ doivent fuir.
 
 Ensuite, il recommence avec chaque pierre qu'il trouve. Il se renforce avec le temps, et chaque pierre absorbée lui donne un gros saut de puissance. Quelles pierres il obtient, et dans quel ordre, dépend de la table.
 
+Après quelques échecs à atteindre le palais du Zahir (§15), Ulrich découvre qu'il peut aussi **céder** une part de son pouvoir : il transmet un fragment à un sbire, qui gagne le sens des éclats (§13) et peut guider la bande là où l'espace ment. Ulrich reprend ce fragment en aspirant le sbire.
+
 ### Olivier
 
-Ulrich **blesse mortellement Olivier**, et sent alors qu'il peut **absorber le pouvoir d'Olivier**, c'est-à-dire les éclats de la première pierre logés en lui. Il les aspire. Olivier meurt à cet instant, de la blessure et des éclats arrachés ensemble. Ulrich comprend ce jour-là que les éclats se prennent sur les vivants comme sur les pierres ; les PJ, qui portent les mêmes, deviennent des proies. Ils ont dès lors une raison personnelle de le haïr, et une autre de l'arrêter que d'empêcher qu'il prenne d'autres pierres. Un fragment le renforce un peu ; une pierre entière reste le vrai saut. Le moment et les circonstances sont au choix du MJ.
+**Olivier de Vauclerc** vient d'une petite famille noble de Fleuraine, sans grand nom ni rang à la cour ; il est copiste au Cercle de l'Étoile Polaire (§7). À la Sümpfenmark, selon les choix des joueurs et le cours de la séance, Olivier **se sacrifie** pour couvrir la fuite des PJ, ou il est **capturé** par la bande. S'il se sacrifie, Ulrich le blesse mortellement et aspire ses éclats sur place. Captif, il reste en vie tant qu'Ulrich le juge utile, ce qui ouvre une piste de sauvetage.
+
+Tôt ou tard, Ulrich sent qu'il peut **absorber le pouvoir d'Olivier**, c'est-à-dire les éclats de la première pierre logés en lui, et il les aspire ; Olivier meurt des éclats arrachés. Ulrich comprend ce jour-là que les éclats se prennent sur les vivants comme sur les pierres ; les PJ, qui portent les mêmes, deviennent des proies. Ils ont dès lors une raison personnelle de le haïr, et une autre de l'arrêter que d'empêcher qu'il prenne d'autres pierres. Un fragment le renforce un peu ; une pierre entière reste le vrai saut. Le moment et les circonstances sont au choix du MJ.
+
+### Les porteurs de pierre
+
+Ulrich ne se déplace pas pour chaque pierre. Il envoie un homme de sa bande, un **porteur de pierre**, qui absorbe la pierre à sa place puis revient vers lui ; Ulrich aspire alors le porteur, comme il a aspiré Olivier. Il reste ainsi rare, et garde son poids quand il paraît. Les premiers porteurs obéissent par peur ou par loyauté. Qu'un porteur garde un jour le pouvoir pour son propre compte, ou qu'Ulrich vienne en personne pour une pierre (Velencia, la plus difficile à atteindre, s'y prête), reste au choix du MJ.
+
+Sur chaque site restant, la scène dépend de qui arrive le premier : **les PJ seuls**, **la bande seule**, ou **les deux à la fois**.
+- **Mauvaise fin** : le porteur rejoint Ulrich, qui l'aspire et prend le saut de puissance. Ce que devient le site, et ce que les PJ y perdent, est propre à chacun.
+- **Bonne fin** : les PJ brisent la pierre eux-mêmes, ou arrêtent le porteur ; son pouvoir se disperse alors en éclats dans tous les présents, comme à Logne. C'est la récompense des PJ (§13).
 
 ### Fiches de jeu
 
-Compendium « Adversaires », dossier « Ulrich et sa bande » : sa bande, humains ordinaires du FP 1/8 au FP 3, et Ulrich lui-même, qui n'a pas de fiche avant sa transformation, en cinq étapes dans le temps calées sur le niveau des PJ, plus un gabarit à appliquer pour chaque pierre absorbée en plus, et un plus petit pour chaque fragment.
+Compendium « Adversaires », dossier « Ulrich et sa bande » : sa bande, humains ordinaires du FP 1/8 au FP 3, et Ulrich lui-même, qui n'a pas de fiche avant sa transformation, en cinq étapes dans le temps calées sur le niveau des PJ, plus un gabarit à appliquer pour chaque pierre absorbée en plus, et un plus petit pour chaque fragment. Un porteur de pierre se joue avec une fiche de la bande à laquelle on applique le gabarit de pierre.
 
 ---
 
@@ -334,14 +347,200 @@ Avant le Scellement vivaient deux grandes bêtes volantes, inséparables, liées
 
 ### Avant la rupture
 
-Il ne reste de Kisaeth qu'un **fragment d'esprit**, gardien du site. Il n'a pas de fiche et se joue en narration : le froid qui mord plus fort, le vent qui tourne, une voix, et les chiens qui refusent d'avancer dans le quart nord-est. Son froid a gardé une **faune d'un autre âge** : grands élans, tigres à dents de sabre, mammouths, rares et solitaires, cantonnés au quart nord-est où personne ne va. Les quelques crânes que des guides en ont rapportés sont attribués par les savants d'Altenburg à des espèces disparues ; aucun document joueur ne les mentionne (le doc 08 dit que les expéditions n'ont rien rapporté).
+Il ne reste de Kisaeth qu'un **fragment d'esprit**, gardien du site : le froid qui mord plus fort, le vent qui tourne, une voix, et les chiens qui refusent d'avancer dans le quart nord-est. Quand quelqu'un s'approche de la pierre, PJ ou bande d'Ulrich, **elle se réveille**, encore faible, mais elle ne peut pas sortir du périmètre du site tant que la pierre tient. Son froid a gardé une **faune d'un autre âge** : grands élans, tigres à dents de sabre, mammouths, rares et solitaires, cantonnés au quart nord-est où personne ne va. Les quelques crânes que des guides en ont rapportés sont attribués par les savants d'Altenburg à des espèces disparues ; aucun document joueur ne les mentionne (le doc 08 dit que les expéditions n'ont rien rapporté).
 
 ### Quand la pierre est brisée
 
-Qui la brise n'est pas tranché : Ulrich, les PJ, ou un autre. **Kisaeth renaît**, encore faible et la mémoire éparse, puis retrouve sa puissance au fil des pierres brisées. C'est une **alliée potentielle** des PJ. Avec elle apparaissent des loups arctiques et des méphites de glace, et surtout **un œuf de Varhun**.
+Qui la brise n'est pas tranché : Ulrich, les PJ, ou un autre. **Kisaeth est libérée** du site, encore faible et la mémoire éparse, puis retrouve sa puissance au fil des pierres brisées. C'est une **alliée potentielle** des PJ. Avec elle apparaissent des loups arctiques et des méphites de glace, et surtout **un œuf de Varhun**.
+
+### Si c'est un porteur de pierre (mauvaise fin)
+
+Varhun est *dans* la pierre : celui qui l'absorbe prend son essence. Si c'est un porteur de pierre d'Ulrich (§11), **aucun œuf n'apparaît**. Kisaeth renaît **en deuil** ; elle sent Varhun dans le porteur, puis dans Ulrich, et elle les traque. Elle se méfie des PJ, qui portent des éclats eux aussi. Quand le porteur rejoint Ulrich, celui-ci prend le saut de puissance, et le feu de Varhun avec lui.
+
+La mauvaise fin se rattrape : si les PJ **raisonnent Kisaeth** et **arrêtent le porteur** avant qu'il rejoigne Ulrich, le feu de Varhun se disperse, et l'œuf peut se former. Une fois Ulrich servi, la suite est au choix du MJ.
+
+En option, le **grand froid** : privée de Varhun, Kisaeth laisse déborder son chagrin. Le Désert gelé avance sur l'Eismark, le pays de Reinmar von Eisburg, et la faune figée descend vers les cols d'Eisengrund.
 
 ### L'œuf de Varhun : quête secondaire
 
 L'œuf ne vaut rien pour qui ignore ce qu'il est, et tout pour Kisaeth. Il faut le protéger, le garder au chaud et le mener là où il pourra éclore. Kisaeth peut devenir l'alliée de ceux qui le protègent. Ce qui en sort, et ce que devient Varhun, dépend de ce que les PJ en font.
 
-Les fiches de jeu (compendium « Adversaires », dossier « Site de pierre : désert gelé de Kis ») : la faune figée et le suintement, Kisaeth en trois états (renaissante, éveillée, pleine puissance) et Varhun en trois âges (oisillon, jeune, adulte). L'œuf est un objet du dossier « Secrets (MJ) ».
+Les fiches de jeu (compendium « Adversaires », dossier « Site de pierre : désert gelé de Kis ») : la faune figée et le suintement, Kisaeth en trois états (renaissante, déjà présente avant la rupture et confinée au site, puis éveillée et pleine puissance) et Varhun en trois âges (oisillon, jeune, adulte). L'œuf est un objet du dossier « Secrets (MJ) ».
+
+---
+
+## 13. Les éclats
+
+Les éclats de la pierre de Logne, logés dans la peau des PJ et d'Olivier, sont ce qui leur donne leurs pouvoirs dès la première session, quand le reste du monde n'en a pas encore. C'est pourquoi les PJ peuvent incarner n'importe quelle classe dans un monde où la magie n'est que rituels longs et coûteux. À mesure que les pierres tombent, chacun peut recouvrer des pouvoirs ; les porteurs d'éclats restent les plus puissants.
+
+- **La marque.** Tout porteur d'éclats en tire un léger avantage, et un **sens des éclats** : il perçoit la direction d'une pierre encore intacte ou d'un autre porteur, sans en connaître la distance ni la nature. La portée de ce sens grandit avec le nombre de pierres brisées dans le monde, par qui que ce soit. C'est ainsi que les PJ peuvent pister un porteur de pierre, et qu'Ulrich peut les sentir.
+- **La résonance.** Chaque pierre brisée, même par Ulrich, éveille un peu plus les éclats de tous les porteurs.
+- **La récompense.** Chaque pierre brisée par les PJ, ou le pouvoir d'un porteur de pierre dispersé, leur apporte au choix un don propre au site ou un gain de force brute. Ce que chaque site donne tient à ce que sa pierre contenait : le froid de Kisaeth à Kis, l'espace distordu au Zahir, la vie débordante à Tirwen, le sceau à Velencia, les lumières du marais à la Sümpfenmark.
+- **Ulrich.** Quand c'est lui qui prend une pierre, c'est lui qui fait le saut (§11). Les PJ n'en gardent que la résonance.
+
+Fiches de jeu : compendium « Dons », dossier « Éclats » (la marque, deux paliers de résonance, un don par site et un don de caractéristique à prendre une fois par pierre).
+
+---
+
+## 14. Tirwen, l'île qui garde jeune
+
+Il n'y a pas de gardien à Tirwen : la pierre fuit sur tout le vivant de l'île, faune géante et hardie, plantes qui empoisonnent et qui marchent. Pour y accéder hors des quelques semaines où le passage s'ouvre, il faut les pilotes du capitaine (§6).
+
+### La voie d'Ulrich
+
+Ulrich ne veut pas que le capitaine sache. Il passe par des **traîtres** de l'équipage, jaloux du capitaine ou achetés, souvent parmi les pilotes : ils croient qu'un « grand pouvoir » dort sur l'île, sans savoir ce que c'est, et ils guident en secret un homme de la bande, le porteur de pierre (§11), jusqu'au site.
+
+### Le capitaine peut sauter le pas
+
+S'il en apprend trop, par les PJ ou par la bande, le capitaine peut absorber la pierre lui-même. Il en gagne les dons, et son âge ne compte plus : il est immortel au sens où il ne vieillit plus, mais on peut toujours le tuer. Il devient alors une proie pour Ulrich.
+
+### Les fins
+
+- **Bonne fin** : les PJ brisent la pierre, ou arrêtent le porteur ; le pouvoir se disperse en éclats dans tous les présents (§13).
+- **Mauvaise fin** : le porteur quitte l'île avec les traîtres et rejoint Ulrich, qui prend la vie de l'île.
+- **Rattraper la mauvaise fin** : arrêter le porteur et les traîtres avant qu'ils quittent l'île ; les fidèles du capitaine peuvent aider à tenir le passage, s'ils sont convaincus.
+- **Quelle que soit l'issue**, dès que la pierre est brisée, la fuite cesse. Le capitaine reprend son âge jour après jour ; des dissensions naissent dans l'équipage, mais un noyau dur lui reste fidèle. L'île ne meurt pas : sa faune et ses plantes perdent seulement un peu de leur vitalité, et elle devient plus tranquille.
+
+---
+
+## 15. Le sage du Zahir, celui qui demeure
+
+### Ce qui s'est passé
+
+Au Scellement, quelque chose a mal tourné au Zahir. Les deux sages de la pierre se sont réveillés dans un seul corps : seuls physiquement, deux intérieurement, avec un pouvoir sans limite et la sensation d'aspirer la magie alentour. Ils ont voulu quitter le palais, sans jamais y parvenir. Depuis mille ans, ils ne dorment pas et ne mangent pas, et ils ont sombré dans la folie. Ils parlent à deux voix, qui ne veulent pas toujours la même chose.
+
+Le sage est un mort-vivant, une sorte de liche pharaon, et la pierre est son cœur : il meurt avec elle. C'est le plus ancien des **sâkin**, « ceux qui demeurent » (doc 06), et l'usage d'annoncer son nom devant les lieux vides, que les caravaniers de Bir Azraq pratiquent face au Zahir, est une vraie protection devenue folklore : il écoute qui se présente avant de frapper. Il appelle à lui des serviteurs morts-vivants, momies et squelettes, qui ne sont que ses invocations.
+
+### Atteindre le palais
+
+Le palais, au centre du désert, n'est pas visible : mirages et espace replié. Le vrai danger du Zahir est l'absence de repères. Les porteurs d'éclats en sentent vaguement la direction ; sans éclats, la traversée coûte beaucoup d'hommes et de vivres, ce qui pousse Ulrich à céder une part de son pouvoir à un sbire (§11).
+
+### Les fins
+
+- **Apaiser le sage** est possible, mais coûteux : il faut le neutraliser, puis le calmer (sorts de soins de l'esprit, paroles adressées à ses deux voix). Apaisé, il lâche la pierre et livre des bribes de vérité sur le Scellement avant de mourir avec elle.
+- **Bonne fin** : les PJ l'apaisent, ou le détruisent et brisent la pierre, ou arrêtent le porteur ; le pouvoir se disperse en éclats dans tous les présents (§13). Détruit, le sage ne dit rien.
+- **Mauvaise fin** : le porteur prend la pierre et rejoint Ulrich, qui l'aspire et prend la distorsion : il peut apparaître presque où il veut. Le sage meurt sans rien révéler.
+- **Rattraper la mauvaise fin** : arrêter le porteur avant qu'il rejoigne Ulrich ; il traverse un désert qui ment encore, alors que les PJ gardent leur direction.
+- En option, la distorsion libérée **déborde** sur les routes de Bir Azraq et de Ramlah, et le commerce d'Azhar vacille.
+
+---
+
+## 16. Estevan, celui qui veille sous Velencia
+
+### Ce qui s'est passé
+
+Les deux sages de la pierre de Velencia l'ont scellée dans une pièce souterraine aux murs d'avant le Scellement, si solides que personne ne sait plus les tailler. L'un est mort ce jour-là. L'autre, **Estevan**, est resté en vie **sciemment** : c'était voulu.
+
+Il a vécu en berger sur la colline, au-dessus de la pièce, et il a longtemps réfléchi avant de fonder la Foi : il a traversé tout le siècle des Années Muettes, du Scellement à l'an 0, la pierre toute proche le gardant en vie bien au-delà d'une vie d'homme. Il savait lire et écrire l'écriture d'avant ; il s'est fait passer pour illettré pour que ses disciples en inventent une autre, et la phrase du scribe, *« Nous écrivons parce que nous avons appris à écrire »*, le dit sans le dire. La Faute, « vouloir prendre ce qui doit être reçu », est la doctrine qui garde les pierres ; « le monde est sobre par volonté » est le Scellement présenté comme une grâce ; et le nombre du Collège des Douze vient de lui.
+
+Il savait aussi ouvrir la pièce. En l'an 17, il s'y est enfermé avec la pierre ; on l'a cru mort, ou « rappelé auprès de l'Unique », et ses disciples ont fait du mur fermé son tombeau. C'est ce que dit le doc 07, et ce que sœur Amadea a entrevu dans les plans de 288 et dans la description de l'appareil du mur.
+
+### Ce qu'il est devenu
+
+Il y est encore, dans un état proche du coma, à côté de la pierre. Chaque nouveau Hiérarque passe la nuit de son avènement seul devant le mur pour « s'harmoniser avec l'Unique » : il communie en réalité avec Estevan, et c'est ce qui garde à celui-ci une forme de conscience et lui a épargné la folie du sage du Zahir (§15). Estevan envoie au Hiérarque des visions pour guider l'Église selon l'enseignement qu'il voulait donner ; au fil des siècles, elles sont devenues de plus en plus cryptiques. Les Hiérarques ne savent pas qu'il vit.
+
+### Les prières bridées
+
+Quand les prêtres et les fidèles prient, ils tirent sans le savoir sur le peu de magie qui fuit de la pierre. Elle passe par Estevan, qui bride la puissance : d'où des miracles minuscules, gratuits et rares. À mesure que les pierres tombent, la parole des vrais dieux et démons revient. L'un d'eux peut se faire passer pour l'Unique, et Estevan, trop faible, n'y peut rien.
+
+### Près du mur
+
+Les porteurs d'éclats reçoivent près du mur des messages psychiques et peuvent lui répondre par ce biais, comme dans un rêve, toujours de manière énigmatique. On ne le convainc pas : il a vu ce qu'a amené la magie avant le Scellement, il a entendu des prières folles pendant des siècles, et il ne croit plus à une fin heureuse. Contre quiconque veut libérer la magie, PJ comme bande d'Ulrich, il envoie des visions du chaos d'avant, ou des visions d'horreur plus ou moins mensongères.
+
+Le lieu est aussi le sanctuaire suprême de l'Église, gardé en conséquence : gardes d'apparat, grilles, pièges. Le Saint-siège interdit toute troupe étrangère sur son territoire ; la bande n'y entre qu'en petit nombre.
+
+### Les fins
+
+- **Le sceau tient** : les PJ défendent la crypte et repartent sans briser la pierre. Estevan continue de veiller, et les prières qui passent par lui restent bridées (celles qui trouvent d'autres oreilles par les pierres déjà brisées lui échappent, §18). Pas d'éclats ; Ulrich sait désormais où est la pierre.
+- **Bonne fin** : les PJ brisent la pierre contre la volonté d'Estevan. Il tombe en poussière à l'instant et disparaît, sans un mot. Le pouvoir se disperse en éclats dans tous les présents (§13). Les prières ne sont plus bridées : les grâces grandissent avec le retour de la magie.
+- **Mauvaise fin** : le porteur, ou Ulrich en personne, prend la pierre. Estevan tombe en poussière sans rien transmettre. Ulrich prend le sceau : il peut contrer la magie et bannir. Il ne devient pas le passage des prières, qui ne sont plus bridées par personne.
+- **Rattraper la mauvaise fin** : arrêter le porteur avant qu'il quitte le Saint-siège. Si Ulrich est venu lui-même, il aspire la pierre sur place, et il n'y a rien à rattraper.
+- En option, **le sacrilège** : quel qu'en soit l'auteur, l'Église répond, par l'interdit, par les Ordres de Ferveur ou par la Flamme de Cortelba, au choix du MJ.
+
+---
+
+## 17. Les phases du retour
+
+Le retour de la magie, du divin et du démoniaque se compte en **six phases**. Les pierres brisées en fixent le **plafond** : chaque pierre au-delà de la deuxième ouvre une phase de plus, quel que soit celui qui l'a brisée. Le **temps** fait monter jusqu'à ce plafond : une phase ne commence qu'après un délai depuis la précédente, et ce délai s'allonge, car les grands êtres ne reviennent pas du jour au lendemain. Le retour part des sites brisés (§1) et gagne ensuite le reste du monde. Ce n'est pas un automatisme : le MJ décide quand une phase commence.
+
+| Phase | Pierres brisées | Délai indicatif | Ce qui revient |
+|---|---|---|---|
+| 0 — Monde scellé | aucune | — | Humains, bêtes ; le surnaturel ne survit qu'au large et sur les sites. |
+| 1 — Premières fissures | 1 ou 2 | immédiat | Petits esprits discrets, feux follets, méphites, bêtes éveillées, premiers morts mineurs ; premiers dons chez quelques humains. |
+| 2 — L'éveil | 3 | quelques semaines | Fées hostiles, guenaudes, banshie, fantômes, petits esprits des eaux ; premiers prêtres et mages ; les premiers cadavres des profondeurs s'échouent. |
+| 3 — Retour de la magie | 4 | quelques mois | Élémentaires, arbres éveillés, premiers peuples magiques, cultes et démons mineurs, petits dieux anciens ; filons de fer et rochers qui s'éveillent ; les êtres des profondeurs remontent vers les côtes. |
+| 4 — Âge des prodiges | 5 | une saison à un an | Démons, golems, sylvaniens, grands esprits ; chefs des peuples revenus (hobgobelins, gobelours, chefs de guerre orcs), trolls réveillés. |
+| 5 — L'ancien monde | 6 | plusieurs années | Grands démons, vrais dieux. |
+
+Tant que le sceau de Velencia tient (§16), cinq pierres au plus peuvent tomber : le monde plafonne alors en phase 4.
+
+Logne puis la Sümpfenmark tombent tôt : la campagne reste en phase 1 pendant les premiers niveaux. Ce qui évolue avec le monde, comme Kisaeth et Varhun (§12), suit ces phases.
+
+### Le folklore qui devient réel
+
+Le folklore des documents joueurs ne devient pas réel en bloc. Ce qui prend corps, et à partir de quand :
+
+- **Fleuraine** : le serment sur le fer ne s'imprègne de magie qu'en phase 5 ; Sainte Colombe, les « attendus » et le denier de l'Aube restent du folklore.
+- **Altenmark** : les Hausgeister reviennent dès les premières phases, mais ne se montrent presque jamais. L'Eisenmann reste du folklore, mais quand des golems de fer apparaîtront, les gens les appelleront ainsi. Ces golems sont des agrégats nés dans les profondeurs et pris dans la pierre : jusqu'à la phase 2, ce ne sont que des filons, qu'on exploite sans rien savoir ; la magie les anime ensuite (phases 3 à 5). Seuls les filons de l'Eismark sont assez grands pour le fer ; dans les autres montagnes s'éveillent des golems de pierre, plus faibles. Le xorn, qui ne perçoit que les êtres magiques de métal, les chasse et ignore les êtres de chair. Le Waldvater prend la forme d'arbres éveillés (phase 3), puis de sylvaniens (phase 4).
+- **Lucentia** : la Fortune est un ancien dieu de la chance, peu puissant. Le Silver Lake abrite un esprit des eaux, peu puissant lui aussi. Le Signore delle Strade et l'heure des vêpres restent du folklore.
+- **Ravenmoor** : l'Écho des collines devient une banshie, et la croyance devient dangereuse. La forêt des murmures se peuple de feux follets et de fées hostiles, puis d'une guenaude. Les pierres de serment suivent le serment sur le fer de Fleuraine : elles ne s'imprègnent de magie qu'en phase 5. Les corbeaux de Ravenhold et l'Invité silencieux restent du folklore ; les corbeaux sont intelligents par nature, magie ou pas.
+- **Valdera** : le culte d'Inés devient un point de lore majeur : un démon, **Ceniza**, en prend peu à peu le contrôle et s'en sert de plus en plus (des rêves de feu en phase 2, une voix et des possessions en phase 3, incarnée en phase 4, pleine puissance en phase 5), et peut se faire passer pour Inés revenue ; d'autres cultes peuvent s'installer peu à peu. Le mauvais œil devient une guenaude. Le pas de l'autel et les saints de village restent du folklore.
+- **Azhar** : les sâkin ne sont que le sage du Zahir (§15) ; ailleurs, ce n'est que du folklore. Un esprit de l'eau puissant est lié aux Sceaux d'Eau, sans que personne le sache : les nobles qui entretiennent mal leurs Sceaux voient les ennuis arriver. L'hôte de trois jours, les étoiles et les jours sans poids restent du folklore.
+- **Partout** : les ruines « sans mortier » ne sont que des pierres.
+
+Fiches de jeu : compendium « Adversaires », dossiers des phases, par nation (Hausgeist, arbre du Waldvater, Waldvater, esprit du Silver Lake, feu follet et guenaude des murmures, Écho des collines, guenaude du mauvais œil, esprit des Sceaux et grand esprit des Sceaux). La Fortune, dieu, se joue en narration.
+
+### Les peuples qui reviennent
+
+L'ancien monde avait d'autres peuples (§1). Ils reviennent eux aussi, progressivement, jamais tous à la fois, et pas tous hostiles. Beaucoup reviennent ensauvagés et retrouvent peu à peu leur esprit et leur vie sociale. Les personnages restent humains : ces peuples sont des PNJ.
+
+- **Gobelins** (phase 2) : un petit peuple dispersé au Scellement, comme Kisaeth, qui se reforme dans les forêts et les ravins. D'abord des chapardeurs sauvages et sans langue, puis des bandes qui parlent (phase 3), puis, en phase 4, des chefs : certains gobelins grandissent, les uns deviennent hobgobelins, disciplinés, qui commandent les bandes, les autres gobelours, massifs et silencieux, qui frappent et guettent. Un seul peuple, une seule langue. Hostiles, mais on peut traiter avec eux.
+- **Kobolds** (phase 2) : remontés des mines profondes, là où la portée des pierres ne descendait pas. Craintifs, ils ne se battent que s'ils sont acculés.
+- **Orcs** (phase 3) : ils naissent de la terre. Là où la magie suinte dans les cavernes, ils surgissent du sol déjà adultes, sauvages et nombreux. Bandes de guerre en phase 4, menées par le premier sorti de chaque poussée, plus grand que les autres ; plus tard, une société dure, avec qui la négociation devient possible.
+- **Hommes-lézards** (phase 3) : ils se reforment dans les marais, à commencer par la Sümpfenmark. Territoriaux, d'abord neutres ; on peut leur parler.
+- **Gnolls** (phase 3, avec les premiers démons) : des hyènes touchées par un démon, surtout en Azhar. Toujours hostiles : ils servent ce qui les a faits.
+- **Elfes sauvages** (phase 3) : ils renaissent dans les forêts profondes, sans mémoire, et leurs souvenirs de l'ancien monde reviennent avec les phases. Méfiants, pas hostiles : des interlocuteurs, et peut-être un jour une source de vérité sur l'avant.
+- **Trolls** (phase 4) : pétrifiés au Scellement dans les montagnes ; certains rochers des Greyspine et du Graufels se réveillent. Passifs : ils errent seuls et n'attaquent que si on les dérange, les blesse ou les accule. Sans langue et sans vie sociale, même plus tard.
+- **D'autres** viendront plus tard, à définir. Les dragons restent hors de la campagne.
+
+Leurs langues (gobelin, kobold, orc, saurien, elfique ancien) naissent ou reviennent avec eux ; aucun humain ne peut les apprendre.
+
+### Les êtres des profondeurs
+
+Les êtres aquatiques de l'ancien monde (§1, « Le Kraken ») vivent au fond depuis toujours. En phases 0 et 1, personne ne les voit. En phase 2, un ou deux cadavres s'échouent. À partir de la phase 3, ils remontent vers les côtes, mais restent très craintifs et fuient souvent. Ils ne sortent pas de l'eau : ils y respirent mal.
+
+- **Hommes-poissons** : neutres tant qu'on ne les chasse pas.
+- **Sahuagins, merrows, guenaudes marines** : hostiles, mais ils s'en prennent aux isolés et fuient devant le nombre.
+- **Les anciens** : des présences psychiques qui ne se montrent jamais. Ils parlent dans la tête des pêcheurs, parfois pour les aider, parfois pour les perdre, et n'atteignent les côtes que par l'esprit.
+
+---
+
+## 18. Les humains face au retour
+
+Les humains du continent réagissent à ce qui revient, mais jamais d'un coup : le monde ne bascule pas plus vite que les PJ ne peuvent agir. Ce sont des principes, pas des événements ; le MJ décide quand une affaire locale devient régionale.
+
+- **Local d'abord.** Chaque incident commence isolé, expliqué avec ce qu'on connaît (des loups, des brigands, une fièvre, un fou). La première réaction est l'incrédulité polie (§3).
+- **Chacun avec ses outils**, à son rythme ; personne n'a d'armée prête contre des êtres qu'il ne croyait pas réels.
+- **Des accroches, pas des catastrophes** : chaque nouveauté arrive d'abord à l'échelle des PJ (une vallée, un village, une route).
+- **Le rythme** : rumeurs et primes en phases 1-2 ; milices, lisières vidées, réfugiés et escortes en phase 3 ; la politique nationale en phase 4 ; tout le continent en phase 5, qui a eu des années pour s'adapter.
+- **Les freins** : aucune ville ne tombe et aucun royaume n'est menacé avant la phase 4.
+
+### Par nation
+
+- **Fleuraine** : L'Aube Blanche enquête, le Parlement des Bannières délibère, et rien ne bouge tant que la marche orientale n'a pas juré : les seigneurs de Bellerive se défendent seuls, comme toujours. Si les PJ règlent l'affaire de Bellerive, le royaume retrouve son unité et peut agir d'une seule voix. (L'argent qu'Ulrich prête à Bellerive pour que le délai dure en fait aussi une affaire d'Ulrich.)
+- **Altenmark** : Les Passwachten ferment un col ou doublent l'appel, chaque marche se débrouille, et la Diète discute longtemps avant de lever qui que ce soit. La Sümpfenmark, habituée aux interdits, s'adapte la première.
+- **Lucentia** : Les Compagnies de la Route font payer l'escorte, les assurances renchérissent, et les guildes cherchent à tirer profit de tout ce qui revient, magie comprise.
+- **Ravenmoor** : Les Veilleurs escortent, ferment les routes forestières et ouvrent un registre. Le royaume note, juge et budgète : il réagit tard, mais en ordre.
+- **Valdera** : L'Ordre de la Flamme y voit une croisade et se met en marche vite, parfois trop. Le moindre gnoll près de la Passe devient un argument contre la Trêve.
+- **Azhar** : On double les gardes des caravanes, la Maison des Cent Portes enquête et tient registre, et l'on cherche d'abord à savoir avant de frapper.
+- **L'Église** : Elle y voit la Faute : vouloir prendre ce qui doit être reçu. Ceux qui ont des pouvoirs, PJ compris, deviennent suspects, et les prêtres dont les grâces grandissent ne savent pas comment l'annoncer.
+
+### Ceux qui recouvrent des pouvoirs
+
+- **Les ordres** suivent une carrière, un rang par phase de 2 à 5. L'Aube Blanche devient un ordre de paladins du serment : ils sentent le parjure et citent à comparaître. L'Ordre de la Flamme devient un ordre de paladins du feu. Les Passwachten et les Veilleurs deviennent des rôdeurs, des cols pour les uns, des forêts et du Registre pour les autres. Les guerriers d'Azhar font de la Mesure une discipline du corps. Les Compagnies de la Route ne reçoivent rien : elles achètent leur magie aux guildes. Les pirates n'ont aucun pouvoir propre, mais le retour de la magie les change comme les autres, et la mer d'abord ; le Noyé reste à part.
+- **Les prières contournent Estevan** (§16). Tant que la pierre de Velencia tient, il bride ce qui passe par lui, et les prêtres de l'Unique n'obtiennent que des miracles minuscules. Mais chaque autre pierre brisée ouvre un chemin qu'il ne contrôle pas, et les prières trouvent d'autres oreilles, dieux ou démons. Des cultes nouveaux peuvent naître dans n'importe quel pays ; les fidèles de l'Unique sont exaucés sans savoir par qui ; Azhar n'a pas de prêtres, mais ses croyances peuvent être exaucées elles aussi. Un culte commence petit, avant que ce qu'il prie réponde vraiment. Les dieux anciens qui reviennent ont chacun leur domaine (lumière, tempête, nature, ruse) ; la Fortune de Lucentia, dieu de la chance peu puissant, relève de la ruse. Un culte démoniaque peut aller jusqu'à la possession de son grand prêtre.
+- **Les ritualistes** deviennent de vrais mages, chaque nation avec sa spécialité. En Azhar, ce sont les astrologues de la Maison des Cent Portes qui tirent leur pouvoir des étoiles, surtout de nuit à ciel ouvert ; les croyances populaires sur les étoiles restent un leurre. À Lucentia, la guilde vend des charmes. En Altenmark, les géomanciens sentent les filons et font bouger la pierre. En Fleuraine, les mages de domaine gardent les terres de leur seigneur. À Ravenmoor, les illusionnistes inscrits au Registre restent surveillés. Ceux de Valdera continuent de fuir le royaume, à toutes les phases ; ceux qui restent se cachent derrière la Foi, sciemment ou non.
+
+### Tensions à exploiter
+
+Les gnolls d'Azhar donnent à Valdera un prétexte pour rompre la Trêve de la Passe ; les guildes lucentiennes voudraient acheter la magie, et ceux qui en ont ; l'Église se méfie des porteurs d'éclats.

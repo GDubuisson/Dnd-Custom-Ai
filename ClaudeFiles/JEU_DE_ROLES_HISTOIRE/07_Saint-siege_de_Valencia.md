@@ -142,4 +142,4 @@ Les ritualistes ont leurs superstitions de métier, comme les marins et les mine
 
 **Valdera.** La canonisation d'Inés est le dossier brûlant. Torralba la réclame, les Ordres de Ferveur s'impatientent, et Anselmo IX temporise. Un refus explicite provoquerait une crise ; l'accorder reviendrait à reconnaître comme sainte une souveraine qui a passé son règne à mener une guerre que Velencia n'a jamais bénie. Le Saint-siège n'a pas de bonne solution et joue la montre.
 
-**La succession.** Le Hiérarque a soixante-treize ans et il est malade. Le Collège des Douze ne compte que onze membres : un siège est vacant depuis février, et le Hiérarque ne se presse pas de le pourvoir. À Torralba, on dit qu'il attend que l'affaire d'Inés soit close pour ne pas offrir à Valdera un électeur de plus. À Velencia, on ne dit rien.
+**La succession.** Le Hiérarque a soixante-treize ans et il est malade. Le Collège des Douze ne compte que onze membres : un siège est vacant depuis Agnelée, et le Hiérarque ne se presse pas de le pourvoir. À Torralba, on dit qu'il attend que l'affaire d'Inés soit close pour ne pas offrir à Valdera un électeur de plus. À Velencia, on ne dit rien.
