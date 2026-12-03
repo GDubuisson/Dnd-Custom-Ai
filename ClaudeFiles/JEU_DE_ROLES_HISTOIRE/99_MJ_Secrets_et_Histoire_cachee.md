@@ -30,7 +30,7 @@ Les documents joueurs présentent cette histoire comme parfaitement ordinaire (d
 - Plus on est près d'une pierre, plus les rituels réussissent. C'est l'explication de la « superstition de métier » des ritualistes, des registres réservés de la Maison des Cent Portes, et des champs que les guildes lucentiennes achètent à prix d'or.
 - Les grâces cléricales sont réelles mais infimes. Elles ne viennent pas de l'Unique, qui n'existe pas au sens où la Foi l'entend : les prières tirent sur le peu de magie qui fuit de la pierre de Velencia, et cette magie passe par Estevan, qui bride la puissance (§16).
 - Un site de pierre présente des anomalies locales : faune absente ou aberrante, désorientation, perte de repères, sons, comportement animal anormal.
-- **Chaque pierre brisée** libère un peu de ce qu'elle contenait : un peu de magie, un peu de divin, un peu de démoniaque. Le retour se répand depuis le site brisé, et s'ajoute à chaque nouvelle rupture.
+- **Chaque pierre brisée** libère un peu de ce qu'elle contenait : un peu de magie, un peu de divin, un peu de démoniaque. Ce retour touche le monde entier à la fois, pas d'abord les abords du site, et s'ajoute à chaque nouvelle rupture (§17).
 - **À mesure que la magie revient, tout le monde recouvre peu à peu des pouvoirs** : en jeu, les PNJ gagnent des classes et des capacités. Les **porteurs d'éclats**, ceux qui ont des éclats d'une pierre sous la peau, restent les plus puissants (§13).
 
 ### Le Kraken
@@ -232,7 +232,7 @@ Quoi qu'il en soit : **Serafina Aldobrandi vient d'une maison d'assurance mariti
 
 - **887 est l'année en cours.** Toutes les dates des documents joueurs sont vérifiées entre elles.
 - **Avant la première rupture** (état des documents joueurs) : la magie ne se lance pas en combat, jamais ; un rituel prend des jours et coûte cher. Aucune divinité n'intervient ; les grâces cléricales sont infimes et non reproductibles.
-- **Après chaque rupture**, ces deux règles s'assouplissent un peu, en partant du site brisé (§1, §2). À terme, tout le monde peut recouvrer des pouvoirs ; les porteurs d'éclats restent devant (§13).
+- **Après chaque rupture**, ces deux règles s'assouplissent un peu, partout à la fois (§1, §17). À terme, tout le monde peut recouvrer des pouvoirs ; les porteurs d'éclats restent devant (§13).
 - Aucune arme à poudre.
 - **Le Saint-siège a une côte** (au sud et à l'est) et comprend Almendra. Cortelba est valdérienne, à un jour et demi de Velencia.
 - **Wickhollow est un cul-de-sac** : le fort tient la crête des Greyspine jusqu'à la Passe. La seule route entre Ravenmoor et Azhar passe par Ashbourne et Hisn al-Hajar.
@@ -441,7 +441,7 @@ Il y est encore, dans un état proche du coma, à côté de la pierre. Chaque no
 
 ### Les prières bridées
 
-Quand les prêtres et les fidèles prient, ils tirent sans le savoir sur le peu de magie qui fuit de la pierre. Elle passe par Estevan, qui bride la puissance : d'où des miracles minuscules, gratuits et rares. À mesure que les pierres tombent, la parole des vrais dieux et démons revient. L'un d'eux peut se faire passer pour l'Unique, et Estevan, trop faible, n'y peut rien.
+Quand les prêtres et les fidèles prient, ils tirent sans le savoir sur le peu de magie qui fuit de la pierre. Elle passe par Estevan, qui bride la puissance : d'où des miracles minuscules, gratuits et rares. Sa bride faiblit peu à peu, selon le **nombre** de pierres qui ne sont plus actives (brisées ou absorbées), et non selon leur portée : une pierre tombée au bout du monde l'affaiblit autant qu'une pierre voisine, et partout à la fois. À mesure que les pierres tombent, la parole des vrais dieux et démons revient. L'un d'eux peut se faire passer pour l'Unique, et Estevan, trop faible, n'y peut rien.
 
 ### Près du mur
 
@@ -451,7 +451,7 @@ Le lieu est aussi le sanctuaire suprême de l'Église, gardé en conséquence : 
 
 ### Les fins
 
-- **Le sceau tient** : les PJ défendent la crypte et repartent sans briser la pierre. Estevan continue de veiller, et les prières qui passent par lui restent bridées (celles qui trouvent d'autres oreilles par les pierres déjà brisées lui échappent, §18). Pas d'éclats ; Ulrich sait désormais où est la pierre.
+- **Le sceau tient** : les PJ défendent la crypte et repartent sans briser la pierre. Estevan continue de veiller, et les prières qui passent par lui restent bridées (de moins en moins : sa bride a déjà faibli avec chaque pierre tombée ailleurs, et ce qui lui échappe trouve d'autres oreilles, §18). Pas d'éclats ; Ulrich sait désormais où est la pierre.
 - **Bonne fin** : les PJ brisent la pierre contre la volonté d'Estevan. Il tombe en poussière à l'instant et disparaît, sans un mot. Le pouvoir se disperse en éclats dans tous les présents (§13). Les prières ne sont plus bridées : les grâces grandissent avec le retour de la magie.
 - **Mauvaise fin** : le porteur, ou Ulrich en personne, prend la pierre. Estevan tombe en poussière sans rien transmettre. Ulrich prend le sceau : il peut contrer la magie et bannir. Il ne devient pas le passage des prières, qui ne sont plus bridées par personne.
 - **Rattraper la mauvaise fin** : arrêter le porteur avant qu'il quitte le Saint-siège. Si Ulrich est venu lui-même, il aspire la pierre sur place, et il n'y a rien à rattraper.
@@ -461,7 +461,7 @@ Le lieu est aussi le sanctuaire suprême de l'Église, gardé en conséquence : 
 
 ## 17. Les phases du retour
 
-Le retour de la magie, du divin et du démoniaque se compte en **six phases**. Les pierres brisées en fixent le **plafond** : chaque pierre au-delà de la deuxième ouvre une phase de plus, quel que soit celui qui l'a brisée. Le **temps** fait monter jusqu'à ce plafond : une phase ne commence qu'après un délai depuis la précédente, et ce délai s'allonge, car les grands êtres ne reviennent pas du jour au lendemain. Le retour part des sites brisés (§1) et gagne ensuite le reste du monde. Ce n'est pas un automatisme : le MJ décide quand une phase commence.
+Le retour de la magie, du divin et du démoniaque se compte en **six phases**. Les pierres brisées en fixent le **plafond** : chaque pierre au-delà de la deuxième ouvre une phase de plus, quel que soit celui qui l'a brisée. Le **temps** fait monter jusqu'à ce plafond : une phase ne commence qu'après un délai depuis la précédente, et ce délai s'allonge, car les grands êtres ne reviennent pas du jour au lendemain. Le retour ne suit pas la carte des pierres : chaque phase touche le monde entier à la fois, et non d'abord les environs des sites inactifs. Ce n'est pas un automatisme : le MJ décide quand une phase commence.
 
 | Phase | Pierres brisées | Délai indicatif | Ce qui revient |
 |---|---|---|---|
@@ -497,7 +497,7 @@ L'ancien monde avait d'autres peuples (§1). Ils reviennent eux aussi, progressi
 - **Gobelins** (phase 2) : un petit peuple dispersé au Scellement, comme Kisaeth, qui se reforme dans les forêts et les ravins. D'abord des chapardeurs sauvages et sans langue, puis des bandes qui parlent (phase 3), puis, en phase 4, des chefs : certains gobelins grandissent, les uns deviennent hobgobelins, disciplinés, qui commandent les bandes, les autres gobelours, massifs et silencieux, qui frappent et guettent. Un seul peuple, une seule langue. Hostiles, mais on peut traiter avec eux.
 - **Kobolds** (phase 2) : remontés des mines profondes, là où la portée des pierres ne descendait pas. Craintifs, ils ne se battent que s'ils sont acculés.
 - **Orcs** (phase 3) : ils naissent de la terre. Là où la magie suinte dans les cavernes, ils surgissent du sol déjà adultes, sauvages et nombreux. Bandes de guerre en phase 4, menées par le premier sorti de chaque poussée, plus grand que les autres ; plus tard, une société dure, avec qui la négociation devient possible.
-- **Hommes-lézards** (phase 3) : ils se reforment dans les marais, à commencer par la Sümpfenmark. Territoriaux, d'abord neutres ; on peut leur parler.
+- **Hommes-lézards** (phase 3) : ils se reforment dans les marais, la Sümpfenmark comme les autres. Territoriaux, d'abord neutres ; on peut leur parler.
 - **Gnolls** (phase 3, avec les premiers démons) : des hyènes touchées par un démon, surtout en Azhar. Toujours hostiles : ils servent ce qui les a faits.
 - **Elfes sauvages** (phase 3) : ils renaissent dans les forêts profondes, sans mémoire, et leurs souvenirs de l'ancien monde reviennent avec les phases. Méfiants, pas hostiles : des interlocuteurs, et peut-être un jour une source de vérité sur l'avant.
 - **Trolls** (phase 4) : pétrifiés au Scellement dans les montagnes ; certains rochers des Greyspine et du Graufels se réveillent. Passifs : ils errent seuls et n'attaquent que si on les dérange, les blesse ou les accule. Sans langue et sans vie sociale, même plus tard.
@@ -538,7 +538,7 @@ Les humains du continent réagissent à ce qui revient, mais jamais d'un coup : 
 ### Ceux qui recouvrent des pouvoirs
 
 - **Les ordres** suivent une carrière, un rang par phase de 2 à 5. L'Aube Blanche devient un ordre de paladins du serment : ils sentent le parjure et citent à comparaître. L'Ordre de la Flamme devient un ordre de paladins du feu. Les Passwachten et les Veilleurs deviennent des rôdeurs, des cols pour les uns, des forêts et du Registre pour les autres. Les guerriers d'Azhar font de la Mesure une discipline du corps. Les Compagnies de la Route ne reçoivent rien : elles achètent leur magie aux guildes. Les pirates n'ont aucun pouvoir propre, mais le retour de la magie les change comme les autres, et la mer d'abord ; le Noyé reste à part.
-- **Les prières contournent Estevan** (§16). Tant que la pierre de Velencia tient, il bride ce qui passe par lui, et les prêtres de l'Unique n'obtiennent que des miracles minuscules. Mais chaque autre pierre brisée ouvre un chemin qu'il ne contrôle pas, et les prières trouvent d'autres oreilles, dieux ou démons. Des cultes nouveaux peuvent naître dans n'importe quel pays ; les fidèles de l'Unique sont exaucés sans savoir par qui ; Azhar n'a pas de prêtres, mais ses croyances peuvent être exaucées elles aussi. Un culte commence petit, avant que ce qu'il prie réponde vraiment. Les dieux anciens qui reviennent ont chacun leur domaine (lumière, tempête, nature, ruse) ; la Fortune de Lucentia, dieu de la chance peu puissant, relève de la ruse. Un culte démoniaque peut aller jusqu'à la possession de son grand prêtre.
+- **Les prières contournent Estevan** (§16). Tant que la pierre de Velencia tient, il bride ce qui passe par lui, et les prêtres de l'Unique n'obtiennent que des miracles minuscules. Mais sa bride faiblit à chaque pierre qui n'est plus active, quelle que soit sa portée : c'est leur nombre qui compte. Ce qui lui échappe trouve d'autres oreilles, dieux ou démons, partout à la fois. Des cultes nouveaux peuvent naître dans n'importe quel pays ; les fidèles de l'Unique sont exaucés sans savoir par qui ; Azhar n'a pas de prêtres, mais ses croyances peuvent être exaucées elles aussi. Un culte commence petit, avant que ce qu'il prie réponde vraiment. Les dieux anciens qui reviennent ont chacun leur domaine (lumière, tempête, nature, ruse) ; la Fortune de Lucentia, dieu de la chance peu puissant, relève de la ruse. Un culte démoniaque peut aller jusqu'à la possession de son grand prêtre.
 - **Les ritualistes** deviennent de vrais mages, chaque nation avec sa spécialité. En Azhar, ce sont les astrologues de la Maison des Cent Portes qui tirent leur pouvoir des étoiles, surtout de nuit à ciel ouvert ; les croyances populaires sur les étoiles restent un leurre. À Lucentia, la guilde vend des charmes. En Altenmark, les géomanciens sentent les filons et font bouger la pierre. En Fleuraine, les mages de domaine gardent les terres de leur seigneur. À Ravenmoor, les illusionnistes inscrits au Registre restent surveillés. Ceux de Valdera continuent de fuir le royaume, à toutes les phases ; ceux qui restent se cachent derrière la Foi, sciemment ou non.
 
 ### Tensions à exploiter
