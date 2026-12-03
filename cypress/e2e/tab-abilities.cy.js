@@ -5,8 +5,6 @@ const createdActorIds = [];
 const createdCombatIds = [];
 const createdSceneItemIds = [];
 
-const MAIN_HAND = 0;
-
 function sheetRoot() {
   return cy.get(".application.character");
 }

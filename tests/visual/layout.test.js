@@ -150,7 +150,7 @@ describe("Fiche d'objet Arme — défilement interne quand le contenu dépasse",
     const { scrollHeight, clientHeight, overflowY } = await panel.evaluate((element) => ({
       scrollHeight: element.scrollHeight,
       clientHeight: element.clientHeight,
-      overflowY: getComputedStyle(element).overflowY
+      overflowY: element.ownerDocument.defaultView.getComputedStyle(element).overflowY
     }));
 
     assert.ok(scrollHeight > clientHeight, `contenu (${scrollHeight}px) ne dépasse pas le panneau (${clientHeight}px) — le test ne force pas assez de contenu`);

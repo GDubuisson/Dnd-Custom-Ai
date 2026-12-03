@@ -103,7 +103,6 @@ describe("Fiche PNJ, session MJ", () => {
 
   it("octroie l'XP rapporté aux personnages cochés dans la boîte de dialogue (T-NPC-005)", () => {
     let playerActorId;
-    let xpBefore;
 
     cy.window()
       .then((win) => win.Actor.create(win.JSON.parse(win.JSON.stringify({ name: "PERM XP Recipient", type: "character" }))))
@@ -111,7 +110,6 @@ describe("Fiche PNJ, session MJ", () => {
         playerActorId = actor.id;
         createdActorIds.push(actor.id);
         return cy.window().then((win) => {
-          xpBefore = actor.system.xp;
           return actor.update(win.JSON.parse(win.JSON.stringify({ "system.xp": 0 })), { dndCustomWizard: true });
         });
       });

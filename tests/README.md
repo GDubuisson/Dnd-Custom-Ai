@@ -26,7 +26,8 @@ tests : rien dans ce projet ne référence `fvtt-types` (pas de `tsconfig.json`,
 ## Lancer les tests
 
 ```
-npm test          # logique métier + cohérence des données + i18n + structure des templates (rapide, ~0.1s)
+npm test          # logique métier + cohérence des données + i18n + structure des templates (rapide, ~3s)
+npm run lint      # ESLint sur tout le dépôt (rapide, ~3s) ; lancé aussi avant chaque commit et en CI
 npm run test:visual   # rendu réel dans Chromium headless (layout/chevauchement) — plus lent (~1-2s)
 npm run test:all      # les deux
 ```
@@ -304,8 +305,8 @@ avec `docker:start`.
   (`quench-tests.js`, batches `dndCustomAi.actorCreation`, `dndCustomAi.wizard` et
   `dndCustomAi.combatReaction`) qui tournent
   dans le vrai pipeline Document/DataModel.
-- `.github/workflows/test.yml` — CI GitHub Actions : `npm test` (unitaire/data/dom) uniquement,
-  volontairement. Un job Docker + Cypress contre un vrai client Foundry y a été tenté puis
+- `.github/workflows/test.yml` — CI GitHub Actions : `npm run lint` + `npm test` (unitaire/data/dom)
+  uniquement, volontairement. Un job Docker + Cypress contre un vrai client Foundry y a été tenté puis
   retiré (2026-08-19) : `./data` repart vide à chaque run CI (pas de volume persistant entre
   jobs), donc Foundry doit être retéléchargé et réinstallé en entier à chaque exécution (le
   job échouait déjà par timeout sur ce seul point), et même en résolvant ça, aucun monde/

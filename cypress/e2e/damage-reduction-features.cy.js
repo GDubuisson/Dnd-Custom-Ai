@@ -6,7 +6,6 @@ const createdSceneItemIds = [];
 let reactorId;
 let targetId;
 let targetTokenId;
-let featureId;
 
 function sheetRoot() {
   return cy.get(".application.character");
@@ -77,10 +76,7 @@ describe("Réduction de dégâts reçus — jet puis application à la cible cib
             })
           )
         ])
-      )
-      .then((items) => {
-        featureId = items[0].id;
-      });
+      );
 
     cy.window().then((win) => {
       const target = win.game.actors.get(targetId);

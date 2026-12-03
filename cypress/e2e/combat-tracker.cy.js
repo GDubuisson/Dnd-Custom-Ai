@@ -3,10 +3,6 @@
 const createdActorIds = [];
 const createdCombatIds = [];
 
-function sheetRoot() {
-  return cy.get(".application.character");
-}
-
 function openSheet(actorId) {
   cy.window().then((win) => win.game.actors.get(actorId).sheet.render(true));
   return cy.get("input.actor-name", { timeout: 15000 }).should("be.visible");

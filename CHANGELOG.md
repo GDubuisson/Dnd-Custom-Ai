@@ -5,6 +5,23 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.39.4] - 2026-12-03
+
+**Outillage : analyse statique du code avec ESLint (développement uniquement).**
+- `eslint.config.js` + `npm run lint` (environ 3 s sur tout le dépôt) : signale un import oublié,
+  un nom inconnu ou mal orthographié, une variable inutilisée. Lancé avant chaque commit (husky)
+  et en CI, avant `npm test`.
+- Les globaux Foundry admis forment une liste explicite de 18 noms (`game`, `ui`, `Actor`…) : une
+  faute de frappe reste signalée. Les globaux du navigateur au nom trop courant (`name`, `event`,
+  `status`…) sont exclus, pour qu'ils ne masquent pas une variable non déclarée. ESLint ne
+  vérifie jamais une méthode de l'API Foundry : ce rôle reste aux tests E2E.
+- Première passe : aucune remontée dans le code du système. 18 remontées dans les tests, toutes
+  du code mort (variables, aides et imports inutilisés dans 15 specs Cypress, un global implicite
+  dans un test visuel), retiré. Aucune fuite de nettoyage derrière ces variables : vérifié, et
+  les 14 specs touchées repassent au vert (106/106).
+- Dépendances de développement ajoutées : `eslint`, `@eslint/js`, `globals`. Aucun changement
+  dans le système livré.
+
 ## [1.39.3] - 2026-12-03
 
 **Outillage de test : plus aucun script npm ne détruit le conteneur Foundry.**

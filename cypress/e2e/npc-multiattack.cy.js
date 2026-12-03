@@ -3,10 +3,6 @@
 
 const createdActorIds = [];
 
-function sheetRoot() {
-  return cy.get(".application.npc");
-}
-
 function createActor(win, data) {
   return win.Actor.create(win.JSON.parse(win.JSON.stringify(data))).then((actor) => {
     createdActorIds.push(actor.id);

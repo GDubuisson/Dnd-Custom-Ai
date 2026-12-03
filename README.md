@@ -17,7 +17,7 @@ géographiques inspirées de nations réelles — à la place des races classiqu
 | Version | `0.64.x` — pré-1.0, voir [`CHANGELOG.md`](CHANGELOG.md) |
 | Compatibilité | Foundry VTT **v14** (minimum et vérifié) |
 | Périmètre fonctionnel | complet — aucune anomalie ouverte (cf. [`ClaudeFiles/ANOMALIES_ACTIVES.md`](ClaudeFiles/ANOMALIES_ACTIVES.md)) |
-| Tests | `npm test` (≈ 890 tests unitaire / données / DOM) au vert · couche E2E « au réel » (Docker + Cypress + Quench), une spec par mécanique de jeu |
+| Tests | `npm run lint` (ESLint) et `npm test` (≈ 2 800 tests unitaire / données / DOM) au vert · couche E2E « au réel » (Docker + Cypress + Quench), une spec par mécanique de jeu |
 | Langues | Français, Anglais (parité de clés i18n vérifiée en test) |
 
 Ce qui reste avant un tag `1.0.0` est listé en fin de ce fichier ([Route vers la 1.0.0](#route-vers-la-100)).
@@ -45,13 +45,14 @@ l'arborescence commentée y sont détaillés — non repris ici pour éviter la 
 
 ## Développement — tests
 
-Toutes les commandes sont dans `package.json`. Node **20** recommandé (version de la CI).
+Toutes les commandes sont dans `package.json`. Node **24** recommandé (version de la CI).
 
 ### Suite rapide (isolée de Foundry)
 
 ```bash
 npm install
-npm test                    # logique métier + cohérence des données + i18n + structure des templates (~0,1 s)
+npm test                    # logique métier + cohérence des données + i18n + structure des templates (~3 s)
+npm run lint                # ESLint : import oublié, nom inconnu, variable inutilisée (~3 s)
 npm run test:visual         # rendu réel dans Chromium headless (layout/chevauchement) — nécessite : npx playwright install chromium
 npm run test:all            # les deux
 ```
@@ -100,8 +101,8 @@ release.
 
 ## Intégration continue et release
 
-- **`.github/workflows/test.yml`** — sur chaque `push` / `pull_request` : `npm ci` + `npm test`
-  (Node 20). La couche E2E n'y tourne pas : `./data` repart vide à chaque run (pas de volume
+- **`.github/workflows/test.yml`** — sur chaque `push` / `pull_request` : `npm ci` + `npm run lint`
+  + `npm test` (Node 24). Le contrôle avant commit (husky) lance les deux mêmes commandes. La couche E2E n'y tourne pas : `./data` repart vide à chaque run (pas de volume
   persistant), donc Foundry devrait être réinstallé en entier, et aucun monde/utilisateur de
   test n'existe dans un environnement éphémère. Décision explicite plutôt qu'un job
   systématiquement rouge.

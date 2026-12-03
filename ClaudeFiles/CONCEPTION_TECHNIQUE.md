@@ -853,7 +853,12 @@ Capacité "Rage").
 
 ## Tests
 
-Voir `tests/README.md` (suite `unit`/`data`/`dom`/`visual`, commande `npm test`, ~890 tests) et sa
+Analyse statique : `eslint.config.js` (ESLint, développement uniquement), `npm run lint`, lancé
+avant chaque commit (husky) et en CI. Les globaux Foundry admis forment une liste explicite
+(`FOUNDRY_GLOBALS`) : tout nouveau global utilisé par le système s'y ajoute. ESLint ne vérifie que
+les noms de premier niveau, jamais une méthode de l'API Foundry (rôle des tests E2E).
+
+Voir `tests/README.md` (suite `unit`/`data`/`dom`/`visual`, commande `npm test`, ~2 800 tests) et sa
 section "Tests au réel" pour la couche Docker + Cypress + Quench (E2E contre un vrai client
 Foundry + intégration Document/DataModel, `cypress/e2e/*.cy.js`). `tests/
 E2E_TEST_PLAN.md` est le plan de scénarios source des 17 premières sections ; tout chantier

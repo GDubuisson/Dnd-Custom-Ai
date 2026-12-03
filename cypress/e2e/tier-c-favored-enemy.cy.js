@@ -71,9 +71,7 @@ after(() => {
 
 describe("Ennemi juré — choix de type, avantage Survie/Intelligence contre la cible ciblée", () => {
   let rangerId;
-  let beastId;
   let beastTokenId;
-  let humanoidId;
   let humanoidTokenId;
 
   before(() => {
@@ -93,7 +91,6 @@ describe("Ennemi juré — choix de type, avantage Survie/Intelligence contre la
     cy.window()
       .then((win) => createNpcWithToken(win, { name: "Test Favored Beast", creatureType: "beast" }))
       .then(({ actorId, tokenId }) => {
-        beastId = actorId;
         beastTokenId = tokenId;
         createdActorIds.push(actorId);
         createdSceneItemIds.push(tokenId);
@@ -101,7 +98,6 @@ describe("Ennemi juré — choix de type, avantage Survie/Intelligence contre la
     cy.window()
       .then((win) => createNpcWithToken(win, { name: "Test Non-Favored Humanoid", creatureType: "humanoid" }))
       .then(({ actorId, tokenId }) => {
-        humanoidId = actorId;
         humanoidTokenId = tokenId;
         createdActorIds.push(actorId);
         createdSceneItemIds.push(tokenId);

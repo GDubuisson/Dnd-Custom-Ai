@@ -5,7 +5,6 @@ const createdActorIds = [];
 const createdSceneItemIds = [];
 let clericId; // Béni/Guidé (attaque, sauvegarde, test), Chant de repos, Malédiction du sorcier, Porte dimensionnelle
 let monkId; // Frappe étourdissante (saveDCAbility), Disciplines élémentaires (dealsDamage)
-let targetActorId;
 let targetTokenId;
 
 const CHANT_DE_REPOS = {
@@ -150,7 +149,6 @@ before(() => {
             win.canvas.scene
               .createEmbeddedDocuments("Token", [win.JSON.parse(win.JSON.stringify(tokenDoc.toObject()))])
               .then((tokens) => {
-                targetActorId = actor.id;
                 targetTokenId = tokens[0].id;
                 createdActorIds.push(actor.id);
                 createdSceneItemIds.push(tokens[0].id);

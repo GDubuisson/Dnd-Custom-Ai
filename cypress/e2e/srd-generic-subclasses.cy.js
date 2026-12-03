@@ -254,7 +254,6 @@ describe("Evocation — Sculpteur de sorts (Maj-clic, réussite automatique grat
   });
 
   it("Maj-clic sur Lancer : la cible ciblée réussit automatiquement, aucune réserve dépensée", () => {
-    let targetActorId;
     let targetTokenId;
     cy.loginAsGM();
     cy.window()
@@ -267,7 +266,6 @@ describe("Evocation — Sculpteur de sorts (Maj-clic, réussite automatique grat
               win.canvas.scene
                 .createEmbeddedDocuments("Token", [win.JSON.parse(win.JSON.stringify(tokenDoc.toObject()))])
                 .then((tokens) => {
-                  targetActorId = actor.id;
                   targetTokenId = tokens[0].id;
                   createdActorIds.push(actor.id);
                   createdSceneItemIds.push(tokens[0].id);

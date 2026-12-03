@@ -9,13 +9,6 @@ let undeadTokenId;
 let livingId;
 let livingTokenId;
 
-function abilityModifier(score) {
-  return Math.floor((score - 10) / 2);
-}
-function proficiencyBonusFor(level) {
-  return Math.ceil(level / 4) + 1;
-}
-
 function grantTurnUndead(win, actorId) {
   return win.game.actors.get(actorId).createEmbeddedDocuments("Item", [
     win.JSON.parse(

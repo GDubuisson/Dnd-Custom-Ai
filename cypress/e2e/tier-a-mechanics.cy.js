@@ -142,7 +142,6 @@ describe("Indomptable — relance de jet de sauvegarde", () => {
 
 describe("Critique brutal — dé de dégâts supplémentaire sur un critique à l'arme de corps à corps", () => {
   let barbarianId;
-  let weaponId;
 
   before(() => {
     cy.loginAsPlayer();
@@ -162,7 +161,6 @@ describe("Critique brutal — dé de dégâts supplémentaire sur un critique à
       const weapon = win.game.actors.get(barbarianId).items.find((i) => i.type === "weapon" && i.system.equipped);
       expect(weapon, "arme équipée en Main principale (contenu de départ du Guerrier/Barbare)").to.exist;
       expect(weapon.system.weaponType, "arme de corps à corps").to.match(/^melee/);
-      weaponId = weapon.id;
       return weapon.setFlag("dnd-custom-ai", "pendingCritical", true);
     });
     cy.openActorSheet(barbarianId);

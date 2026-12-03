@@ -269,7 +269,6 @@ describe("Tour de magie renforcé (Magicien Évocation 6) — réussite à un to
 
 describe("spellName ne correspond pas — dégâts pleins, flag conservé pour le bon sort", () => {
   let casterId;
-  let targetActorId;
   let targetTokenId;
 
   before(() => {
@@ -295,8 +294,7 @@ describe("spellName ne correspond pas — dégâts pleins, flag conservé pour l
       });
     cy.window()
       .then((win) => createNpcTarget(win, { name: "Mismatch Target" }))
-      .then(({ actorId, tokenId }) => {
-        targetActorId = actorId;
+      .then(({ tokenId }) => {
         targetTokenId = tokenId;
       });
   });

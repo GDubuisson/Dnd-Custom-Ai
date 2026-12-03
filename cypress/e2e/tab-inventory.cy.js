@@ -358,7 +358,6 @@ describe("Onglet Inventaire", () => {
   });
 
   it("utiliser un objet de lumière sans token sur la scène — avertissement, pas d'erreur (T-INV-008)", () => {
-    let noTokenActorId;
     // Ferme la fiche partagée avant d'en ouvrir une autre.
     cy.window().then((win) => win.game.actors.get(sharedActorId).sheet.close());
     cy.createReadyCharacter({
@@ -367,7 +366,6 @@ describe("Onglet Inventaire", () => {
       classKey: "fighter",
       skills: ["athletics", "intimidation"]
     }).then((id) => {
-      noTokenActorId = id;
       createdActorIds.push(id);
       cy.window().then((win) => grantWorldItem(win, id, "Torche"));
 

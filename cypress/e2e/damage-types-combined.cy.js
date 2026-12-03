@@ -50,17 +50,6 @@ function targetToken(tokenId) {
   return cy.window().then((win) => win.canvas.tokens.get(tokenId).setTarget(true, { releaseOthers: true }));
 }
 
-function withItemId(actorId, itemName, callback) {
-  return cy
-    .window()
-    .then((win) => {
-      const item = win.game.actors.get(actorId).items.find((candidate) => candidate.name === itemName);
-      expect(item, `Item '${itemName}' introuvable sur l'Actor`).to.exist;
-      return item.id;
-    })
-    .then(callback);
-}
-
 let knownMessageCount = null;
 function resetMessageBaseline() {
   return cy.window().its("game.messages.size").then((size) => {
