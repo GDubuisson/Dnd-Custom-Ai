@@ -366,7 +366,7 @@
           "Sous le chœur de la Grande Cathédrale, une pièce souterraine aux murs d'avant le Scellement, que personne ne sait tailler. C'est là que les deux sages de Velencia ont scellé leur pierre ; l'un est mort ce jour-là. La cathédrale, commencée en 288, a été bâtie autour : les plans de fondation, aux archives de sœur Amadea, montrent que le chantier a contourné la structure.",
           "L'autre sage, c'est Estevan. Il est resté en vie sciemment, a vécu en berger sur la colline et a longtemps réfléchi avant de fonder la Foi. Il savait lire et écrire l'écriture d'avant ; il s'est fait passer pour illettré pour que ses disciples en inventent une autre. Il savait aussi ouvrir la pièce : il s'y est enfermé avec la pierre, et l'on a cru qu'il était mort ou « rappelé auprès de l'Unique ». Ses disciples ont trouvé le mur fermé et en ont fait son tombeau.",
           "Il y est encore, dans un état proche du coma, à côté de la pierre. Chaque nouveau Hiérarque passe la nuit de son avènement seul devant le mur pour « s'harmoniser avec l'Unique » : il communie en réalité avec Estevan, ce qui garde à celui-ci une forme de conscience et lui a évité la folie du Zahir. Estevan lui envoie des visions pour guider l'Église ; au fil des siècles, elles sont devenues de plus en plus cryptiques.",
-          "Les prières des prêtres et des fidèles tirent, sans qu'ils le sachent, sur le peu de magie qui fuit de la pierre. Elle passe par Estevan, qui bride la puissance : d'où des miracles minuscules. Avec chaque pierre brisée, la parole des vrais dieux et démons revient ; l'un d'eux peut se faire passer pour l'Unique, et Estevan, trop faible, n'y peut rien.",
+          "Les prières des prêtres et des fidèles tirent, sans qu'ils le sachent, sur le peu de magie qui fuit de la pierre. Elle passe par Estevan, qui bride la puissance : d'où des miracles minuscules. Sa bride faiblit selon le nombre de pierres qui ne sont plus actives (brisées ou absorbées), et non selon leur portée : une pierre tombée au bout du monde l'affaiblit autant qu'une pierre voisine. Avec chaque pierre tombée, la parole des vrais dieux et démons revient ; l'un d'eux peut se faire passer pour l'Unique, et Estevan, trop faible, n'y peut rien.",
           "Fiches : compendium « Adversaires », dossier « Site de pierre : souterrain de Velencia » (garde d'apparat, sergent, chanoine veilleur) ; les frères de l'Ordre de la Flamme (dossier de Valdera) sont à un jour et demi, à Cortelba. Estevan n'a pas de fiche : on ne le combat pas."
         ]
       },
@@ -438,7 +438,7 @@
         "items": [
           {
             "label": "Le sceau tient",
-            "text": "Les PJ défendent la crypte contre la bande et repartent sans briser la pierre. Estevan continue de veiller, et les prières qui passent par lui restent bridées ; celles qui trouvent d'autres oreilles par les pierres déjà brisées lui échappent. Pas d'éclats ni de résonance ; Ulrich sait désormais où est la pierre, et peut revenir, peut-être en personne."
+            "text": "Les PJ défendent la crypte contre la bande et repartent sans briser la pierre. Estevan continue de veiller, et les prières qui passent par lui restent bridées, de moins en moins : sa bride a déjà faibli avec chaque pierre tombée ailleurs, et ce qui lui échappe trouve d'autres oreilles. Pas d'éclats ni de résonance ; Ulrich sait désormais où est la pierre, et peut revenir, peut-être en personne."
           },
           {
             "label": "Bonne fin",
@@ -513,7 +513,7 @@
         "title": "Le principe",
         "paragraphs": [
           "Le retour de la magie, du divin et du démoniaque se compte en six phases. Les pierres brisées en fixent le plafond : chaque pierre au-delà de la deuxième ouvre une phase de plus, quel que soit celui qui l'a brisée. Le temps fait monter jusqu'à ce plafond : une phase ne commence qu'après un délai depuis la précédente, et ce délai s'allonge, car les grands êtres ne reviennent pas du jour au lendemain.",
-          "Le retour part des sites brisés : une nouvelle phase se voit d'abord autour des pierres tombées, puis gagne le reste du monde. Ce tableau est un guide, pas un automatisme : le MJ décide quand une phase commence. Les fiches du compendium « Adversaires » sont rangées selon ces phases."
+          "Le retour ne suit pas la carte des pierres : chaque phase touche le monde entier à la fois, et non d'abord les environs des sites tombés. Ce tableau est un guide, pas un automatisme : le MJ décide quand une phase commence. Les fiches du compendium « Adversaires » sont rangées selon ces phases."
         ]
       },
       {
@@ -840,7 +840,7 @@
         "items": [
           {
             "label": "Les prières contournent Estevan",
-            "text": "Tant que la pierre de Velencia tient, Estevan bride ce qui passe par lui : en phase 0, les prêtres de l'Unique ne sont que de petits PNJ, sans fiche. Mais chaque autre pierre brisée ouvre un chemin qu'il ne contrôle pas, et les prières trouvent d'autres oreilles, dieux ou démons. Des cultes nouveaux peuvent naître dans n'importe quel pays, et les fidèles de l'Unique sont exaucés sans savoir par qui. Azhar n'a pas de prêtres, mais ses croyances, Unique ou autres, peuvent être exaucées elles aussi."
+            "text": "Tant que la pierre de Velencia tient, Estevan bride ce qui passe par lui : en phase 0, les prêtres de l'Unique ne sont que de petits PNJ, sans fiche. Mais sa bride faiblit à chaque pierre qui n'est plus active, quelle que soit sa portée : c'est leur nombre qui compte. Ce qui lui échappe trouve d'autres oreilles, dieux ou démons, partout à la fois. Des cultes nouveaux peuvent naître dans n'importe quel pays, et les fidèles de l'Unique sont exaucés sans savoir par qui. Azhar n'a pas de prêtres, mais ses croyances, Unique ou autres, peuvent être exaucées elles aussi."
           },
           {
             "label": "Qui répond aux ordres",

@@ -5,6 +5,19 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.39.2] - 2026-12-03
+
+**Alignement sur le doc MJ 99 révisé : le retour touche le monde entier à la fois.**
+- Journal « Les phases du retour » : le retour ne part plus des sites brisés ; chaque phase touche
+  le monde entier à la fois (doc MJ §17).
+- Journal des sites de pierre, Velencia : la bride d'Estevan faiblit selon le nombre de pierres qui
+  ne sont plus actives (brisées ou absorbées), et non selon leur portée ; la fin « Le sceau tient »
+  le dit aussi (doc MJ §16).
+- « Les prières contournent Estevan » : même règle, c'est le nombre de pierres inactives qui compte
+  (doc MJ §18).
+- Homme-lézard : il se reforme dans tous les marais, la Sümpfenmark comme les autres, et non plus
+  d'abord à la Sümpfenmark. La fiche du compendium « Adversaires » est mise à jour au chargement.
+
 ## [1.39.1] - 2026-12-03
 
 **Alignement sur le lore fusionné (docs 00, 07, 99).**
