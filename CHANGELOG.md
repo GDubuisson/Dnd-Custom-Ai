@@ -5,6 +5,17 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.39.1] - 2026-12-03
+
+**Alignement sur le lore fusionné (docs 00, 07, 99).**
+- Journal des sites de pierre, Velencia, fin « Le sceau tient » : seules les prières qui passent
+  par Estevan restent bridées ; celles qui trouvent d'autres oreilles par les pierres déjà brisées
+  lui échappent (doc MJ §16).
+- Vérifié sans changement : les Cycles de Qasirah calculés par le système concordent avec le doc 00
+  corrigé (l'an 887 s'ouvre à la fin du Cycle 768, le Cycle 769 commence le 19 Bergerie 887, le
+  Cycle 770 le 8 Bergerie 888) ; le plafond en phase 4 tant que le sceau de Velencia tient est déjà
+  appliqué depuis la v1.36.0.
+
 ## [1.39.0] - 2026-12-02
 
 **Les guides en jeu refondus, les Éclats réservés au MJ.**
